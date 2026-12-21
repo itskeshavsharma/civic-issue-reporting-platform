@@ -83,6 +83,29 @@ const requireStaff = requireRole(
 );
 
 /**
+ * Citizen ONLY (Tier 5)
+ * Strictly blocks municipal staff accounts from citizen-only endpoints.
+ */
+const requireCitizen = (req, res, next) => {
+  if (!req.user) {
+    return res.status(401).json({
+      success: false,
+      message: 'Authentication required. No authenticated user context found.',
+    });
+  }
+
+  if (req.user.role === 'citizen') {
+    return next();
+  }
+
+  return res.status(403).json({
+    success: false,
+    message: 'This account is registered as Municipal Staff. Please sign in through the Admin Portal.',
+    currentRole: req.user.role || 'unknown',
+  });
+};
+
+/**
  * Backwards compatibility alias for requireAdmin
  */
 const requireAdmin = requireStaff;
@@ -94,5 +117,6 @@ module.exports = {
   requireWardOfficer,
   requireFieldOfficer,
   requireStaff,
+  requireCitizen,
   requireAdmin,
 };

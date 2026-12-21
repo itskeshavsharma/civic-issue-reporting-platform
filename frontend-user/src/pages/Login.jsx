@@ -7,7 +7,10 @@ import {
   Lock,
   Loader2,
   Globe2,
-  User
+  User,
+  Eye,
+  EyeOff,
+  AlertCircle,
 } from 'lucide-react';
 
 const Login = () => {
@@ -23,16 +26,34 @@ const Login = () => {
   const [loading, setLoading] = useState(false);
   const [error, setError] = useState('');
   const [successMsg, setSuccessMsg] = useState('');
+  const [showPassword, setShowPassword] = useState(false);
 
   const otpInputRefs = useRef([]);
 
   const {
+    currentUser,
+    authError,
+    setAuthError,
     loginWithEmail,
     registerWithEmail,
     loginWithGoogle,
   } = useAuth();
 
   const navigate = useNavigate();
+
+  // Redirect already-verified citizens away from /login
+  useEffect(() => {
+    if (currentUser) {
+      navigate('/', { replace: true });
+    }
+  }, [currentUser, navigate]);
+
+  // Surface any auto-logout staff rejection error from AuthContext
+  useEffect(() => {
+    if (authError) {
+      setError(authError);
+    }
+  }, [authError]);
 
   useEffect(() => {
     let timer;
@@ -47,12 +68,15 @@ const Login = () => {
   const handleLoginSubmit = async (e) => {
     e.preventDefault();
     setError('');
+    setAuthError('');
     setSuccessMsg('');
     setLoading(true);
 
     try {
-      await loginWithEmail(email, password);
-      navigate('/');
+      const result = await loginWithEmail(email, password);
+      if (result && result.profile?.role === 'citizen') {
+        navigate('/', { replace: true });
+      }
     } catch (err) {
       console.error(err);
       let message = err?.message || 'Authentication failed.';
@@ -153,11 +177,14 @@ const Login = () => {
 
   const handleGoogleLogin = async () => {
     setError('');
+    setAuthError('');
     setSuccessMsg('');
     setLoading(true);
     try {
-      await loginWithGoogle();
-      navigate('/');
+      const result = await loginWithGoogle();
+      if (result && result.profile?.role === 'citizen') {
+        navigate('/', { replace: true });
+      }
     } catch (err) {
       console.error(err);
       setError(err?.message || 'Failed to sign in with Google.');
@@ -170,12 +197,13 @@ const Login = () => {
     setIsRegistering(registering);
     setOtpMode(false);
     setError('');
+    setAuthError('');
     setSuccessMsg('');
   };
 
   return (
-    <div className="min-h-screen flex items-center justify-center bg-gray-50 px-4 py-8">
-      <div className="max-w-md w-full space-y-8 bg-white p-8 rounded-2xl shadow-xl border border-gray-100 relative">
+    <div className="min-h-screen flex items-center justify-center civic-mesh-hero px-4 py-10">
+      <div className="max-w-md w-full space-y-6 civic-card-elevated p-8 rounded-2xl relative">
 
         {/* Demo OTP display */}
         {otpMode && (
@@ -188,26 +216,27 @@ const Login = () => {
 
         {/* Header */}
         <div className="text-center">
-          <div className="mx-auto h-20 w-20 p-2 bg-white rounded-2xl flex items-center justify-center mb-4 shadow-md border border-gray-100">
-            <img src="/logo.png" alt="Civic Logo" className="h-full w-full object-contain" />
+          <div className="mx-auto h-16 w-16 p-2 bg-white rounded-2xl flex items-center justify-center mb-4 border border-[#e3e8ee] shadow-sm">
+            <img src="/logo.png" alt="CivicSathi Logo" className="h-full w-full object-contain" />
           </div>
-          <h2 className="text-3xl font-extrabold text-gray-900 tracking-tight">
-            {otpMode ? 'Verify your email' : 'Civic'}
+          <h2 className="text-3xl font-bold text-[#0d253d] tracking-tight">
+            {otpMode ? 'Verify your email' : 'CivicSathi'}
           </h2>
-          <p className="mt-2 text-sm text-gray-500">
+          <p className="mt-1.5 text-sm text-[#64748d]">
             {otpMode
               ? 'Enter the 6-digit OTP sent to your email'
-              : 'Report local issues and make your city better'}
+              : 'Citizen portal to report local issues and track resolutions'}
           </p>
           {otpMode && (
-            <p className="mt-1 text-sm font-medium text-gray-900">{email}</p>
+            <p className="mt-1 text-sm font-medium text-[#0d253d]">{email}</p>
           )}
         </div>
 
         {/* Alerts */}
         {error && (
-          <div className="bg-red-50 border border-red-200 text-red-700 p-3 rounded-lg text-sm text-center">
-            {error}
+          <div className="bg-rose-50 border border-rose-200 text-rose-800 p-3.5 rounded-xl text-sm flex items-start gap-2.5">
+            <AlertCircle className="w-4 h-4 text-rose-600 shrink-0 mt-0.5" />
+            <span className="leading-snug font-medium">{error}</span>
           </div>
         )}
         {successMsg && (
@@ -280,18 +309,26 @@ const Login = () => {
                 {!isRegistering && (
                   <div className="relative">
                     <div className="absolute inset-y-0 left-0 pl-3 flex items-center pointer-events-none">
-                      <Lock className="h-5 w-5 text-gray-400" />
+                      <Lock className="h-4 w-4 text-[#64748d]" />
                     </div>
                     <input
-                      type="password"
+                      type={showPassword ? 'text' : 'password'}
                       required
                       minLength={6}
                       autoComplete="current-password"
-                      className="block w-full pl-10 pr-3 py-3 border border-gray-200 rounded-xl text-gray-900 placeholder-gray-400 focus:outline-none focus:ring-2 focus:ring-blue-500 focus:border-transparent transition-shadow bg-gray-50 focus:bg-white"
+                      className="block w-full pl-10 pr-10 py-3 border border-[#cbd5e1] rounded-xl text-[#0d253d] placeholder-[#64748d] focus:outline-none focus:ring-2 focus:ring-[#533afd]/30 focus:border-[#533afd] transition-all bg-white text-sm"
                       placeholder="Password"
                       value={password}
                       onChange={(e) => setPassword(e.target.value)}
                     />
+                    <button
+                      type="button"
+                      onClick={() => setShowPassword((prev) => !prev)}
+                      aria-label={showPassword ? 'Hide password' : 'Show password'}
+                      className="absolute inset-y-0 right-0 pr-3 flex items-center text-[#64748d] hover:text-[#0d253d] cursor-pointer"
+                    >
+                      {showPassword ? <EyeOff className="h-4 w-4" /> : <Eye className="h-4 w-4" />}
+                    </button>
                   </div>
                 )}
               </div>
@@ -299,7 +336,7 @@ const Login = () => {
               <button
                 type="submit"
                 disabled={loading}
-                className="group relative w-full flex justify-center items-center py-3 px-4 border border-transparent text-sm font-medium rounded-xl text-white bg-blue-600 hover:bg-blue-700 focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-blue-500 transition-all shadow-md active:scale-[0.98] disabled:opacity-70 disabled:cursor-not-allowed disabled:active:scale-100"
+                className="group relative w-full flex justify-center items-center py-3 px-4 border border-transparent text-sm font-semibold rounded-full text-white bg-[#533afd] hover:bg-[#4434d4] active:bg-[#2e2b8c] focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-[#533afd] transition-all shadow-sm active:scale-[0.99] disabled:opacity-70 disabled:cursor-not-allowed cursor-pointer"
               >
                 {loading ? (
                   <Loader2 className="animate-spin h-5 w-5" />

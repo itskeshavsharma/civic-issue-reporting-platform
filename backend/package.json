@@ -6,7 +6,7 @@
   "scripts": {
     "start": "node server.js",
     "dev": "node --watch server.js",
-    "test": "node tests/vectorMath.test.js && node tests/model.test.js && node tests/admin.test.js && node tests/api.test.js"
+    "test": "node tests/vectorMath.test.js && node tests/model.test.js && node tests/admin.test.js && node tests/rbac_staff.test.js && node tests/api.test.js"
   },
   "keywords": [
     "civic",

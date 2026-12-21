@@ -32,7 +32,13 @@ export const AuthProvider = ({ children }) => {
           photoURL: data.photoURL || null,
           role: data.role,
           ward: data.ward || null,
+          wardId: data.ward?._id || data.wardId || null,
+          wardName: data.ward?.name || data.wardName || '',
+          wardCode: data.ward?.code || '',
           department: data.department || null,
+          departmentId: data.department?._id || data.departmentId || null,
+          departmentName: data.department?.name || data.departmentName || '',
+          departmentCode: data.department?.code || '',
           isOnLeave: Boolean(data.isOnLeave),
           permissions: data.permissions || [],
         };
@@ -57,7 +63,15 @@ export const AuthProvider = ({ children }) => {
         sessionStorage.setItem('civic_officer_token', token);
         return { success: true, role: data.role, profile };
       } else {
-        throw new Error('Access Denied: You do not have municipal staff credentials.');
+        if (isFirebaseConfigured && auth.currentUser) {
+          await signOut(auth).catch(() => {});
+        }
+        sessionStorage.clear();
+        setUser(null);
+        setUserRole(null);
+        setOfficerProfile(null);
+        setPermissions([]);
+        throw new Error('Access Denied: Municipal Staff access only.');
       }
     } catch (err) {
       console.warn('[AuthContext] Backend verification failed:', err.message);

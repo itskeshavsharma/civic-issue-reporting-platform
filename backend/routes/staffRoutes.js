@@ -6,6 +6,8 @@ const {
   createOfficer,
   listOfficers,
   revokeOfficer,
+  restoreOfficer,
+  resetOfficerPassword,
   updateOfficer,
   getOfficerHistory,
 } = require('../controllers/staffController');
@@ -16,9 +18,12 @@ const {
 router.use(verifyToken, requireWardOfficer);
 
 router.post('/', createOfficer);
+router.post('/create', createOfficer);
 router.get('/', listOfficers);
 router.patch('/:id', updateOfficer);
+router.patch('/:id/reset-password', resetOfficerPassword);
 router.patch('/:id/revoke', revokeOfficer);
+router.patch('/:id/restore', restoreOfficer);
 router.get('/:id/history', getOfficerHistory);
 
 module.exports = router;

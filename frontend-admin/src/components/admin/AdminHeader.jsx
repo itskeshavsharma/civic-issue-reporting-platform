@@ -11,7 +11,11 @@ const AdminHeader = ({ onMobileMenuToggle }) => {
 
   const officerName = officerProfile?.name || 'Officer';
   const assignedJurisdiction =
-    officerProfile?.assignedArea || officerProfile?.wardName || officerProfile?.wardId?.name || 'Assigned Jurisdiction';
+    officerProfile?.assignedArea ||
+    officerProfile?.ward?.name ||
+    officerProfile?.wardName ||
+    officerProfile?.wardId?.name ||
+    'Assigned Jurisdiction';
 
   // Fetch live distinct area names for Super Admin filter dropdown
   useEffect(() => {
@@ -76,17 +80,17 @@ const AdminHeader = ({ onMobileMenuToggle }) => {
 
   const getHeaderJurisdiction = () => {
     if (isManagingOfficer) return 'Central Intake & Router';
-    if (isWardOfficer) return officerProfile?.wardName || officerProfile?.wardId?.name || assignedJurisdiction;
+    if (isWardOfficer) return officerProfile?.ward?.name || officerProfile?.wardName || officerProfile?.wardId?.name || assignedJurisdiction;
     if (isFieldOfficer) {
-      const w = officerProfile?.wardName || officerProfile?.wardId?.name || '';
-      const d = officerProfile?.departmentName || officerProfile?.departmentId?.name || '';
+      const w = officerProfile?.ward?.name || officerProfile?.wardName || officerProfile?.wardId?.name || '';
+      const d = officerProfile?.department?.name || officerProfile?.departmentName || officerProfile?.departmentId?.name || '';
       return [w, d].filter(Boolean).join(' • ') || assignedJurisdiction;
     }
     return assignedJurisdiction;
   };
 
   return (
-    <header className="h-16 bg-white/95 backdrop-blur-md border-b border-slate-200 sticky top-0 z-30 px-4 sm:px-6 flex items-center justify-between shadow-2xs">
+    <header className="h-16 bg-white/95 backdrop-blur-md border-b border-[#e3e8ee] sticky top-0 z-30 px-4 sm:px-6 flex items-center justify-between">
       {/* Left: Mobile Hamburger (Hidden on lg >= 1024px) + Portal Branding on Mobile */}
       <div className="flex items-center gap-3">
         <button

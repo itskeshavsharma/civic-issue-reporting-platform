@@ -1,4 +1,6 @@
 import React, { useState, useEffect } from 'react';
+import { EmailAuthProvider, reauthenticateWithCredential, updatePassword } from 'firebase/auth';
+import { auth } from '../../config/firebase';
 import { useAuth } from '../../context/AuthContext';
 import { civicApi } from '../../services/api';
 import {
@@ -14,6 +16,10 @@ import {
   Loader2,
   CalendarCheck,
   CalendarOff,
+  KeyRound,
+  Lock,
+  Eye,
+  EyeOff,
 } from 'lucide-react';
 
 const Profile = () => {
@@ -27,6 +33,63 @@ const Profile = () => {
 
   const [loading, setLoading] = useState(false);
   const [feedback, setFeedback] = useState({ type: '', message: '' });
+
+  // Change Own Password State
+  const [currentPassword, setCurrentPassword] = useState('');
+  const [newPassword, setNewPassword] = useState('');
+  const [confirmPassword, setConfirmPassword] = useState('');
+  const [showCurrentPwd, setShowCurrentPwd] = useState(false);
+  const [showNewPwd, setShowNewPwd] = useState(false);
+  const [showConfirmPwd, setShowConfirmPwd] = useState(false);
+  const [pwdLoading, setPwdLoading] = useState(false);
+  const [pwdFeedback, setPwdFeedback] = useState({ type: '', message: '' });
+
+  const handleChangePassword = async (e) => {
+    e.preventDefault();
+    setPwdFeedback({ type: '', message: '' });
+
+    if (!currentPassword || !newPassword || !confirmPassword) {
+      setPwdFeedback({ type: 'error', message: 'Please fill in all password fields.' });
+      return;
+    }
+    if (newPassword.length < 6) {
+      setPwdFeedback({ type: 'error', message: 'New password must be at least 6 characters long.' });
+      return;
+    }
+    if (newPassword !== confirmPassword) {
+      setPwdFeedback({ type: 'error', message: 'New password and confirmation do not match.' });
+      return;
+    }
+
+    const fbUser = auth.currentUser;
+    if (!fbUser || !fbUser.email) {
+      setPwdFeedback({ type: 'error', message: 'Active Firebase session not found. Please sign in again.' });
+      return;
+    }
+
+    setPwdLoading(true);
+    try {
+      const credential = EmailAuthProvider.credential(fbUser.email, currentPassword);
+      await reauthenticateWithCredential(fbUser, credential);
+      await updatePassword(fbUser, newPassword);
+      setCurrentPassword('');
+      setNewPassword('');
+      setConfirmPassword('');
+      setPwdFeedback({ type: 'success', message: 'Your password has been updated successfully.' });
+    } catch (err) {
+      let msg = err.message || 'Failed to change password.';
+      if (err.code === 'auth/wrong-password' || err.code === 'auth/invalid-credential') {
+        msg = 'Current password is incorrect.';
+      } else if (err.code === 'auth/weak-password') {
+        msg = 'New password is too weak. Use at least 6 characters.';
+      } else if (err.code === 'auth/requires-recent-login') {
+        msg = 'Please sign out and sign in again before changing your password.';
+      }
+      setPwdFeedback({ type: 'error', message: msg });
+    } finally {
+      setPwdLoading(false);
+    }
+  };
 
   useEffect(() => {
     if (officerProfile) {
@@ -284,6 +347,140 @@ const Profile = () => {
                 <>
                   <CheckCircle2 className="w-4 h-4" />
                   <span>Update Profile</span>
+                </>
+              )}
+            </button>
+          </div>
+        </form>
+      </div>
+
+      {/* Change Own Password Card */}
+      <div className="bg-white rounded-3xl border border-[#e3e8ee] p-6 sm:p-8 shadow-[0_2px_6px_rgba(0,55,112,0.04)]">
+        <div className="flex items-center gap-2.5 mb-4 pb-3 border-b border-[#e3e8ee]">
+          <div className="w-8 h-8 rounded-xl bg-[#533afd]/10 text-[#533afd] flex items-center justify-center">
+            <KeyRound className="w-4 h-4" />
+          </div>
+          <div>
+            <h2 className="text-base font-bold text-[#0d253d]">Change Password</h2>
+            <p className="text-xs text-[#64748d]">Update your own Firebase Auth login password</p>
+          </div>
+        </div>
+
+        {pwdFeedback.message && (
+          <div
+            className={`mb-5 p-4 rounded-2xl border flex items-center gap-3 text-xs sm:text-sm font-semibold ${
+              pwdFeedback.type === 'success'
+                ? 'bg-emerald-50 text-emerald-800 border-emerald-200'
+                : 'bg-rose-50 text-rose-800 border-rose-200'
+            }`}
+          >
+            {pwdFeedback.type === 'success' ? (
+              <CheckCircle2 className="w-5 h-5 text-emerald-600 shrink-0" />
+            ) : (
+              <AlertCircle className="w-5 h-5 text-rose-600 shrink-0" />
+            )}
+            <span>{pwdFeedback.message}</span>
+          </div>
+        )}
+
+        <form onSubmit={handleChangePassword} autoComplete="off" className="space-y-4">
+          <div>
+            <label className="block text-xs font-bold uppercase tracking-wider text-[#273951] mb-1.5">
+              Current Password
+            </label>
+            <div className="relative">
+              <Lock className="w-4 h-4 text-[#64748d] absolute left-3.5 top-1/2 -translate-y-1/2" />
+              <input
+                type={showCurrentPwd ? 'text' : 'password'}
+                required
+                autoComplete="current-password"
+                value={currentPassword}
+                onChange={(e) => setCurrentPassword(e.target.value)}
+                placeholder="Enter your current password"
+                className="w-full pl-10 pr-10 py-2.5 bg-white border border-[#cbd5e1] rounded-xl text-sm focus:outline-none focus:ring-2 focus:ring-[#533afd]/30 focus:border-[#533afd]"
+              />
+              <button
+                type="button"
+                onClick={() => setShowCurrentPwd((v) => !v)}
+                aria-label={showCurrentPwd ? 'Hide password' : 'Show password'}
+                className="absolute right-3.5 top-1/2 -translate-y-1/2 text-[#64748d] hover:text-[#0d253d] cursor-pointer"
+              >
+                {showCurrentPwd ? <EyeOff className="w-4 h-4" /> : <Eye className="w-4 h-4" />}
+              </button>
+            </div>
+          </div>
+
+          <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
+            <div>
+              <label className="block text-xs font-bold uppercase tracking-wider text-[#273951] mb-1.5">
+                New Password (min 6)
+              </label>
+              <div className="relative">
+                <Lock className="w-4 h-4 text-[#64748d] absolute left-3.5 top-1/2 -translate-y-1/2" />
+                <input
+                  type={showNewPwd ? 'text' : 'password'}
+                  required
+                  minLength={6}
+                  autoComplete="new-password"
+                  value={newPassword}
+                  onChange={(e) => setNewPassword(e.target.value)}
+                  placeholder="New password"
+                  className="w-full pl-10 pr-10 py-2.5 bg-white border border-[#cbd5e1] rounded-xl text-sm focus:outline-none focus:ring-2 focus:ring-[#533afd]/30 focus:border-[#533afd]"
+                />
+                <button
+                  type="button"
+                  onClick={() => setShowNewPwd((v) => !v)}
+                  aria-label={showNewPwd ? 'Hide password' : 'Show password'}
+                  className="absolute right-3.5 top-1/2 -translate-y-1/2 text-[#64748d] hover:text-[#0d253d] cursor-pointer"
+                >
+                  {showNewPwd ? <EyeOff className="w-4 h-4" /> : <Eye className="w-4 h-4" />}
+                </button>
+              </div>
+            </div>
+
+            <div>
+              <label className="block text-xs font-bold uppercase tracking-wider text-[#273951] mb-1.5">
+                Confirm New Password
+              </label>
+              <div className="relative">
+                <Lock className="w-4 h-4 text-[#64748d] absolute left-3.5 top-1/2 -translate-y-1/2" />
+                <input
+                  type={showConfirmPwd ? 'text' : 'password'}
+                  required
+                  minLength={6}
+                  autoComplete="new-password"
+                  value={confirmPassword}
+                  onChange={(e) => setConfirmPassword(e.target.value)}
+                  placeholder="Confirm new password"
+                  className="w-full pl-10 pr-10 py-2.5 bg-white border border-[#cbd5e1] rounded-xl text-sm focus:outline-none focus:ring-2 focus:ring-[#533afd]/30 focus:border-[#533afd]"
+                />
+                <button
+                  type="button"
+                  onClick={() => setShowConfirmPwd((v) => !v)}
+                  aria-label={showConfirmPwd ? 'Hide password' : 'Show password'}
+                  className="absolute right-3.5 top-1/2 -translate-y-1/2 text-[#64748d] hover:text-[#0d253d] cursor-pointer"
+                >
+                  {showConfirmPwd ? <EyeOff className="w-4 h-4" /> : <Eye className="w-4 h-4" />}
+                </button>
+              </div>
+            </div>
+          </div>
+
+          <div className="pt-2 flex justify-end">
+            <button
+              type="submit"
+              disabled={pwdLoading}
+              className="px-6 py-2.5 rounded-full font-semibold text-sm text-white bg-[#533afd] hover:bg-[#4434d4] active:bg-[#2e2b8c] shadow-sm disabled:opacity-60 transition-all flex items-center gap-2 cursor-pointer"
+            >
+              {pwdLoading ? (
+                <>
+                  <Loader2 className="w-4 h-4 animate-spin" />
+                  <span>Updating Password...</span>
+                </>
+              ) : (
+                <>
+                  <KeyRound className="w-4 h-4" />
+                  <span>Update Password</span>
                 </>
               )}
             </button>

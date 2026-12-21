@@ -1,16 +1,71 @@
 @import "tailwindcss";
 
-body {
-  margin: 0;
-  font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI',
-    'Ubuntu', 'Cantarell', 'Fira Sans', 'Droid Sans', sans-serif;
-  -webkit-font-smoothing: antialiased;
-  -moz-osx-font-smoothing: grayscale;
+/* Stripe-Inspired Civic Design Tokens (from awesome-design-md/stripe) */
+:root {
+  --civic-primary: #533afd;
+  --civic-primary-deep: #4434d4;
+  --civic-primary-press: #2e2b8c;
+  --civic-primary-soft: #665efd;
+  --civic-brand-dark: #1c1e54;
+  --civic-ink: #0d253d;
+  --civic-ink-secondary: #273951;
+  --civic-ink-mute: #64748d;
+  --civic-canvas: #ffffff;
+  --civic-canvas-soft: #f6f9fc;
+  --civic-canvas-cream: #f5e9d4;
+  --civic-hairline: #e3e8ee;
+  --civic-hairline-input: #cbd5e1;
+  --civic-ruby: #ea2261;
+  --civic-shadow-card: 0 2px 6px rgba(0, 55, 112, 0.04), 0 1px 2px rgba(0, 55, 112, 0.03);
+  --civic-shadow-elevated: 0 12px 32px rgba(0, 55, 112, 0.08), 0 2px 6px rgba(0, 55, 112, 0.04);
 }
 
-/* Custom Scrollbar for mobile-first feel */
+@layer base {
+  * {
+    border-color: var(--civic-hairline);
+  }
+
+  body {
+    margin: 0;
+    font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI',
+      'Roboto', sans-serif;
+    font-feature-settings: 'cv02', 'cv03', 'cv04', 'cv11';
+    background-color: var(--civic-canvas-soft);
+    color: var(--civic-ink);
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+  }
+}
+
+/* Stripe-inspired subtle atmospheric gradient mesh */
+.civic-mesh-hero {
+  background:
+    radial-gradient(at 15% 15%, rgba(83, 58, 253, 0.14) 0px, transparent 52%),
+    radial-gradient(at 85% 12%, rgba(234, 34, 97, 0.09) 0px, transparent 48%),
+    radial-gradient(at 50% 0%, rgba(245, 233, 212, 0.55) 0px, transparent 55%),
+    var(--civic-canvas-soft);
+}
+
+.civic-card {
+  background-color: var(--civic-canvas);
+  border: 1px solid var(--civic-hairline);
+  box-shadow: var(--civic-shadow-card);
+}
+
+.civic-card-elevated {
+  background-color: var(--civic-canvas);
+  border: 1px solid var(--civic-hairline);
+  box-shadow: var(--civic-shadow-elevated);
+}
+
+.tabular-nums {
+  font-variant-numeric: tabular-nums;
+}
+
+/* Refined Scrollbar */
 ::-webkit-scrollbar {
   width: 6px;
+  height: 6px;
 }
 
 ::-webkit-scrollbar-track {
@@ -18,6 +73,10 @@ body {
 }
 
 ::-webkit-scrollbar-thumb {
-  background-color: #9ca3af;
-  border-radius: 10px;
+  background-color: #cbd5e1;
+  border-radius: 9999px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background-color: #94a3b8;
 }

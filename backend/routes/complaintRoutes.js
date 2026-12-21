@@ -2,6 +2,7 @@ const express = require('express');
 const router = express.Router();
 
 const { authMiddleware, optionalAuthMiddleware } = require('../middleware/authMiddleware');
+const { requireCitizen } = require('../middleware/roleGuard');
 const uploadMiddleware = require('../middleware/uploadMiddleware');
 const {
   previewComplaint,
@@ -23,9 +24,9 @@ router.post('/preview', optionalAuthMiddleware, uploadMiddleware.single('image')
 /**
  * @route   POST /api/complaints/submit
  * @desc    Stage 2: Process AI embeddings, Cloudinary upload, spatial deduplication (200m + cosine similarity), and DB save
- * @access  Private (Firebase Auth)
+ * @access  Private (Citizen Only)
  */
-router.post('/submit', authMiddleware, uploadMiddleware.single('image'), submitComplaint);
+router.post('/submit', authMiddleware, requireCitizen, uploadMiddleware.single('image'), submitComplaint);
 
 /**
  * @route   PATCH /api/complaints/:id/status
@@ -37,10 +38,10 @@ router.patch('/:id/status', authMiddleware, uploadMiddleware.single('proofImage'
 /**
  * @route   GET /api/complaints/my and /api/complaints/my-complaints
  * @desc    Get logged-in user's complaints with status filters & badge counts
- * @access  Private (Firebase Auth)
+ * @access  Private (Citizen Only)
  */
-router.get('/my', authMiddleware, getUserComplaints);
-router.get('/my-complaints', authMiddleware, getUserComplaints);
+router.get('/my', authMiddleware, requireCitizen, getUserComplaints);
+router.get('/my-complaints', authMiddleware, requireCitizen, getUserComplaints);
 
 /**
  * @route   GET /api/complaints/resolved
@@ -59,9 +60,9 @@ router.get('/nearby', getComplaintsByArea);
 
 /**
  * @route   GET /api/complaints/stats
- * @desc    Get aggregated activity stats for the logged-in user
- * @access  Private (Firebase Auth)
+ * @desc    Get aggregated activity stats for the logged-in citizen
+ * @access  Private (Citizen Only)
  */
-router.get('/stats', authMiddleware, getUserStats);
+router.get('/stats', authMiddleware, requireCitizen, getUserStats);
 
 module.exports = router;

@@ -23,6 +23,7 @@ const adminRoutes = require('./routes/adminRoutes');
 const authRoutes = require('./routes/authRoutes');
 const userRoutes = require('./routes/userRoutes');
 const masterRoutes = require('./routes/masterRoutes');
+const { getDepartments, getWards } = require('./controllers/masterController');
 const staffRoutes = require('./routes/staffRoutes');
 const workflowRoutes = require('./routes/workflowRoutes');
 
@@ -79,6 +80,8 @@ app.use('/uploads', express.static(uploadsDir));
 app.use('/api/auth', authRoutes);
 app.use('/api/users', userRoutes);
 app.use('/api/master', masterRoutes);
+app.get('/api/departments', getDepartments);
+app.get('/api/wards', getWards);
 app.use('/api/staff', staffRoutes);
 app.use('/api/workflow', workflowRoutes);
 app.use('/api/complaints', complaintRoutes);

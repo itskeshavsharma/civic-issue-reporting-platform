@@ -87,7 +87,7 @@ export const civicApi = {
   },
 
   async createStaff(payload) {
-    const res = await axiosClient.post('/api/staff', payload);
+    const res = await axiosClient.post('/api/staff/create', payload);
     return res.data;
   },
 
@@ -96,8 +96,18 @@ export const civicApi = {
     return res.data;
   },
 
+  async resetStaffPassword(id, newPassword) {
+    const res = await axiosClient.patch(`/api/staff/${id}/reset-password`, { newPassword });
+    return res.data;
+  },
+
   async revokeStaff(id) {
     const res = await axiosClient.patch(`/api/staff/${id}/revoke`);
+    return res.data;
+  },
+
+  async restoreStaff(id) {
+    const res = await axiosClient.patch(`/api/staff/${id}/restore`);
     return res.data;
   },
 

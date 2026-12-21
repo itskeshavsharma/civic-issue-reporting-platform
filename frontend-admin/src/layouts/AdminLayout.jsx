@@ -60,10 +60,14 @@ const AdminLayout = () => {
   // Hierarchy Staff Management (Super Admin, Managing Officer, Ward Officer)
   if (isSuperAdmin || isManagingOfficer || isWardOfficer) {
     navLinks.push({
-      name: isSuperAdmin ? 'Hierarchy Officers' : isManagingOfficer ? 'Ward Supervisors' : 'Field Crew',
+      name: isSuperAdmin ? 'Manage Officers' : isManagingOfficer ? 'Ward Supervisors' : 'My Field Officers',
       path: '/admin/officers',
       icon: Users,
-      description: isSuperAdmin ? 'Provision & Revoke Staff' : 'Personnel Roster',
+      description: isSuperAdmin
+        ? 'Provision, Edit & Revoke Staff'
+        : isManagingOfficer
+        ? 'Manage Ward & Field Crew'
+        : 'Create & Manage Field Officers',
     });
   }
 
@@ -107,10 +111,10 @@ const AdminLayout = () => {
   const getJurisdictionLabel = () => {
     if (isSuperAdmin) return 'Full Citywide Authority';
     if (isManagingOfficer) return 'Central Intake & Ward Router';
-    if (isWardOfficer) return officerProfile?.wardName || officerProfile?.wardId?.name || 'Assigned Ward';
+    if (isWardOfficer) return officerProfile?.ward?.name || officerProfile?.wardName || officerProfile?.wardId?.name || 'Assigned Ward';
     if (isFieldOfficer) {
-      const wName = officerProfile?.wardName || officerProfile?.wardId?.name || 'Assigned Ward';
-      const dName = officerProfile?.departmentName || officerProfile?.departmentId?.name || '';
+      const wName = officerProfile?.ward?.name || officerProfile?.wardName || officerProfile?.wardId?.name || 'Assigned Ward';
+      const dName = officerProfile?.department?.name || officerProfile?.departmentName || officerProfile?.departmentId?.name || '';
       return dName ? `${wName} • ${dName}` : wName;
     }
     return officerProfile?.assignedArea || 'Municipal Sector';
@@ -119,36 +123,36 @@ const AdminLayout = () => {
   const roleBadge = getRoleBadge();
 
   return (
-    <div className="min-h-screen bg-slate-50 text-slate-900 flex flex-col font-sans">
+    <div className="min-h-screen bg-[#f6f9fc] text-[#0d253d] flex flex-col font-sans">
       {/* Mobile Drawer Backdrop Overlay */}
       {mobileMenuOpen && (
         <div
-          className="fixed inset-0 bg-slate-900/40 backdrop-blur-xs z-40 lg:hidden transition-opacity"
+          className="fixed inset-0 bg-[#0d253d]/40 backdrop-blur-xs z-40 lg:hidden transition-opacity"
           onClick={() => setMobileMenuOpen(false)}
           aria-hidden="true"
         />
       )}
 
-      {/* Sidebar Shell - Light Enterprise Design */}
+      {/* Sidebar Shell - Stripe-Inspired Clean Light Design */}
       <aside
-        className={`w-64 bg-white text-slate-800 h-screen fixed inset-y-0 left-0 z-50 flex flex-col border-r border-slate-200 shadow-sm transition-transform duration-300 ease-in-out ${
+        className={`w-64 bg-white text-[#273951] h-screen fixed inset-y-0 left-0 z-50 flex flex-col border-r border-[#e3e8ee] transition-transform duration-300 ease-in-out ${
           mobileMenuOpen ? 'translate-x-0' : '-translate-x-full lg:translate-x-0'
         }`}
       >
         {/* Sidebar Brand Header with CivicSathi Logo */}
-        <div className="h-16 px-5 border-b border-slate-200 flex items-center justify-between bg-white">
+        <div className="h-16 px-5 border-b border-[#e3e8ee] flex items-center justify-between bg-white">
           <div className="flex items-center gap-3">
             <img
               src="/logo.png"
               alt="CivicSathi Logo"
-              className="w-9 h-9 rounded-xl object-contain shadow-xs border border-slate-100"
+              className="w-9 h-9 rounded-xl object-contain border border-[#e3e8ee] p-0.5"
             />
             <div>
-              <span className="text-base font-extrabold tracking-tight text-slate-900 block leading-tight">
-                Civic<span className="text-indigo-600">Sathi</span>
+              <span className="text-base font-bold tracking-tight text-[#0d253d] block leading-tight">
+                Civic<span className="text-[#533afd]">Sathi</span>
               </span>
-              <span className="text-[10px] text-slate-500 font-semibold tracking-wider uppercase block">
-                Municipal Portal
+              <span className="text-[10px] text-[#64748d] font-semibold tracking-wider uppercase block">
+                Municipal Console
               </span>
             </div>
           </div>
@@ -198,22 +202,22 @@ const AdminLayout = () => {
                 className={({ isActive }) =>
                   `group flex items-center justify-between px-3 py-2.5 rounded-xl text-sm font-medium transition-all ${
                     isActive
-                      ? 'bg-indigo-50 text-indigo-700 border border-indigo-200/80 shadow-2xs font-semibold'
-                      : 'text-slate-600 hover:text-slate-900 hover:bg-slate-100/80'
+                      ? 'bg-[#533afd]/8 text-[#533afd] border border-[#533afd]/20 font-semibold'
+                      : 'text-[#273951] hover:text-[#0d253d] hover:bg-[#f6f9fc]'
                   }`
                 }
               >
                 <div className="flex items-center gap-3">
                   <Icon
-                    className={`w-4 h-4 transition-transform group-hover:scale-110 ${
-                      isActive ? 'text-indigo-600' : 'text-slate-400 group-hover:text-slate-600'
+                    className={`w-4 h-4 transition-transform group-hover:scale-105 ${
+                      isActive ? 'text-[#533afd]' : 'text-[#64748d] group-hover:text-[#273951]'
                     }`}
                   />
                   <span>{item.name}</span>
                 </div>
                 <ChevronRight
                   className={`w-3.5 h-3.5 transition-opacity ${
-                    isActive ? 'text-indigo-600 opacity-100' : 'opacity-0 group-hover:opacity-40 text-slate-400'
+                    isActive ? 'text-[#533afd] opacity-100' : 'opacity-0 group-hover:opacity-40 text-[#64748d]'
                   }`}
                 />
               </NavLink>
@@ -250,7 +254,7 @@ const AdminLayout = () => {
       {/* Content Area takes remaining width: lg:pl-64 flex flex-col flex-1 */}
       <div className="lg:pl-64 flex flex-col flex-1 min-h-screen">
         <AdminHeader onMobileMenuToggle={() => setMobileMenuOpen((prev) => !prev)} />
-        <main className="flex-1 bg-slate-50 p-4 sm:p-6 lg:p-8">
+        <main className="flex-1 bg-[#f6f9fc] p-4 sm:p-6 lg:p-8">
           <Outlet />
         </main>
       </div>

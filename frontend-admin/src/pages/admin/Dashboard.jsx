@@ -394,12 +394,30 @@ const Dashboard = () => {
           </p>
         </div>
 
-        <div className="flex items-center gap-2.5">
+        <div className="flex flex-wrap items-center gap-2.5">
+          {isWardOfficer && (
+            <>
+              <Link
+                to="/admin/officers"
+                className="inline-flex items-center gap-1.5 px-3.5 py-2 bg-white hover:bg-[#f6f9fc] text-[#273951] text-xs font-semibold rounded-full border border-[#e3e8ee] transition-colors"
+              >
+                <Users className="w-3.5 h-3.5 text-[#533afd]" />
+                My Field Officers
+              </Link>
+              <Link
+                to="/admin/officers?action=create"
+                className="inline-flex items-center gap-1.5 px-4 py-2 bg-[#533afd] hover:bg-[#4434d4] text-white text-xs font-semibold rounded-full shadow-sm transition-colors"
+              >
+                <UserCheck className="w-3.5 h-3.5" />
+                + Add Field Officer
+              </Link>
+            </>
+          )}
           <button
             type="button"
             onClick={loadData}
             disabled={loading}
-            className="inline-flex items-center gap-1.5 px-3 py-2 bg-slate-100 hover:bg-slate-200 text-slate-700 text-xs font-semibold rounded-xl border border-slate-200 transition-colors cursor-pointer"
+            className="inline-flex items-center gap-1.5 px-3.5 py-2 bg-[#f6f9fc] hover:bg-slate-200/70 text-[#273951] text-xs font-semibold rounded-full border border-[#e3e8ee] transition-colors cursor-pointer"
           >
             <RefreshCw className={`w-3.5 h-3.5 ${loading ? 'animate-spin' : ''}`} />
             Refresh

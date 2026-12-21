@@ -41,14 +41,14 @@ const Sidebar = ({ isOpen, onClose }) => {
       )}
 
       {/* Drawer */}
-      <div className={`fixed inset-y-0 left-0 w-64 bg-white shadow-xl z-50 transform transition-transform duration-300 ease-in-out ${isOpen ? 'translate-x-0' : '-translate-x-full'}`}>
-        <div className="flex items-center justify-between h-16 px-4 border-b border-gray-200">
+      <div className={`fixed inset-y-0 left-0 w-64 bg-white border-r border-[#e3e8ee] shadow-xl z-50 transform transition-transform duration-300 ease-in-out ${isOpen ? 'translate-x-0' : '-translate-x-full'}`}>
+        <div className="flex items-center justify-between h-16 px-4 border-b border-[#e3e8ee]">
           <div className="flex items-center gap-2.5">
-            <img src="/logo.png" alt="Civic Logo" className="w-8 h-8 rounded-lg object-contain" />
-            <span className="font-extrabold text-lg text-gray-900">Civic</span>
+            <img src="/logo.png" alt="CivicSathi Logo" className="w-8 h-8 rounded-lg object-contain border border-[#e3e8ee] p-0.5" />
+            <span className="font-bold text-lg text-[#0d253d] tracking-tight">Civic<span className="text-[#533afd]">Sathi</span></span>
           </div>
-          <button onClick={onClose} className="p-2 text-gray-500 hover:bg-gray-100 rounded-md">
-            <X className="h-6 w-6" />
+          <button onClick={onClose} className="p-2 text-[#64748d] hover:text-[#0d253d] hover:bg-[#f6f9fc] rounded-lg cursor-pointer">
+            <X className="h-5 w-5" />
           </button>
         </div>
 
@@ -60,25 +60,25 @@ const Sidebar = ({ isOpen, onClose }) => {
               <button
                 key={item.name}
                 onClick={() => handleNavigation(item.path)}
-                className={`w-full flex items-center px-3 py-3 rounded-xl text-sm font-medium transition-colors ${
-                  isActive 
-                    ? 'bg-blue-50 text-blue-700' 
-                    : 'text-gray-700 hover:bg-gray-100'
+                className={`w-full flex items-center px-3 py-2.5 rounded-xl text-sm font-medium transition-colors cursor-pointer ${
+                  isActive
+                    ? 'bg-[#533afd]/8 text-[#533afd] font-semibold'
+                    : 'text-[#273951] hover:bg-[#f6f9fc]'
                 }`}
               >
-                <Icon className={`mr-3 h-5 w-5 ${isActive ? 'text-blue-700' : 'text-gray-400'}`} />
+                <Icon className={`mr-3 h-4 w-4 ${isActive ? 'text-[#533afd]' : 'text-[#64748d]'}`} />
                 {item.name}
               </button>
             );
           })}
         </nav>
 
-        <div className="absolute bottom-0 w-full p-4 border-t border-gray-200">
+        <div className="absolute bottom-0 w-full p-4 border-t border-[#e3e8ee]">
           <button
             onClick={handleLogout}
-            className="w-full flex items-center px-3 py-3 rounded-xl text-sm font-medium text-red-600 hover:bg-red-50 transition-colors"
+            className="w-full flex items-center px-3 py-2.5 rounded-xl text-sm font-medium text-rose-600 hover:bg-rose-50 transition-colors cursor-pointer"
           >
-            <LogOut className="mr-3 h-5 w-5 text-red-500" />
+            <LogOut className="mr-3 h-4 w-4 text-rose-500" />
             Logout
           </button>
         </div>

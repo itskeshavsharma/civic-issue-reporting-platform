@@ -154,15 +154,15 @@ const Navbar = ({ onMenuClick }) => {
   };
 
   return (
-    <nav className="bg-white border-b border-gray-200 fixed w-full top-0 z-30 flex items-center justify-between px-4 h-16 shadow-sm">
+    <nav className="bg-white/95 backdrop-blur-md border-b border-[#e3e8ee] fixed w-full top-0 z-30 flex items-center justify-between px-4 sm:px-6 h-16">
       {/* Left side: Menu & Brand */}
       <div className="flex items-center">
         <button
           onClick={onMenuClick}
-          className="p-2 -ml-2 mr-2 text-gray-500 hover:bg-gray-100 rounded-lg focus:outline-none focus:ring-2 focus:ring-blue-500 transition-colors"
+          className="p-2 -ml-2 mr-2 text-[#64748d] hover:text-[#0d253d] hover:bg-[#f6f9fc] rounded-lg focus:outline-none focus:ring-2 focus:ring-[#533afd]/30 transition-colors cursor-pointer"
           aria-label="Toggle Navigation Menu"
         >
-          <Menu className="h-6 w-6" />
+          <Menu className="h-5 w-5" />
         </button>
         <div
           className="flex items-center cursor-pointer select-none"
@@ -170,14 +170,14 @@ const Navbar = ({ onMenuClick }) => {
         >
           <img
             src="/logo.png"
-            alt="Civic Logo"
-            className="w-9 h-9 rounded-xl object-contain mr-2.5 shadow-sm border border-gray-100"
+            alt="CivicSathi Logo"
+            className="w-9 h-9 rounded-xl object-contain mr-2.5 border border-[#e3e8ee] bg-white p-0.5"
           />
           <div>
-            <span className="font-extrabold text-xl text-gray-900 tracking-tight leading-none block">
-              Civic
+            <span className="font-bold text-lg text-[#0d253d] tracking-tight leading-none block">
+              Civic<span className="text-[#533afd]">Sathi</span>
             </span>
-            <span className="text-[10px] font-semibold text-blue-600 uppercase tracking-wider block leading-none mt-0.5">
+            <span className="text-[10px] font-semibold text-[#64748d] uppercase tracking-wider block leading-none mt-0.5">
               Citizen Portal
             </span>
           </div>
