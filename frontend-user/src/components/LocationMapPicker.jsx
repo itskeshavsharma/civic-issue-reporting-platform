@@ -266,120 +266,124 @@ const LocationMapPicker = ({
     onClose();
   };
 
+  // Prevent background page scroll while modal is open (always cleans up)
+  useEffect(() => {
+    const prev = document.body.style.overflow;
+    document.body.style.overflow = 'hidden';
+    return () => {
+      document.body.style.overflow = prev;
+    };
+  }, []);
+
   return (
-    <div
-      className="fixed inset-0 z-50 flex items-center justify-center p-3 sm:p-5"
-      style={{ background: 'rgba(15, 23, 42, 0.75)', backdropFilter: 'blur(4px)' }}
-    >
-      <div
-        className="bg-white rounded-2xl shadow-2xl w-full max-w-2xl overflow-hidden flex flex-col animate-in fade-in zoom-in duration-200"
-        style={{ height: '88vh', maxHeight: '720px' }}
-      >
+    <div className="fixed inset-0 z-50 flex items-center justify-center p-2 sm:p-4 bg-slate-900/60">
+      <div className="bg-white rounded-lg border border-slate-200 w-full max-w-2xl h-[65vh] sm:h-[75vh] min-h-[460px] max-h-[92vh] overflow-hidden flex flex-col">
         {/* Header */}
-        <div className="flex items-center justify-between px-5 py-4 border-b border-gray-100 bg-white">
-          <div className="flex items-center gap-2 text-gray-900">
-            <div className="p-2 bg-red-50 text-red-600 rounded-xl">
-              <MapPin className="h-5 w-5" />
-            </div>
-            <div>
-              <h3 className="font-bold text-base leading-snug">Set Location on Map</h3>
-              <p className="text-xs text-gray-500">
-                Click anywhere or drag the red pin to set exact complaint location
+        <div className="flex items-center justify-between px-4 py-3 border-b border-slate-200 bg-white shrink-0">
+          <div className="flex items-center gap-2.5 min-w-0">
+            <MapPin className="h-4 w-4 text-blue-900 shrink-0" />
+            <div className="min-w-0">
+              <h3 className="font-semibold text-sm text-slate-900 leading-tight truncate">
+                Set Location on Map
+              </h3>
+              <p className="text-[11px] text-slate-500 truncate">
+                Tap map or drag pin to mark exact location
               </p>
             </div>
           </div>
           <button
+            type="button"
             onClick={onClose}
-            className="p-2 text-gray-400 hover:text-gray-700 hover:bg-gray-100 rounded-xl transition-colors"
+            aria-label="Close map picker"
+            className="min-w-[40px] min-h-[40px] flex items-center justify-center text-slate-500 hover:text-slate-900 hover:bg-slate-100 rounded-md cursor-pointer shrink-0"
           >
             <X className="h-5 w-5" />
           </button>
         </div>
 
         {/* Search Bar & GPS Button */}
-        <div className="p-3 bg-gray-50 border-b border-gray-100 flex gap-2">
-          <form onSubmit={handleSearch} className="flex-1 relative">
-            <input
-              type="text"
-              placeholder="Search area, road, landmark (e.g. Civil Lines, Ajmer)..."
-              value={searchQuery}
-              onChange={(e) => setSearchQuery(e.target.value)}
-              className="w-full bg-white pl-9 pr-20 py-2 text-xs sm:text-sm rounded-xl border border-gray-200 focus:outline-none focus:ring-2 focus:ring-blue-500 shadow-sm"
-            />
-            <Search className="h-4 w-4 text-gray-400 absolute left-3 top-2.5" />
+        <div className="p-2.5 sm:p-3 bg-slate-50 border-b border-slate-200 flex flex-col sm:flex-row gap-2 shrink-0">
+          <form onSubmit={handleSearch} className="flex-1 flex gap-2">
+            <div className="relative flex-1 min-w-0">
+              <Search className="h-4 w-4 text-slate-400 absolute left-3 top-1/2 -translate-y-1/2 pointer-events-none" />
+              <input
+                type="text"
+                placeholder="Search area, road, landmark..."
+                value={searchQuery}
+                onChange={(e) => setSearchQuery(e.target.value)}
+                className="w-full min-h-[40px] bg-white pl-9 pr-3 py-2 text-xs sm:text-sm rounded-md border border-slate-300 focus:outline-none focus:ring-2 focus:ring-blue-900/20 focus:border-blue-900"
+              />
+            </div>
             <button
               type="submit"
               disabled={isSearching}
-              className="absolute right-1.5 top-1.5 px-3 py-1 bg-blue-600 text-white rounded-lg text-xs font-semibold hover:bg-blue-700 disabled:opacity-50"
+              className="min-h-[40px] px-3.5 bg-blue-900 text-white rounded-md text-xs font-semibold hover:bg-blue-800 disabled:opacity-50 cursor-pointer shrink-0"
             >
               {isSearching ? <LoaderCircle className="h-3.5 w-3.5 animate-spin" /> : 'Search'}
             </button>
           </form>
 
           <button
+            type="button"
             onClick={handleLocateMe}
             title="Locate my GPS"
-            className="flex items-center gap-1 px-3 py-2 bg-white text-gray-700 hover:text-blue-600 border border-gray-200 rounded-xl text-xs font-semibold shadow-sm transition-colors"
+            className="min-h-[40px] flex items-center justify-center gap-1.5 px-3 py-2 bg-white text-slate-700 hover:bg-slate-100 border border-slate-300 rounded-md text-xs font-semibold cursor-pointer shrink-0"
           >
-            <Crosshair className="h-4 w-4 text-blue-600" />
-            <span className="hidden sm:inline">GPS</span>
+            <Crosshair className="h-4 w-4 text-blue-900" />
+            <span>Use My GPS</span>
           </button>
         </div>
 
         {searchError && (
-          <div className="px-4 py-1.5 bg-amber-50 text-amber-800 text-xs border-b border-amber-200">
+          <div className="px-4 py-1.5 bg-amber-50 text-amber-800 text-xs border-b border-amber-200 shrink-0">
             {searchError}
           </div>
         )}
 
         {/* Interactive Map Container */}
-        <div className="flex-1 relative w-full h-full min-h-[250px] bg-slate-100">
+        <div className="flex-1 relative w-full min-h-[200px] bg-slate-100">
           <div ref={mapContainerRef} className="w-full h-full" style={{ zIndex: 1 }} />
-
-          {/* Hint Overlay badge */}
-          <div className="absolute top-3 left-1/2 -translate-x-1/2 z-10 bg-white/95 backdrop-blur px-3 py-1.5 rounded-full shadow-md border border-gray-200 text-[11px] font-medium text-gray-700 pointer-events-none flex items-center gap-1.5">
-            <Navigation className="h-3 w-3 text-red-500" />
-            <span>Tap map or drag pin to position</span>
-          </div>
         </div>
 
-        {/* Footer with Selected Address & Confirm Button */}
-        <div className="p-4 bg-white border-t border-gray-100 shadow-lg">
+        {/* Footer */}
+        <div className="p-3 sm:p-4 bg-white border-t border-slate-200 shrink-0">
           <div className="mb-3">
-            <div className="flex items-center justify-between mb-1">
-              <span className="text-[10px] font-bold uppercase tracking-wider text-gray-400">
-                Selected Location Details
+            <div className="flex items-center justify-between gap-2 mb-0.5">
+              <span className="text-[10px] font-semibold uppercase tracking-wider text-slate-500">
+                Selected Address
               </span>
               {isGeocoding && (
-                <span className="flex items-center gap-1 text-[11px] text-blue-600 font-medium">
-                  <LoaderCircle className="h-3 w-3 animate-spin" /> Resolving address...
+                <span className="flex items-center gap-1 text-[11px] text-blue-900 font-medium">
+                  <LoaderCircle className="h-3 w-3 animate-spin" /> Resolving...
                 </span>
               )}
             </div>
 
-            <p className="text-sm font-semibold text-gray-900 leading-snug line-clamp-2">
+            <p className="text-xs sm:text-sm font-medium text-slate-900 leading-snug line-clamp-2 break-words">
               {addressData.formattedAddress}
             </p>
 
-            <div className="flex items-center gap-3 mt-1 text-[11px] font-mono text-gray-500">
+            <div className="flex flex-wrap items-center gap-x-3 gap-y-0.5 mt-1 text-[11px] font-mono tabular-nums text-slate-500">
               <span>Lat: {coords.lat.toFixed(6)}</span>
               <span>Lng: {coords.lng.toFixed(6)}</span>
             </div>
           </div>
 
-          <div className="flex gap-2.5">
+          <div className="flex gap-2">
             <button
+              type="button"
               onClick={onClose}
-              className="flex-1 py-2.5 bg-gray-100 text-gray-700 rounded-xl text-sm font-semibold hover:bg-gray-200 transition-colors"
+              className="flex-1 min-h-[44px] py-2 bg-white border border-slate-300 text-slate-700 rounded-md text-xs sm:text-sm font-semibold hover:bg-slate-50 cursor-pointer"
             >
               Cancel
             </button>
             <button
+              type="button"
               onClick={handleConfirm}
-              className="flex-[2] flex items-center justify-center gap-1.5 py-2.5 bg-blue-600 text-white rounded-xl text-sm font-semibold hover:bg-blue-700 shadow-md transition-colors active:scale-[0.98]"
+              className="flex-[2] min-h-[44px] flex items-center justify-center gap-1.5 py-2 bg-blue-900 text-white rounded-md text-xs sm:text-sm font-semibold hover:bg-blue-800 cursor-pointer"
             >
               <Check className="h-4 w-4" />
-              Confirm This Location
+              Confirm Location
             </button>
           </div>
         </div>

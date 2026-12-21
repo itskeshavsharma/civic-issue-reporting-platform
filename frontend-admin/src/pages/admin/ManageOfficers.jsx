@@ -424,11 +424,11 @@ const ManageOfficers = () => {
   const getRoleStyle = (role) => {
     switch (role) {
       case 'super_admin':
-        return { label: 'Super Admin', bg: 'bg-purple-50 text-purple-800 border-purple-200' };
+        return { label: 'Super Admin', bg: 'bg-slate-100 text-slate-800 border-slate-300' };
       case 'managing_officer':
         return { label: 'Managing Officer', bg: 'bg-blue-50 text-blue-800 border-blue-200' };
       case 'ward_officer':
-        return { label: 'Ward Officer', bg: 'bg-[#533afd]/8 text-[#533afd] border-[#533afd]/20' };
+        return { label: 'Ward Officer', bg: 'bg-blue-50 text-blue-900 border-blue-200' };
       case 'field_officer':
         return { label: 'Field Officer', bg: 'bg-emerald-50 text-emerald-800 border-emerald-200' };
       default:
@@ -448,24 +448,24 @@ const ManageOfficers = () => {
   return (
     <div className="space-y-6 font-sans">
       {/* Header Banner */}
-      <div className="bg-white rounded-2xl p-5 sm:p-6 border border-[#e3e8ee] shadow-[0_2px_6px_rgba(0,55,112,0.04)] flex flex-col md:flex-row md:items-center md:justify-between gap-4">
+      <div className="bg-white rounded-lg p-5 sm:p-6 border border-slate-200 flex flex-col md:flex-row md:items-center md:justify-between gap-4">
         <div>
           <div className="flex flex-wrap items-center gap-2 mb-1.5">
-            <span className="px-2.5 py-0.5 rounded-full text-[10px] font-bold tracking-wider uppercase bg-[#533afd]/8 text-[#533afd] border border-[#533afd]/20">
+            <span className="px-2.5 py-0.5 rounded-full text-[10px] font-bold tracking-wider uppercase bg-blue-50 text-blue-900 border border-blue-200">
               {isWardOfficer ? 'Ward Field Crew' : '5-Tier Municipal Personnel'}
             </span>
             {isWardOfficer && callerWardName && (
-              <span className="inline-flex items-center gap-1 px-2.5 py-0.5 rounded-full text-[10px] font-bold bg-[#f6f9fc] text-[#0d253d] border border-[#e3e8ee]">
-                <Building2 className="w-3 h-3 text-[#533afd]" />
+              <span className="inline-flex items-center gap-1 px-2.5 py-0.5 rounded-full text-[10px] font-bold bg-slate-50 text-slate-900 border border-slate-200">
+                <Building2 className="w-3 h-3 text-blue-900" />
                 {lockedWardLabel}
               </span>
             )}
           </div>
-          <h1 className="text-xl sm:text-2xl font-bold text-[#0d253d] tracking-tight flex items-center gap-2.5">
-            <Users className="w-6 h-6 text-[#533afd]" />
+          <h1 className="text-xl sm:text-2xl font-bold text-slate-900 tracking-tight flex items-center gap-2.5">
+            <Users className="w-6 h-6 text-blue-900" />
             {isWardOfficer ? 'My Field Officers' : 'Manage Officers & Credentials'}
           </h1>
-          <p className="text-xs sm:text-sm text-[#64748d] mt-1">
+          <p className="text-xs sm:text-sm text-slate-500 mt-1">
             {isWardOfficer
               ? `Create, edit, reset passwords, and disable Field Officers assigned to ${lockedWardLabel}.`
               : 'Create, edit, reset passwords, disable/restore accounts, and audit subordinate officers entirely from this portal.'}
@@ -476,7 +476,7 @@ const ManageOfficers = () => {
           <button
             type="button"
             onClick={fetchOfficers}
-            className="inline-flex items-center gap-1.5 px-3.5 py-2 bg-white hover:bg-[#f6f9fc] text-[#273951] text-xs font-semibold rounded-full border border-[#e3e8ee] transition-colors cursor-pointer"
+            className="inline-flex items-center gap-1.5 px-3.5 py-2 bg-white hover:bg-slate-50 text-slate-700 text-xs font-semibold rounded-md border border-slate-200 transition-colors cursor-pointer"
           >
             <RefreshCw className={`w-3.5 h-3.5 ${loading ? 'animate-spin' : ''}`} />
             Refresh
@@ -486,7 +486,7 @@ const ManageOfficers = () => {
             <button
               type="button"
               onClick={openCreateModal}
-              className="inline-flex items-center gap-1.5 px-4 py-2 bg-[#533afd] hover:bg-[#4434d4] active:bg-[#2e2b8c] text-white text-xs font-semibold rounded-full shadow-sm transition-all cursor-pointer"
+              className="inline-flex items-center gap-1.5 px-4 py-2 bg-blue-900 hover:bg-blue-800 active:bg-blue-950 text-white text-xs font-semibold rounded-md transition-all cursor-pointer"
             >
               <UserPlus className="w-3.5 h-3.5" />
               {isWardOfficer ? '+ Add Field Officer' : '+ Add Officer'}
@@ -497,19 +497,19 @@ const ManageOfficers = () => {
 
       {/* Compact Summary KPI Strip */}
       <div className="grid grid-cols-2 sm:grid-cols-4 gap-3 sm:gap-4">
-        <div className="bg-white rounded-2xl p-4 border border-[#e3e8ee] shadow-[0_2px_6px_rgba(0,55,112,0.03)]">
-          <p className="text-[11px] font-semibold uppercase tracking-wider text-[#64748d]">Total Staff</p>
-          <p className="text-2xl font-bold text-[#0d253d] tabular-nums mt-1">{officers.length}</p>
+        <div className="bg-white rounded-lg p-4 border border-slate-200">
+          <p className="text-[11px] font-semibold uppercase tracking-wider text-slate-500">Total Staff</p>
+          <p className="text-2xl font-bold text-slate-900 tabular-nums mt-1">{officers.length}</p>
         </div>
-        <div className="bg-white rounded-2xl p-4 border border-[#e3e8ee] shadow-[0_2px_6px_rgba(0,55,112,0.03)]">
+        <div className="bg-white rounded-lg p-4 border border-slate-200">
           <p className="text-[11px] font-semibold uppercase tracking-wider text-emerald-700">Active</p>
           <p className="text-2xl font-bold text-emerald-700 tabular-nums mt-1">{activeCount}</p>
         </div>
-        <div className="bg-white rounded-2xl p-4 border border-[#e3e8ee] shadow-[0_2px_6px_rgba(0,55,112,0.03)]">
+        <div className="bg-white rounded-lg p-4 border border-slate-200">
           <p className="text-[11px] font-semibold uppercase tracking-wider text-amber-700">On Leave</p>
           <p className="text-2xl font-bold text-amber-700 tabular-nums mt-1">{onLeaveCount}</p>
         </div>
-        <div className="bg-white rounded-2xl p-4 border border-[#e3e8ee] shadow-[0_2px_6px_rgba(0,55,112,0.03)]">
+        <div className="bg-white rounded-lg p-4 border border-slate-200">
           <p className="text-[11px] font-semibold uppercase tracking-wider text-rose-700">Disabled</p>
           <p className="text-2xl font-bold text-rose-700 tabular-nums mt-1">{revokedCount}</p>
         </div>
@@ -518,7 +518,7 @@ const ManageOfficers = () => {
       {/* Global Feedback Banner */}
       {feedback.message && (
         <div
-          className={`p-4 rounded-xl border flex items-center justify-between text-sm ${
+          className={`p-4 rounded-md border flex items-center justify-between text-sm ${
             feedback.type === 'success'
               ? 'bg-emerald-50 text-emerald-800 border-emerald-200'
               : 'bg-rose-50 text-rose-800 border-rose-200'
@@ -543,24 +543,24 @@ const ManageOfficers = () => {
       )}
 
       {/* Officers Roster Table */}
-      <div className="bg-white rounded-2xl border border-[#e3e8ee] shadow-[0_2px_6px_rgba(0,55,112,0.04)] overflow-hidden">
-        <div className="p-4 sm:p-5 border-b border-[#e3e8ee] flex flex-col sm:flex-row sm:items-center sm:justify-between gap-3">
+      <div className="bg-white rounded-lg border border-slate-200 overflow-hidden">
+        <div className="p-4 sm:p-5 border-b border-slate-200 flex flex-col sm:flex-row sm:items-center sm:justify-between gap-3">
           <div className="flex items-center gap-2">
-            <h3 className="text-sm font-bold text-[#0d253d]">Officer Directory</h3>
-            <span className="text-xs bg-[#f6f9fc] text-[#64748d] border border-[#e3e8ee] font-semibold px-2 py-0.5 rounded-full tabular-nums">
+            <h3 className="text-sm font-bold text-slate-900">Officer Directory</h3>
+            <span className="text-xs bg-slate-50 text-slate-500 border border-slate-200 font-semibold px-2 py-0.5 rounded-full tabular-nums">
               {filteredOfficers.length}
             </span>
           </div>
 
           <div className="flex flex-wrap items-center gap-2">
             <div className="relative flex-1 sm:flex-initial min-w-[200px]">
-              <Search className="w-3.5 h-3.5 text-[#64748d] absolute left-3 top-1/2 -translate-y-1/2" />
+              <Search className="w-3.5 h-3.5 text-slate-500 absolute left-3 top-1/2 -translate-y-1/2" />
               <input
                 type="text"
                 placeholder="Search name, email, ward..."
                 value={searchQuery}
                 onChange={(e) => setSearchQuery(e.target.value)}
-                className="w-full pl-8 pr-3 py-1.5 text-xs bg-[#f6f9fc] border border-[#e3e8ee] rounded-lg focus:bg-white focus:ring-2 focus:ring-[#533afd]/30 focus:border-[#533afd] focus:outline-none text-[#0d253d]"
+                className="w-full pl-8 pr-3 py-1.5 text-xs bg-slate-50 border border-slate-200 rounded-lg focus:bg-white focus:ring-2 focus:ring-blue-900/20 focus:border-blue-900 focus:outline-none text-slate-900"
               />
             </div>
 
@@ -568,7 +568,7 @@ const ManageOfficers = () => {
               <select
                 value={roleFilter}
                 onChange={(e) => setRoleFilter(e.target.value)}
-                className="text-xs bg-[#f6f9fc] border border-[#e3e8ee] rounded-lg px-2.5 py-1.5 font-medium text-[#273951] focus:outline-none"
+                className="text-xs bg-slate-50 border border-slate-200 rounded-lg px-2.5 py-1.5 font-medium text-slate-700 focus:outline-none"
               >
                 <option value="ALL">All Roles</option>
                 {isSuperAdmin && <option value="managing_officer">Managing Officers</option>}
@@ -580,7 +580,7 @@ const ManageOfficers = () => {
             <select
               value={statusFilter}
               onChange={(e) => setStatusFilter(e.target.value)}
-              className="text-xs bg-[#f6f9fc] border border-[#e3e8ee] rounded-lg px-2.5 py-1.5 font-medium text-[#273951] focus:outline-none"
+              className="text-xs bg-slate-50 border border-slate-200 rounded-lg px-2.5 py-1.5 font-medium text-slate-700 focus:outline-none"
             >
               <option value="ALL">All Statuses</option>
               <option value="ACTIVE">Active</option>
@@ -591,14 +591,14 @@ const ManageOfficers = () => {
         </div>
 
         {loading ? (
-          <div className="p-12 text-center text-[#64748d]">
-            <Loader2 className="w-7 h-7 animate-spin mx-auto text-[#533afd] mb-2" />
+          <div className="p-12 text-center text-slate-500">
+            <Loader2 className="w-7 h-7 animate-spin mx-auto text-blue-900 mb-2" />
             <p className="text-xs font-medium">Loading municipal personnel...</p>
           </div>
         ) : filteredOfficers.length === 0 ? (
-          <div className="p-12 text-center text-[#64748d]">
+          <div className="p-12 text-center text-slate-500">
             <Users className="w-10 h-10 mx-auto text-slate-300 mb-2" />
-            <p className="text-sm font-semibold text-[#0d253d]">No officers match your filters</p>
+            <p className="text-sm font-semibold text-slate-900">No officers match your filters</p>
             <p className="text-xs mt-1 mb-4">
               {isWardOfficer
                 ? 'Add your first Field Officer to begin dispatching ward complaints.'
@@ -608,7 +608,7 @@ const ManageOfficers = () => {
               <button
                 type="button"
                 onClick={openCreateModal}
-                className="inline-flex items-center gap-1.5 px-4 py-2 bg-[#533afd] hover:bg-[#4434d4] text-white text-xs font-semibold rounded-full cursor-pointer"
+                className="inline-flex items-center gap-1.5 px-4 py-2 bg-blue-900 hover:bg-blue-800 text-white text-xs font-semibold rounded-md cursor-pointer"
               >
                 <UserPlus className="w-3.5 h-3.5" />
                 {isWardOfficer ? '+ Add Field Officer' : '+ Add Officer'}
@@ -616,19 +616,138 @@ const ManageOfficers = () => {
             )}
           </div>
         ) : (
-          <div className="overflow-x-auto">
-            <table className="w-full text-left text-xs">
-              <thead className="bg-[#f6f9fc] text-[#64748d] font-bold uppercase tracking-wider border-b border-[#e3e8ee] text-[10px]">
-                <tr>
-                  <th className="px-4 py-3">Officer</th>
-                  <th className="px-4 py-3">Role</th>
-                  <th className="px-4 py-3">Ward</th>
-                  <th className="px-4 py-3">Department</th>
-                  <th className="px-4 py-3">Status</th>
-                  <th className="px-4 py-3 text-right">Actions</th>
-                </tr>
-              </thead>
-              <tbody className="divide-y divide-[#e3e8ee]">
+          <>
+            {/* Mobile Stacked Cards */}
+            <div className="md:hidden divide-y divide-slate-200">
+              {filteredOfficers.map((o) => {
+                const roleStyle = getRoleStyle(o.role);
+                const isRevoked = !o.isActive;
+                return (
+                  <div
+                    key={o._id}
+                    className={`p-4 space-y-3 ${isRevoked ? 'bg-slate-50/70' : 'bg-white'}`}
+                  >
+                    <div className="flex items-start justify-between gap-2">
+                      <div className="flex items-center gap-3 min-w-0">
+                        {o.photoURL ? (
+                          <img
+                            src={o.photoURL}
+                            alt={o.name}
+                            className="w-9 h-9 rounded-full object-cover border border-slate-200 shrink-0"
+                          />
+                        ) : (
+                          <div className="w-9 h-9 rounded-full bg-blue-50 text-blue-900 border border-blue-200 font-bold flex items-center justify-center text-xs shrink-0">
+                            {(o.name || 'O').charAt(0).toUpperCase()}
+                          </div>
+                        )}
+                        <div className="min-w-0">
+                          <p className="font-semibold text-sm text-slate-900 truncate">{o.name}</p>
+                          <p className="text-xs text-slate-500 truncate">{o.email}</p>
+                          {o.phone && <p className="text-[11px] text-slate-400 tabular-nums">{o.phone}</p>}
+                        </div>
+                      </div>
+                      <span className={`shrink-0 px-2 py-0.5 rounded font-semibold text-[10px] border ${roleStyle.bg}`}>
+                        {roleStyle.label}
+                      </span>
+                    </div>
+
+                    <div className="flex flex-wrap items-center gap-x-4 gap-y-1 text-xs text-slate-600">
+                      <span className="inline-flex items-center gap-1">
+                        <Building2 className="w-3.5 h-3.5 text-slate-400" />
+                        {o.wardId ? `${o.wardId.name || o.wardId}` : (o.role === 'managing_officer' ? 'Citywide' : 'Unassigned')}
+                      </span>
+                      {o.departmentId && (
+                        <span className="inline-flex items-center gap-1">
+                          <Briefcase className="w-3.5 h-3.5 text-slate-400" />
+                          {o.departmentId.name || o.departmentId}
+                        </span>
+                      )}
+                      {isRevoked ? (
+                        <span className="inline-flex items-center gap-1 px-2 py-0.5 rounded text-[10px] font-semibold bg-red-50 text-red-800 border border-red-200">
+                          Disabled
+                        </span>
+                      ) : o.isOnLeave ? (
+                        <span className="inline-flex items-center gap-1 px-2 py-0.5 rounded text-[10px] font-semibold bg-amber-50 text-amber-800 border border-amber-200">
+                          On Leave
+                        </span>
+                      ) : (
+                        <span className="inline-flex items-center gap-1 px-2 py-0.5 rounded text-[10px] font-semibold bg-emerald-50 text-emerald-800 border border-emerald-200">
+                          Active
+                        </span>
+                      )}
+                    </div>
+
+                    <div className="flex flex-wrap items-center gap-1.5 pt-1">
+                      <button
+                        type="button"
+                        onClick={() => openHistoryDrawer(o)}
+                        className="min-h-[38px] px-2.5 py-1.5 rounded-md border border-slate-300 bg-white text-slate-700 text-xs font-semibold inline-flex items-center gap-1 cursor-pointer"
+                      >
+                        <History className="w-3.5 h-3.5" />
+                        History
+                      </button>
+                      {!isRevoked ? (
+                        <>
+                          <button
+                            type="button"
+                            onClick={() => openEditModal(o)}
+                            className="min-h-[38px] px-2.5 py-1.5 rounded-md border border-slate-300 bg-white text-blue-900 text-xs font-semibold inline-flex items-center gap-1 cursor-pointer"
+                          >
+                            <Edit className="w-3.5 h-3.5" />
+                            Edit
+                          </button>
+                          <button
+                            type="button"
+                            onClick={() => openPasswordModal(o)}
+                            className="min-h-[38px] px-2.5 py-1.5 rounded-md border border-amber-300 bg-amber-50 text-amber-900 text-xs font-semibold inline-flex items-center gap-1 cursor-pointer"
+                          >
+                            <KeyRound className="w-3.5 h-3.5" />
+                            Password
+                          </button>
+                          <button
+                            type="button"
+                            onClick={() => setOfficerToRevoke(o)}
+                            className="min-h-[38px] px-2.5 py-1.5 rounded-md border border-red-200 bg-red-50 text-red-800 text-xs font-semibold inline-flex items-center gap-1 cursor-pointer"
+                          >
+                            <Trash2 className="w-3.5 h-3.5" />
+                            Revoke
+                          </button>
+                        </>
+                      ) : (
+                        <button
+                          type="button"
+                          disabled={restoringId === o._id}
+                          onClick={() => handleRestoreOfficer(o)}
+                          className="min-h-[38px] px-3 py-1.5 rounded-md border border-emerald-300 bg-emerald-50 text-emerald-800 text-xs font-semibold inline-flex items-center gap-1 cursor-pointer disabled:opacity-50"
+                        >
+                          {restoringId === o._id ? (
+                            <Loader2 className="w-3.5 h-3.5 animate-spin" />
+                          ) : (
+                            <RotateCcw className="w-3.5 h-3.5" />
+                          )}
+                          Restore
+                        </button>
+                      )}
+                    </div>
+                  </div>
+                );
+              })}
+            </div>
+
+            {/* Desktop Table */}
+            <div className="hidden md:block overflow-x-auto">
+              <table className="w-full text-left text-xs">
+                <thead className="bg-slate-50 text-slate-500 font-semibold uppercase tracking-wider border-b border-slate-200 text-[11px]">
+                  <tr>
+                    <th className="px-4 py-3">Officer</th>
+                    <th className="px-4 py-3">Role</th>
+                    <th className="px-4 py-3">Ward</th>
+                    <th className="px-4 py-3">Department</th>
+                    <th className="px-4 py-3">Status</th>
+                    <th className="px-4 py-3 text-right">Actions</th>
+                  </tr>
+                </thead>
+                <tbody className="divide-y divide-slate-200">
                 {filteredOfficers.map((o) => {
                   const roleStyle = getRoleStyle(o.role);
                   const isRevoked = !o.isActive;
@@ -636,7 +755,7 @@ const ManageOfficers = () => {
                   return (
                     <tr
                       key={o._id}
-                      className={`hover:bg-[#f6f9fc]/70 transition-colors ${isRevoked ? 'bg-slate-50/60 opacity-80' : ''}`}
+                      className={`hover:bg-slate-50 transition-colors ${isRevoked ? 'bg-slate-50/60 opacity-80' : ''}`}
                     >
                       <td className="px-4 py-3.5">
                         <div className="flex items-center gap-3">
@@ -644,16 +763,16 @@ const ManageOfficers = () => {
                             <img
                               src={o.photoURL}
                               alt={o.name}
-                              className="w-8 h-8 rounded-full object-cover border border-[#e3e8ee]"
+                              className="w-8 h-8 rounded-full object-cover border border-slate-200"
                             />
                           ) : (
-                            <div className="w-8 h-8 rounded-full bg-[#533afd]/10 text-[#533afd] font-bold flex items-center justify-center text-xs shrink-0">
+                            <div className="w-8 h-8 rounded-full bg-blue-50 text-blue-900 font-bold flex items-center justify-center text-xs shrink-0">
                               {(o.name || 'O').charAt(0).toUpperCase()}
                             </div>
                           )}
                           <div className="min-w-0">
-                            <p className="font-semibold text-[#0d253d] truncate">{o.name}</p>
-                            <p className="text-[#64748d] text-[11px] truncate">{o.email}</p>
+                            <p className="font-semibold text-slate-900 truncate">{o.name}</p>
+                            <p className="text-slate-500 text-[11px] truncate">{o.email}</p>
                             {o.phone && <p className="text-slate-400 text-[10px] tabular-nums">{o.phone}</p>}
                           </div>
                         </div>
@@ -667,15 +786,15 @@ const ManageOfficers = () => {
 
                       <td className="px-4 py-3.5">
                         {o.wardId ? (
-                          <div className="flex items-center gap-1.5 text-[#273951] font-medium">
-                            <Building2 className="w-3.5 h-3.5 text-[#533afd]" />
+                          <div className="flex items-center gap-1.5 text-slate-700 font-medium">
+                            <Building2 className="w-3.5 h-3.5 text-blue-900" />
                             <span>{o.wardId.name || o.wardId}</span>
                             {o.wardId.code && (
-                              <span className="text-[10px] text-[#64748d] font-mono">({o.wardId.code})</span>
+                              <span className="text-[10px] text-slate-500 font-mono">({o.wardId.code})</span>
                             )}
                           </div>
                         ) : (
-                          <span className="text-[#64748d] italic">
+                          <span className="text-slate-500 italic">
                             {o.role === 'managing_officer' ? 'Citywide' : 'Unassigned'}
                           </span>
                         )}
@@ -683,8 +802,8 @@ const ManageOfficers = () => {
 
                       <td className="px-4 py-3.5">
                         {o.departmentId ? (
-                          <div className="flex items-center gap-1.5 text-[#273951] font-medium">
-                            <Briefcase className="w-3.5 h-3.5 text-[#64748d]" />
+                          <div className="flex items-center gap-1.5 text-slate-700 font-medium">
+                            <Briefcase className="w-3.5 h-3.5 text-slate-500" />
                             <span>{o.departmentId.name || o.departmentId}</span>
                           </div>
                         ) : (
@@ -700,7 +819,7 @@ const ManageOfficers = () => {
                               Disabled
                             </span>
                             {o.revokedAt && (
-                              <p className="text-[10px] text-[#64748d] mt-0.5 tabular-nums">
+                              <p className="text-[10px] text-slate-500 mt-0.5 tabular-nums">
                                 {new Date(o.revokedAt).toLocaleDateString()}
                               </p>
                             )}
@@ -724,7 +843,7 @@ const ManageOfficers = () => {
                             type="button"
                             onClick={() => openHistoryDrawer(o)}
                             title="View Audit History"
-                            className="p-1.5 bg-[#f6f9fc] hover:bg-[#533afd]/10 text-[#64748d] hover:text-[#533afd] rounded-lg border border-transparent hover:border-[#533afd]/20 transition-colors cursor-pointer"
+                            className="p-1.5 bg-slate-50 hover:bg-blue-50 text-slate-500 hover:text-blue-900 rounded-lg border border-transparent hover:border-blue-200 transition-colors cursor-pointer"
                           >
                             <History className="w-3.5 h-3.5" />
                           </button>
@@ -735,7 +854,7 @@ const ManageOfficers = () => {
                                 type="button"
                                 onClick={() => openEditModal(o)}
                                 title="Edit Details & Email"
-                                className="p-1.5 bg-[#f6f9fc] hover:bg-blue-50 text-[#64748d] hover:text-blue-700 rounded-lg border border-transparent hover:border-blue-200 transition-colors cursor-pointer"
+                                className="p-1.5 bg-slate-50 hover:bg-blue-50 text-slate-500 hover:text-blue-700 rounded-lg border border-transparent hover:border-blue-200 transition-colors cursor-pointer"
                               >
                                 <Edit className="w-3.5 h-3.5" />
                               </button>
@@ -744,7 +863,7 @@ const ManageOfficers = () => {
                                 type="button"
                                 onClick={() => openPasswordModal(o)}
                                 title="Reset / Change Password"
-                                className="p-1.5 bg-[#f6f9fc] hover:bg-amber-50 text-[#64748d] hover:text-amber-700 rounded-lg border border-transparent hover:border-amber-200 transition-colors cursor-pointer"
+                                className="p-1.5 bg-slate-50 hover:bg-amber-50 text-slate-500 hover:text-amber-700 rounded-lg border border-transparent hover:border-amber-200 transition-colors cursor-pointer"
                               >
                                 <KeyRound className="w-3.5 h-3.5" />
                               </button>
@@ -753,7 +872,7 @@ const ManageOfficers = () => {
                                 type="button"
                                 onClick={() => setOfficerToRevoke(o)}
                                 title="Disable / Revoke Account"
-                                className="p-1.5 bg-[#f6f9fc] hover:bg-rose-50 text-[#64748d] hover:text-rose-700 rounded-lg border border-transparent hover:border-rose-200 transition-colors cursor-pointer"
+                                className="p-1.5 bg-slate-50 hover:bg-rose-50 text-slate-500 hover:text-rose-700 rounded-lg border border-transparent hover:border-rose-200 transition-colors cursor-pointer"
                               >
                                 <Trash2 className="w-3.5 h-3.5" />
                               </button>
@@ -784,6 +903,7 @@ const ManageOfficers = () => {
               </tbody>
             </table>
           </div>
+          </>
         )}
       </div>
 
@@ -791,18 +911,18 @@ const ManageOfficers = () => {
       {/* MODAL 1: Create Officer                                             */}
       {/* =================================================================== */}
       {createModalOpen && (
-        <div className="fixed inset-0 bg-[#0d253d]/50 backdrop-blur-xs flex items-center justify-center p-4 z-50">
-          <div className="bg-white rounded-2xl max-w-lg w-full shadow-2xl border border-[#e3e8ee] overflow-hidden max-h-[92vh] flex flex-col">
-            <div className="px-6 py-4 border-b border-[#e3e8ee] bg-[#f6f9fc] flex items-center justify-between">
+        <div className="fixed inset-0 bg-slate-900/60 flex items-center justify-center p-4 z-50">
+          <div className="bg-white rounded-lg max-w-lg w-full max-h-[90vh] overflow-y-auto border border-slate-200 overflow-hidden max-h-[92vh] flex flex-col">
+            <div className="px-6 py-4 border-b border-slate-200 bg-slate-50 flex items-center justify-between">
               <div className="flex items-center gap-2.5">
-                <div className="w-8 h-8 rounded-xl bg-[#533afd]/10 text-[#533afd] flex items-center justify-center">
+                <div className="w-8 h-8 rounded-md bg-blue-50 text-blue-900 flex items-center justify-center">
                   <UserPlus className="w-4 h-4" />
                 </div>
                 <div>
-                  <h3 className="text-sm font-bold text-[#0d253d]">
+                  <h3 className="text-sm font-bold text-slate-900">
                     {isWardOfficer ? 'Add Field Officer' : 'Create Municipal Officer'}
                   </h3>
-                  <p className="text-[11px] text-[#64748d]">
+                  <p className="text-[11px] text-slate-500">
                     Automatically provisions Firebase Auth + MongoDB profile
                   </p>
                 </div>
@@ -810,7 +930,7 @@ const ManageOfficers = () => {
               <button
                 type="button"
                 onClick={() => setCreateModalOpen(false)}
-                className="p-1.5 text-[#64748d] hover:text-[#0d253d] rounded-lg hover:bg-white cursor-pointer"
+                className="p-1.5 text-slate-500 hover:text-slate-900 rounded-lg hover:bg-white cursor-pointer"
               >
                 <X className="w-5 h-5" />
               </button>
@@ -821,7 +941,7 @@ const ManageOfficers = () => {
               <input type="password" name="prevent_autofill_pwd" tabIndex="-1" className="hidden" aria-hidden="true" autoComplete="new-password" />
 
               {createError && (
-                <div className="p-3 rounded-xl bg-rose-50 border border-rose-200 text-rose-800 text-xs font-medium flex items-start gap-2">
+                <div className="p-3 rounded-md bg-rose-50 border border-rose-200 text-rose-800 text-xs font-medium flex items-start gap-2">
                   <AlertCircle className="w-4 h-4 text-rose-600 shrink-0 mt-0.5" />
                   <span>{createError}</span>
                 </div>
@@ -829,7 +949,7 @@ const ManageOfficers = () => {
 
               <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
                 <div>
-                  <label className="block text-[11px] font-bold uppercase tracking-wider text-[#273951] mb-1">
+                  <label className="block text-[11px] font-bold uppercase tracking-wider text-slate-700 mb-1">
                     Full Name *
                   </label>
                   <input
@@ -838,33 +958,33 @@ const ManageOfficers = () => {
                     placeholder="e.g. Ramesh Kumar"
                     value={fullName}
                     onChange={(e) => setFullName(e.target.value)}
-                    className="w-full px-3 py-2 text-sm bg-white border border-[#cbd5e1] rounded-xl focus:ring-2 focus:ring-[#533afd]/30 focus:border-[#533afd] focus:outline-none"
+                    className="w-full px-3 py-2 text-sm bg-white border border-slate-300 rounded-md focus:ring-2 focus:ring-blue-900/20 focus:border-blue-900 focus:outline-none"
                   />
                 </div>
 
                 <div>
-                  <label className="block text-[11px] font-bold uppercase tracking-wider text-[#273951] mb-1">
+                  <label className="block text-[11px] font-bold uppercase tracking-wider text-slate-700 mb-1">
                     Phone Number
                   </label>
                   <div className="relative">
-                    <Phone className="w-3.5 h-3.5 text-[#64748d] absolute left-3 top-1/2 -translate-y-1/2" />
+                    <Phone className="w-3.5 h-3.5 text-slate-500 absolute left-3 top-1/2 -translate-y-1/2" />
                     <input
                       type="tel"
                       placeholder="+91 98765 43210"
                       value={phone}
                       onChange={(e) => setPhone(e.target.value)}
-                      className="w-full pl-9 pr-3 py-2 text-sm bg-white border border-[#cbd5e1] rounded-xl focus:ring-2 focus:ring-[#533afd]/30 focus:border-[#533afd] focus:outline-none"
+                      className="w-full pl-9 pr-3 py-2 text-sm bg-white border border-slate-300 rounded-md focus:ring-2 focus:ring-blue-900/20 focus:border-blue-900 focus:outline-none"
                     />
                   </div>
                 </div>
               </div>
 
               <div>
-                <label className="block text-[11px] font-bold uppercase tracking-wider text-[#273951] mb-1">
+                <label className="block text-[11px] font-bold uppercase tracking-wider text-slate-700 mb-1">
                   Official Email *
                 </label>
                 <div className="relative">
-                  <Mail className="w-3.5 h-3.5 text-[#64748d] absolute left-3 top-1/2 -translate-y-1/2" />
+                  <Mail className="w-3.5 h-3.5 text-slate-500 absolute left-3 top-1/2 -translate-y-1/2" />
                   <input
                     type="email"
                     required
@@ -872,17 +992,17 @@ const ManageOfficers = () => {
                     placeholder="officer@civic.jaipur.in"
                     value={email}
                     onChange={(e) => setEmail(e.target.value)}
-                    className="w-full pl-9 pr-3 py-2 text-sm bg-white border border-[#cbd5e1] rounded-xl focus:ring-2 focus:ring-[#533afd]/30 focus:border-[#533afd] focus:outline-none"
+                    className="w-full pl-9 pr-3 py-2 text-sm bg-white border border-slate-300 rounded-md focus:ring-2 focus:ring-blue-900/20 focus:border-blue-900 focus:outline-none"
                   />
                 </div>
               </div>
 
               <div>
-                <label className="block text-[11px] font-bold uppercase tracking-wider text-[#273951] mb-1">
+                <label className="block text-[11px] font-bold uppercase tracking-wider text-slate-700 mb-1">
                   Initial Password (min 6 chars) *
                 </label>
                 <div className="relative">
-                  <Lock className="w-3.5 h-3.5 text-[#64748d] absolute left-3 top-1/2 -translate-y-1/2" />
+                  <Lock className="w-3.5 h-3.5 text-slate-500 absolute left-3 top-1/2 -translate-y-1/2" />
                   <input
                     type={showCreatePwd ? 'text' : 'password'}
                     required
@@ -891,13 +1011,13 @@ const ManageOfficers = () => {
                     placeholder="Minimum 6 characters"
                     value={password}
                     onChange={(e) => setPassword(e.target.value)}
-                    className="w-full pl-9 pr-10 py-2 text-sm bg-white border border-[#cbd5e1] rounded-xl focus:ring-2 focus:ring-[#533afd]/30 focus:border-[#533afd] focus:outline-none"
+                    className="w-full pl-9 pr-10 py-2 text-sm bg-white border border-slate-300 rounded-md focus:ring-2 focus:ring-blue-900/20 focus:border-blue-900 focus:outline-none"
                   />
                   <button
                     type="button"
                     onClick={() => setShowCreatePwd((p) => !p)}
                     aria-label={showCreatePwd ? 'Hide password' : 'Show password'}
-                    className="absolute right-3 top-1/2 -translate-y-1/2 text-[#64748d] hover:text-[#0d253d] cursor-pointer"
+                    className="absolute right-3 top-1/2 -translate-y-1/2 text-slate-500 hover:text-slate-900 cursor-pointer"
                   >
                     {showCreatePwd ? <EyeOff className="w-4 h-4" /> : <Eye className="w-4 h-4" />}
                   </button>
@@ -906,11 +1026,11 @@ const ManageOfficers = () => {
 
               {/* Role (Locked badge for ward_officer) */}
               <div>
-                <label className="block text-[11px] font-bold uppercase tracking-wider text-[#273951] mb-1">
+                <label className="block text-[11px] font-bold uppercase tracking-wider text-slate-700 mb-1">
                   Role *
                 </label>
                 {isWardOfficer ? (
-                  <div className="flex items-center justify-between px-3 py-2 bg-[#f6f9fc] border border-[#e3e8ee] rounded-xl text-sm font-semibold text-[#0d253d]">
+                  <div className="flex items-center justify-between px-3 py-2 bg-slate-50 border border-slate-200 rounded-md text-sm font-semibold text-slate-900">
                     <span className="flex items-center gap-2">
                       <ShieldCheck className="w-4 h-4 text-emerald-600" />
                       Field Officer (Ground Crew)
@@ -923,7 +1043,7 @@ const ManageOfficers = () => {
                   <select
                     value={selectedRole}
                     onChange={(e) => setSelectedRole(e.target.value)}
-                    className="w-full px-3 py-2 text-sm bg-white border border-[#cbd5e1] rounded-xl focus:ring-2 focus:ring-[#533afd]/30 focus:border-[#533afd] focus:outline-none"
+                    className="w-full px-3 py-2 text-sm bg-white border border-slate-300 rounded-md focus:ring-2 focus:ring-blue-900/20 focus:border-blue-900 focus:outline-none"
                   >
                     {allowedCreateRoles.map((r) => (
                       <option key={r.value} value={r.value}>
@@ -937,16 +1057,16 @@ const ManageOfficers = () => {
               {/* Ward (Locked read-only badge for ward_officer) */}
               {(isWardOfficer || selectedRole !== 'managing_officer') && (
                 <div>
-                  <label className="block text-[11px] font-bold uppercase tracking-wider text-[#273951] mb-1">
+                  <label className="block text-[11px] font-bold uppercase tracking-wider text-slate-700 mb-1">
                     Assigned Ward *
                   </label>
                   {isWardOfficer ? (
-                    <div className="flex items-center justify-between px-3 py-2 bg-[#f6f9fc] border border-[#e3e8ee] rounded-xl text-sm font-semibold text-[#0d253d]">
+                    <div className="flex items-center justify-between px-3 py-2 bg-slate-50 border border-slate-200 rounded-md text-sm font-semibold text-slate-900">
                       <span className="flex items-center gap-2">
-                        <Building2 className="w-4 h-4 text-[#533afd]" />
+                        <Building2 className="w-4 h-4 text-blue-900" />
                         {lockedWardLabel}
                       </span>
-                      <span className="text-[10px] font-bold uppercase px-2 py-0.5 rounded-full bg-[#533afd]/10 text-[#533afd] border border-[#533afd]/20">
+                      <span className="text-[10px] font-bold uppercase px-2 py-0.5 rounded-full bg-blue-50 text-blue-900 border border-blue-200">
                         Your Ward
                       </span>
                     </div>
@@ -955,7 +1075,7 @@ const ManageOfficers = () => {
                       required
                       value={selectedWard}
                       onChange={(e) => setSelectedWard(e.target.value)}
-                      className="w-full px-3 py-2 text-sm bg-white border border-[#cbd5e1] rounded-xl focus:ring-2 focus:ring-[#533afd]/30 focus:border-[#533afd] focus:outline-none"
+                      className="w-full px-3 py-2 text-sm bg-white border border-slate-300 rounded-md focus:ring-2 focus:ring-blue-900/20 focus:border-blue-900 focus:outline-none"
                     >
                       <option value="">-- Select Master Ward --</option>
                       {wards.map((w) => (
@@ -971,14 +1091,14 @@ const ManageOfficers = () => {
               {/* Department Dropdown (live from Master Departments API) */}
               {(isWardOfficer || selectedRole === 'field_officer') && (
                 <div>
-                  <label className="block text-[11px] font-bold uppercase tracking-wider text-[#273951] mb-1">
+                  <label className="block text-[11px] font-bold uppercase tracking-wider text-slate-700 mb-1">
                     Department *
                   </label>
                   <select
                     required
                     value={selectedDepartment}
                     onChange={(e) => setSelectedDepartment(e.target.value)}
-                    className="w-full px-3 py-2 text-sm bg-white border border-[#cbd5e1] rounded-xl focus:ring-2 focus:ring-[#533afd]/30 focus:border-[#533afd] focus:outline-none"
+                    className="w-full px-3 py-2 text-sm bg-white border border-slate-300 rounded-md focus:ring-2 focus:ring-blue-900/20 focus:border-blue-900 focus:outline-none"
                   >
                     <option value="">-- Select Department --</option>
                     {departments.map((d) => (
@@ -990,19 +1110,19 @@ const ManageOfficers = () => {
                 </div>
               )}
 
-              <div className="flex items-center justify-end gap-2.5 pt-4 border-t border-[#e3e8ee]">
+              <div className="flex items-center justify-end gap-2.5 pt-4 border-t border-slate-200">
                 <button
                   type="button"
                   onClick={() => setCreateModalOpen(false)}
                   disabled={isSubmitting}
-                  className="px-4 py-2 text-xs font-semibold text-[#64748d] hover:bg-[#f6f9fc] rounded-full cursor-pointer"
+                  className="px-4 py-2 text-xs font-semibold text-slate-700 hover:bg-slate-50 border border-slate-300 rounded-md cursor-pointer"
                 >
                   Cancel
                 </button>
                 <button
                   type="submit"
                   disabled={isSubmitting}
-                  className="inline-flex items-center gap-1.5 px-5 py-2 text-xs font-semibold text-white bg-[#533afd] hover:bg-[#4434d4] rounded-full shadow-sm disabled:opacity-50 cursor-pointer"
+                  className="inline-flex items-center gap-1.5 px-5 py-2 text-xs font-semibold text-white bg-blue-900 hover:bg-blue-800 rounded-md disabled:opacity-50 cursor-pointer"
                 >
                   {isSubmitting ? <Loader2 className="w-3.5 h-3.5 animate-spin" /> : <UserPlus className="w-3.5 h-3.5" />}
                   {isWardOfficer ? 'Create Field Officer' : 'Create Officer'}
@@ -1017,22 +1137,22 @@ const ManageOfficers = () => {
       {/* MODAL 2: Edit Officer Details (incl. Email sync + On Leave)         */}
       {/* =================================================================== */}
       {editingOfficer && (
-        <div className="fixed inset-0 bg-[#0d253d]/50 backdrop-blur-xs flex items-center justify-center p-4 z-50">
-          <div className="bg-white rounded-2xl max-w-lg w-full shadow-2xl border border-[#e3e8ee] overflow-hidden max-h-[92vh] flex flex-col">
-            <div className="px-6 py-4 border-b border-[#e3e8ee] bg-[#f6f9fc] flex items-center justify-between">
+        <div className="fixed inset-0 bg-slate-900/60 flex items-center justify-center p-4 z-50">
+          <div className="bg-white rounded-lg max-w-lg w-full max-h-[90vh] overflow-y-auto border border-slate-200 overflow-hidden max-h-[92vh] flex flex-col">
+            <div className="px-6 py-4 border-b border-slate-200 bg-slate-50 flex items-center justify-between">
               <div className="flex items-center gap-2.5">
-                <div className="w-8 h-8 rounded-xl bg-blue-50 text-blue-700 flex items-center justify-center">
+                <div className="w-8 h-8 rounded-md bg-blue-50 text-blue-700 flex items-center justify-center">
                   <Edit className="w-4 h-4" />
                 </div>
                 <div>
-                  <h3 className="text-sm font-bold text-[#0d253d]">Edit Officer: {editingOfficer.name}</h3>
-                  <p className="text-[11px] text-[#64748d]">Updates sync directly to Firebase Auth & MongoDB</p>
+                  <h3 className="text-sm font-bold text-slate-900">Edit Officer: {editingOfficer.name}</h3>
+                  <p className="text-[11px] text-slate-500">Updates sync directly to Firebase Auth & MongoDB</p>
                 </div>
               </div>
               <button
                 type="button"
                 onClick={() => setEditingOfficer(null)}
-                className="p-1.5 text-[#64748d] hover:text-[#0d253d] rounded-lg hover:bg-white cursor-pointer"
+                className="p-1.5 text-slate-500 hover:text-slate-900 rounded-lg hover:bg-white cursor-pointer"
               >
                 <X className="w-5 h-5" />
               </button>
@@ -1040,14 +1160,14 @@ const ManageOfficers = () => {
 
             <form onSubmit={handleSaveEdit} className="p-6 space-y-4 overflow-y-auto">
               {editError && (
-                <div className="p-3 rounded-xl bg-rose-50 border border-rose-200 text-rose-800 text-xs font-medium flex items-start gap-2">
+                <div className="p-3 rounded-md bg-rose-50 border border-rose-200 text-rose-800 text-xs font-medium flex items-start gap-2">
                   <AlertCircle className="w-4 h-4 text-rose-600 shrink-0 mt-0.5" />
                   <span>{editError}</span>
                 </div>
               )}
 
               <div>
-                <label className="block text-[11px] font-bold uppercase tracking-wider text-[#273951] mb-1">
+                <label className="block text-[11px] font-bold uppercase tracking-wider text-slate-700 mb-1">
                   Full Name *
                 </label>
                 <input
@@ -1055,51 +1175,51 @@ const ManageOfficers = () => {
                   required
                   value={editName}
                   onChange={(e) => setEditName(e.target.value)}
-                  className="w-full px-3 py-2 text-sm bg-white border border-[#cbd5e1] rounded-xl focus:ring-2 focus:ring-[#533afd]/30 focus:border-[#533afd] focus:outline-none"
+                  className="w-full px-3 py-2 text-sm bg-white border border-slate-300 rounded-md focus:ring-2 focus:ring-blue-900/20 focus:border-blue-900 focus:outline-none"
                 />
               </div>
 
               <div>
-                <label className="block text-[11px] font-bold uppercase tracking-wider text-[#273951] mb-1">
+                <label className="block text-[11px] font-bold uppercase tracking-wider text-slate-700 mb-1">
                   Official Email *
                 </label>
                 <div className="relative">
-                  <Mail className="w-3.5 h-3.5 text-[#64748d] absolute left-3 top-1/2 -translate-y-1/2" />
+                  <Mail className="w-3.5 h-3.5 text-slate-500 absolute left-3 top-1/2 -translate-y-1/2" />
                   <input
                     type="email"
                     required
                     value={editEmail}
                     onChange={(e) => setEditEmail(e.target.value)}
-                    className="w-full pl-9 pr-3 py-2 text-sm bg-white border border-[#cbd5e1] rounded-xl focus:ring-2 focus:ring-[#533afd]/30 focus:border-[#533afd] focus:outline-none"
+                    className="w-full pl-9 pr-3 py-2 text-sm bg-white border border-slate-300 rounded-md focus:ring-2 focus:ring-blue-900/20 focus:border-blue-900 focus:outline-none"
                   />
                 </div>
               </div>
 
               <div>
-                <label className="block text-[11px] font-bold uppercase tracking-wider text-[#273951] mb-1">
+                <label className="block text-[11px] font-bold uppercase tracking-wider text-slate-700 mb-1">
                   Phone Number
                 </label>
                 <input
                   type="tel"
                   value={editPhone}
                   onChange={(e) => setEditPhone(e.target.value)}
-                  className="w-full px-3 py-2 text-sm bg-white border border-[#cbd5e1] rounded-xl focus:ring-2 focus:ring-[#533afd]/30 focus:border-[#533afd] focus:outline-none"
+                  className="w-full px-3 py-2 text-sm bg-white border border-slate-300 rounded-md focus:ring-2 focus:ring-blue-900/20 focus:border-blue-900 focus:outline-none"
                 />
               </div>
 
               {/* Ward (Read-only locked badge for ward_officer) */}
               {editingOfficer.role !== 'managing_officer' && (
                 <div>
-                  <label className="block text-[11px] font-bold uppercase tracking-wider text-[#273951] mb-1">
+                  <label className="block text-[11px] font-bold uppercase tracking-wider text-slate-700 mb-1">
                     Assigned Ward
                   </label>
                   {isWardOfficer ? (
-                    <div className="flex items-center justify-between px-3 py-2 bg-[#f6f9fc] border border-[#e3e8ee] rounded-xl text-sm font-semibold text-[#0d253d]">
+                    <div className="flex items-center justify-between px-3 py-2 bg-slate-50 border border-slate-200 rounded-md text-sm font-semibold text-slate-900">
                       <span className="flex items-center gap-2">
-                        <Building2 className="w-4 h-4 text-[#533afd]" />
+                        <Building2 className="w-4 h-4 text-blue-900" />
                         {lockedWardLabel}
                       </span>
-                      <span className="text-[10px] font-bold uppercase px-2 py-0.5 rounded-full bg-[#533afd]/10 text-[#533afd] border border-[#533afd]/20">
+                      <span className="text-[10px] font-bold uppercase px-2 py-0.5 rounded-full bg-blue-50 text-blue-900 border border-blue-200">
                         Locked
                       </span>
                     </div>
@@ -1107,7 +1227,7 @@ const ManageOfficers = () => {
                     <select
                       value={editWard}
                       onChange={(e) => setEditWard(e.target.value)}
-                      className="w-full px-3 py-2 text-sm bg-white border border-[#cbd5e1] rounded-xl focus:ring-2 focus:ring-[#533afd]/30 focus:border-[#533afd] focus:outline-none"
+                      className="w-full px-3 py-2 text-sm bg-white border border-slate-300 rounded-md focus:ring-2 focus:ring-blue-900/20 focus:border-blue-900 focus:outline-none"
                     >
                       <option value="">-- No Ward Assigned --</option>
                       {wards.map((w) => (
@@ -1123,13 +1243,13 @@ const ManageOfficers = () => {
               {/* Department Reassignment */}
               {editingOfficer.role === 'field_officer' && (
                 <div>
-                  <label className="block text-[11px] font-bold uppercase tracking-wider text-[#273951] mb-1">
+                  <label className="block text-[11px] font-bold uppercase tracking-wider text-slate-700 mb-1">
                     Department
                   </label>
                   <select
                     value={editDept}
                     onChange={(e) => setEditDept(e.target.value)}
-                    className="w-full px-3 py-2 text-sm bg-white border border-[#cbd5e1] rounded-xl focus:ring-2 focus:ring-[#533afd]/30 focus:border-[#533afd] focus:outline-none"
+                    className="w-full px-3 py-2 text-sm bg-white border border-slate-300 rounded-md focus:ring-2 focus:ring-blue-900/20 focus:border-blue-900 focus:outline-none"
                   >
                     <option value="">-- No Department Assigned --</option>
                     {departments.map((d) => (
@@ -1142,10 +1262,10 @@ const ManageOfficers = () => {
               )}
 
               {/* On Leave Toggle */}
-              <div className="p-3.5 rounded-xl bg-[#f6f9fc] border border-[#e3e8ee] flex items-center justify-between gap-4">
+              <div className="p-3.5 rounded-md bg-slate-50 border border-slate-200 flex items-center justify-between gap-4">
                 <div>
-                  <span className="text-xs font-bold text-[#0d253d] block">Mark Officer as On Leave</span>
-                  <p className="text-[11px] text-[#64748d]">
+                  <span className="text-xs font-bold text-slate-900 block">Mark Officer as On Leave</span>
+                  <p className="text-[11px] text-slate-500">
                     Alerts supervisors to reassign active tasks to available crew.
                   </p>
                 </div>
@@ -1166,19 +1286,19 @@ const ManageOfficers = () => {
                 </button>
               </div>
 
-              <div className="flex items-center justify-end gap-2.5 pt-4 border-t border-[#e3e8ee]">
+              <div className="flex items-center justify-end gap-2.5 pt-4 border-t border-slate-200">
                 <button
                   type="button"
                   onClick={() => setEditingOfficer(null)}
                   disabled={isEditing}
-                  className="px-4 py-2 text-xs font-semibold text-[#64748d] hover:bg-[#f6f9fc] rounded-full cursor-pointer"
+                  className="px-4 py-2 text-xs font-semibold text-slate-700 hover:bg-slate-50 border border-slate-300 rounded-md cursor-pointer"
                 >
                   Cancel
                 </button>
                 <button
                   type="submit"
                   disabled={isEditing}
-                  className="inline-flex items-center gap-1.5 px-5 py-2 text-xs font-semibold text-white bg-[#533afd] hover:bg-[#4434d4] rounded-full shadow-sm disabled:opacity-50 cursor-pointer"
+                  className="inline-flex items-center gap-1.5 px-5 py-2 text-xs font-semibold text-white bg-blue-900 hover:bg-blue-800 rounded-md disabled:opacity-50 cursor-pointer"
                 >
                   {isEditing ? <Loader2 className="w-3.5 h-3.5 animate-spin" /> : <CheckCircle2 className="w-3.5 h-3.5" />}
                   Save Changes
@@ -1193,16 +1313,16 @@ const ManageOfficers = () => {
       {/* MODAL 3: Reset / Change Subordinate Password                        */}
       {/* =================================================================== */}
       {passwordOfficer && (
-        <div className="fixed inset-0 bg-[#0d253d]/50 backdrop-blur-xs flex items-center justify-center p-4 z-50">
-          <div className="bg-white rounded-2xl max-w-md w-full shadow-2xl border border-[#e3e8ee] overflow-hidden">
-            <div className="px-6 py-4 border-b border-[#e3e8ee] bg-[#f6f9fc] flex items-center justify-between">
+        <div className="fixed inset-0 bg-slate-900/60 flex items-center justify-center p-4 z-50">
+          <div className="bg-white rounded-lg max-w-md w-full max-h-[90vh] overflow-y-auto border border-slate-200 overflow-hidden">
+            <div className="px-6 py-4 border-b border-slate-200 bg-slate-50 flex items-center justify-between">
               <div className="flex items-center gap-2.5">
-                <div className="w-8 h-8 rounded-xl bg-amber-50 text-amber-700 flex items-center justify-center border border-amber-200">
+                <div className="w-8 h-8 rounded-md bg-amber-50 text-amber-700 flex items-center justify-center border border-amber-200">
                   <KeyRound className="w-4 h-4" />
                 </div>
                 <div>
-                  <h3 className="text-sm font-bold text-[#0d253d]">Reset Officer Password</h3>
-                  <p className="text-[11px] text-[#64748d] truncate max-w-[260px]">
+                  <h3 className="text-sm font-bold text-slate-900">Reset Officer Password</h3>
+                  <p className="text-[11px] text-slate-500 truncate max-w-[260px]">
                     {passwordOfficer.name} ({passwordOfficer.email})
                   </p>
                 </div>
@@ -1210,7 +1330,7 @@ const ManageOfficers = () => {
               <button
                 type="button"
                 onClick={() => setPasswordOfficer(null)}
-                className="p-1.5 text-[#64748d] hover:text-[#0d253d] rounded-lg hover:bg-white cursor-pointer"
+                className="p-1.5 text-slate-500 hover:text-slate-900 rounded-lg hover:bg-white cursor-pointer"
               >
                 <X className="w-5 h-5" />
               </button>
@@ -1218,18 +1338,18 @@ const ManageOfficers = () => {
 
             <form onSubmit={handleResetPassword} autoComplete="off" className="p-6 space-y-4">
               {pwdError && (
-                <div className="p-3 rounded-xl bg-rose-50 border border-rose-200 text-rose-800 text-xs font-medium flex items-start gap-2">
+                <div className="p-3 rounded-md bg-rose-50 border border-rose-200 text-rose-800 text-xs font-medium flex items-start gap-2">
                   <AlertCircle className="w-4 h-4 text-rose-600 shrink-0 mt-0.5" />
                   <span>{pwdError}</span>
                 </div>
               )}
 
               <div>
-                <label className="block text-[11px] font-bold uppercase tracking-wider text-[#273951] mb-1">
+                <label className="block text-[11px] font-bold uppercase tracking-wider text-slate-700 mb-1">
                   New Password (min 6 chars) *
                 </label>
                 <div className="relative">
-                  <Lock className="w-3.5 h-3.5 text-[#64748d] absolute left-3 top-1/2 -translate-y-1/2" />
+                  <Lock className="w-3.5 h-3.5 text-slate-500 absolute left-3 top-1/2 -translate-y-1/2" />
                   <input
                     type={showNewPwd ? 'text' : 'password'}
                     required
@@ -1238,13 +1358,13 @@ const ManageOfficers = () => {
                     placeholder="Enter new password"
                     value={newPassword}
                     onChange={(e) => setNewPassword(e.target.value)}
-                    className="w-full pl-9 pr-10 py-2 text-sm bg-white border border-[#cbd5e1] rounded-xl focus:ring-2 focus:ring-[#533afd]/30 focus:border-[#533afd] focus:outline-none"
+                    className="w-full pl-9 pr-10 py-2 text-sm bg-white border border-slate-300 rounded-md focus:ring-2 focus:ring-blue-900/20 focus:border-blue-900 focus:outline-none"
                   />
                   <button
                     type="button"
                     onClick={() => setShowNewPwd((v) => !v)}
                     aria-label={showNewPwd ? 'Hide password' : 'Show password'}
-                    className="absolute right-3 top-1/2 -translate-y-1/2 text-[#64748d] hover:text-[#0d253d] cursor-pointer"
+                    className="absolute right-3 top-1/2 -translate-y-1/2 text-slate-500 hover:text-slate-900 cursor-pointer"
                   >
                     {showNewPwd ? <EyeOff className="w-4 h-4" /> : <Eye className="w-4 h-4" />}
                   </button>
@@ -1252,11 +1372,11 @@ const ManageOfficers = () => {
               </div>
 
               <div>
-                <label className="block text-[11px] font-bold uppercase tracking-wider text-[#273951] mb-1">
+                <label className="block text-[11px] font-bold uppercase tracking-wider text-slate-700 mb-1">
                   Confirm New Password *
                 </label>
                 <div className="relative">
-                  <Lock className="w-3.5 h-3.5 text-[#64748d] absolute left-3 top-1/2 -translate-y-1/2" />
+                  <Lock className="w-3.5 h-3.5 text-slate-500 absolute left-3 top-1/2 -translate-y-1/2" />
                   <input
                     type={showConfirmPwd ? 'text' : 'password'}
                     required
@@ -1265,36 +1385,36 @@ const ManageOfficers = () => {
                     placeholder="Re-enter new password"
                     value={confirmPassword}
                     onChange={(e) => setConfirmPassword(e.target.value)}
-                    className="w-full pl-9 pr-10 py-2 text-sm bg-white border border-[#cbd5e1] rounded-xl focus:ring-2 focus:ring-[#533afd]/30 focus:border-[#533afd] focus:outline-none"
+                    className="w-full pl-9 pr-10 py-2 text-sm bg-white border border-slate-300 rounded-md focus:ring-2 focus:ring-blue-900/20 focus:border-blue-900 focus:outline-none"
                   />
                   <button
                     type="button"
                     onClick={() => setShowConfirmPwd((v) => !v)}
                     aria-label={showConfirmPwd ? 'Hide password' : 'Show password'}
-                    className="absolute right-3 top-1/2 -translate-y-1/2 text-[#64748d] hover:text-[#0d253d] cursor-pointer"
+                    className="absolute right-3 top-1/2 -translate-y-1/2 text-slate-500 hover:text-slate-900 cursor-pointer"
                   >
                     {showConfirmPwd ? <EyeOff className="w-4 h-4" /> : <Eye className="w-4 h-4" />}
                   </button>
                 </div>
               </div>
 
-              <p className="text-[11px] text-[#64748d] bg-[#f6f9fc] border border-[#e3e8ee] p-3 rounded-xl">
+              <p className="text-[11px] text-slate-500 bg-slate-50 border border-slate-200 p-3 rounded-md">
                 This updates the officer's password directly in Firebase Auth and signs out any existing sessions.
               </p>
 
-              <div className="flex items-center justify-end gap-2.5 pt-2 border-t border-[#e3e8ee]">
+              <div className="flex items-center justify-end gap-2.5 pt-2 border-t border-slate-200">
                 <button
                   type="button"
                   onClick={() => setPasswordOfficer(null)}
                   disabled={isResettingPwd}
-                  className="px-4 py-2 text-xs font-semibold text-[#64748d] hover:bg-[#f6f9fc] rounded-full cursor-pointer"
+                  className="px-4 py-2 text-xs font-semibold text-slate-700 hover:bg-slate-50 border border-slate-300 rounded-md cursor-pointer"
                 >
                   Cancel
                 </button>
                 <button
                   type="submit"
                   disabled={isResettingPwd}
-                  className="inline-flex items-center gap-1.5 px-5 py-2 text-xs font-semibold text-white bg-amber-600 hover:bg-amber-700 rounded-full shadow-sm disabled:opacity-50 cursor-pointer"
+                  className="inline-flex items-center gap-1.5 px-5 py-2 text-xs font-semibold text-white bg-amber-700 hover:bg-amber-800 rounded-md disabled:opacity-50 cursor-pointer"
                 >
                   {isResettingPwd ? <Loader2 className="w-3.5 h-3.5 animate-spin" /> : <KeyRound className="w-3.5 h-3.5" />}
                   Update Password
@@ -1309,32 +1429,32 @@ const ManageOfficers = () => {
       {/* MODAL 4: Revoke / Disable Account Confirmation                      */}
       {/* =================================================================== */}
       {officerToRevoke && (
-        <div className="fixed inset-0 bg-[#0d253d]/50 backdrop-blur-xs flex items-center justify-center p-4 z-50">
-          <div className="bg-white rounded-2xl max-w-md w-full p-6 shadow-2xl border border-[#e3e8ee]">
+        <div className="fixed inset-0 bg-slate-900/60 flex items-center justify-center p-4 z-50">
+          <div className="bg-white rounded-lg max-w-md w-full max-h-[90vh] overflow-y-auto p-5 sm:p-6 border border-slate-200">
             <div className="flex items-center gap-3 mb-3 text-rose-600">
               <div className="w-10 h-10 rounded-full bg-rose-50 flex items-center justify-center border border-rose-200">
                 <AlertTriangle className="w-5 h-5" />
               </div>
-              <h3 className="text-base font-bold text-[#0d253d]">Disable / Revoke Officer Account?</h3>
+              <h3 className="text-base font-bold text-slate-900">Disable / Revoke Officer Account?</h3>
             </div>
 
-            <p className="text-xs text-[#273951] leading-relaxed mb-4">
+            <p className="text-xs text-slate-700 leading-relaxed mb-4">
               Are you sure you want to disable access for{' '}
-              <span className="font-bold text-[#0d253d]">{officerToRevoke.name}</span> (
-              <span className="text-[#64748d]">{officerToRevoke.email}</span>)?
+              <span className="font-bold text-slate-900">{officerToRevoke.name}</span> (
+              <span className="text-slate-500">{officerToRevoke.email}</span>)?
               <br />
               <br />
-              <strong className="text-[#0d253d]">History is preserved:</strong> Their account will be disabled in
+              <strong className="text-slate-900">History is preserved:</strong> Their account will be disabled in
               Firebase Auth so they cannot log in, while all past tickets and audit logs stay permanently visible. You can
               re-enable them anytime with the Restore button.
             </p>
 
-            <div className="flex items-center justify-end gap-2.5 pt-3 border-t border-[#e3e8ee]">
+            <div className="flex items-center justify-end gap-2.5 pt-3 border-t border-slate-200">
               <button
                 type="button"
                 onClick={() => setOfficerToRevoke(null)}
                 disabled={isRevoking}
-                className="px-4 py-2 text-xs font-semibold text-[#64748d] hover:bg-[#f6f9fc] rounded-full cursor-pointer"
+                className="px-4 py-2 text-xs font-semibold text-slate-700 hover:bg-slate-50 border border-slate-300 rounded-md cursor-pointer"
               >
                 Cancel
               </button>
@@ -1342,7 +1462,7 @@ const ManageOfficers = () => {
                 type="button"
                 onClick={handleConfirmRevoke}
                 disabled={isRevoking}
-                className="px-4 py-2 text-xs font-semibold text-white bg-rose-600 hover:bg-rose-700 rounded-full shadow-sm transition-colors flex items-center gap-1.5 cursor-pointer"
+                className="px-4 py-2 text-xs font-semibold text-white bg-red-700 hover:bg-red-800 rounded-md transition-colors flex items-center gap-1.5 cursor-pointer"
               >
                 {isRevoking ? <Loader2 className="w-3.5 h-3.5 animate-spin" /> : <Trash2 className="w-3.5 h-3.5" />}
                 Disable Account
@@ -1356,48 +1476,48 @@ const ManageOfficers = () => {
       {/* DRAWER 5: Officer History & Immutable Audit Trail                   */}
       {/* =================================================================== */}
       {historyOfficer && (
-        <div className="fixed inset-0 bg-[#0d253d]/50 backdrop-blur-xs flex justify-end z-50">
-          <div className="bg-white w-full max-w-2xl h-full shadow-2xl flex flex-col border-l border-[#e3e8ee] overflow-hidden">
-            <div className="p-5 border-b border-[#e3e8ee] bg-[#f6f9fc] flex items-center justify-between">
+        <div className="fixed inset-0 bg-slate-900/60 flex justify-end z-50">
+          <div className="bg-white w-full max-w-2xl h-full flex flex-col border-l border-slate-200 overflow-hidden">
+            <div className="p-5 border-b border-slate-200 bg-slate-50 flex items-center justify-between">
               <div>
                 <div className="flex items-center gap-2">
-                  <History className="w-5 h-5 text-[#533afd]" />
-                  <h3 className="text-base font-bold text-[#0d253d]">Audit Trail: {historyOfficer.name}</h3>
+                  <History className="w-5 h-5 text-blue-900" />
+                  <h3 className="text-base font-bold text-slate-900">Audit Trail: {historyOfficer.name}</h3>
                 </div>
-                <p className="text-xs text-[#64748d] mt-0.5">
-                  Role: <span className="font-semibold text-[#273951]">{historyOfficer.role}</span> • {historyOfficer.email}
+                <p className="text-xs text-slate-500 mt-0.5">
+                  Role: <span className="font-semibold text-slate-700">{historyOfficer.role}</span> • {historyOfficer.email}
                 </p>
               </div>
               <button
                 type="button"
                 onClick={() => setHistoryOfficer(null)}
-                className="p-1.5 text-[#64748d] hover:text-[#0d253d] rounded-lg hover:bg-white cursor-pointer"
+                className="p-1.5 text-slate-500 hover:text-slate-900 rounded-lg hover:bg-white cursor-pointer"
               >
                 <X className="w-5 h-5" />
               </button>
             </div>
 
-            <div className="grid grid-cols-2 sm:grid-cols-4 gap-2 p-4 bg-[#f6f9fc]/60 border-b border-[#e3e8ee] text-center text-xs">
-              <div className="bg-white p-2.5 rounded-xl border border-[#e3e8ee]">
-                <span className="text-[10px] text-[#64748d] block uppercase font-bold">Assigned Tickets</span>
-                <span className="text-base font-bold text-[#533afd] tabular-nums">
+            <div className="grid grid-cols-2 sm:grid-cols-4 gap-2 p-4 bg-slate-50 border-b border-slate-200 text-center text-xs">
+              <div className="bg-white p-2.5 rounded-md border border-slate-200">
+                <span className="text-[10px] text-slate-500 block uppercase font-bold">Assigned Tickets</span>
+                <span className="text-base font-bold text-blue-900 tabular-nums">
                   {historyData?.assignedTicketsCount ?? '...'}
                 </span>
               </div>
-              <div className="bg-white p-2.5 rounded-xl border border-[#e3e8ee]">
-                <span className="text-[10px] text-[#64748d] block uppercase font-bold">Audit Events</span>
+              <div className="bg-white p-2.5 rounded-md border border-slate-200">
+                <span className="text-[10px] text-slate-500 block uppercase font-bold">Audit Events</span>
                 <span className="text-base font-bold text-blue-700 tabular-nums">
                   {historyData?.auditLogsCount ?? '...'}
                 </span>
               </div>
-              <div className="bg-white p-2.5 rounded-xl border border-[#e3e8ee]">
-                <span className="text-[10px] text-[#64748d] block uppercase font-bold">Ward</span>
-                <span className="text-xs font-bold text-[#0d253d] truncate block">
+              <div className="bg-white p-2.5 rounded-md border border-slate-200">
+                <span className="text-[10px] text-slate-500 block uppercase font-bold">Ward</span>
+                <span className="text-xs font-bold text-slate-900 truncate block">
                   {historyOfficer.wardId?.name || 'N/A'}
                 </span>
               </div>
-              <div className="bg-white p-2.5 rounded-xl border border-[#e3e8ee]">
-                <span className="text-[10px] text-[#64748d] block uppercase font-bold">Account</span>
+              <div className="bg-white p-2.5 rounded-md border border-slate-200">
+                <span className="text-[10px] text-slate-500 block uppercase font-bold">Account</span>
                 <span
                   className={`text-xs font-bold block ${
                     historyOfficer.isActive ? 'text-emerald-700' : 'text-rose-700'
@@ -1408,14 +1528,14 @@ const ManageOfficers = () => {
               </div>
             </div>
 
-            <div className="flex border-b border-[#e3e8ee] px-4 bg-white">
+            <div className="flex border-b border-slate-200 px-4 bg-white">
               <button
                 type="button"
                 onClick={() => setHistoryTab('tickets')}
                 className={`py-3 px-4 text-xs font-bold border-b-2 transition-colors cursor-pointer ${
                   historyTab === 'tickets'
-                    ? 'border-[#533afd] text-[#533afd]'
-                    : 'border-transparent text-[#64748d] hover:text-[#0d253d]'
+                    ? 'border-blue-900 text-blue-900'
+                    : 'border-transparent text-slate-500 hover:text-slate-900'
                 }`}
               >
                 Assigned Grievances ({historyData?.assignedTicketsCount || 0})
@@ -1425,8 +1545,8 @@ const ManageOfficers = () => {
                 onClick={() => setHistoryTab('audit')}
                 className={`py-3 px-4 text-xs font-bold border-b-2 transition-colors cursor-pointer ${
                   historyTab === 'audit'
-                    ? 'border-[#533afd] text-[#533afd]'
-                    : 'border-transparent text-[#64748d] hover:text-[#0d253d]'
+                    ? 'border-blue-900 text-blue-900'
+                    : 'border-transparent text-slate-500 hover:text-slate-900'
                 }`}
               >
                 Action Audit Logs ({historyData?.auditLogsCount || 0})
@@ -1435,21 +1555,21 @@ const ManageOfficers = () => {
 
             <div className="flex-1 overflow-y-auto p-4">
               {loadingHistory ? (
-                <div className="py-16 text-center text-[#64748d]">
-                  <Loader2 className="w-7 h-7 animate-spin mx-auto text-[#533afd] mb-2" />
+                <div className="py-16 text-center text-slate-500">
+                  <Loader2 className="w-7 h-7 animate-spin mx-auto text-blue-900 mb-2" />
                   <p className="text-xs">Loading officer history & audit records...</p>
                 </div>
               ) : historyTab === 'tickets' ? (
                 <div className="space-y-3">
                   {historyData?.assignedTickets?.length === 0 ? (
-                    <div className="text-center py-12 text-[#64748d] text-xs">
+                    <div className="text-center py-12 text-slate-500 text-xs">
                       No grievance tickets assigned to this officer yet.
                     </div>
                   ) : (
                     historyData?.assignedTickets?.map((t) => (
-                      <div key={t._id} className="p-3.5 bg-[#f6f9fc] rounded-xl border border-[#e3e8ee] space-y-1.5">
+                      <div key={t._id} className="p-3.5 bg-slate-50 rounded-md border border-slate-200 space-y-1.5">
                         <div className="flex items-center justify-between text-xs">
-                          <span className="font-bold text-[#0d253d]">
+                          <span className="font-bold text-slate-900">
                             {typeof t.title === 'object' ? t.title?.en || t.title?.hi : t.title}
                           </span>
                           <span
@@ -1464,12 +1584,12 @@ const ManageOfficers = () => {
                             {t.status}
                           </span>
                         </div>
-                        <p className="text-[11px] text-[#64748d] line-clamp-1">
+                        <p className="text-[11px] text-slate-500 line-clamp-1">
                           {typeof t.description === 'object'
                             ? t.description?.en || t.description?.hi
                             : t.description || (t.title?.hi ? t.title.hi : '')}
                         </p>
-                        <div className="flex items-center justify-between text-[10px] text-[#64748d] pt-1">
+                        <div className="flex items-center justify-between text-[10px] text-slate-500 pt-1">
                           <span>{t.address?.areaName || t.address?.formattedAddress || 'Location'}</span>
                           <span className="tabular-nums">{new Date(t.createdAt).toLocaleString()}</span>
                         </div>
@@ -1480,30 +1600,30 @@ const ManageOfficers = () => {
               ) : (
                 <div className="space-y-3">
                   {historyData?.auditLogs?.length === 0 ? (
-                    <div className="text-center py-12 text-[#64748d] text-xs">
+                    <div className="text-center py-12 text-slate-500 text-xs">
                       No audit events logged for this officer.
                     </div>
                   ) : (
                     historyData?.auditLogs?.map((log) => (
-                      <div key={log._id} className="p-3.5 bg-[#f6f9fc] rounded-xl border border-[#e3e8ee] space-y-1">
+                      <div key={log._id} className="p-3.5 bg-slate-50 rounded-md border border-slate-200 space-y-1">
                         <div className="flex items-center justify-between text-xs">
-                          <span className="font-bold text-[#533afd]">{log.action}</span>
-                          <span className="text-[10px] text-[#64748d] tabular-nums">
+                          <span className="font-bold text-blue-900">{log.action}</span>
+                          <span className="text-[10px] text-slate-500 tabular-nums">
                             {new Date(log.timestamp).toLocaleString()}
                           </span>
                         </div>
                         {log.reason && (
-                          <p className="text-[11px] text-[#273951] italic bg-white p-2 rounded-lg border border-[#e3e8ee]">
+                          <p className="text-[11px] text-slate-700 italic bg-white p-2 rounded-lg border border-slate-200">
                             "{log.reason}"
                           </p>
                         )}
-                        <div className="flex items-center justify-between text-[10px] text-[#64748d] pt-1">
+                        <div className="flex items-center justify-between text-[10px] text-slate-500 pt-1">
                           <span>
-                            Transition: <strong className="text-[#0d253d]">{log.fromStatus || 'None'}</strong> →{' '}
-                            <strong className="text-[#0d253d]">{log.toStatus || 'None'}</strong>
+                            Transition: <strong className="text-slate-900">{log.fromStatus || 'None'}</strong> →{' '}
+                            <strong className="text-slate-900">{log.toStatus || 'None'}</strong>
                           </span>
                           {log.complaintId && (
-                            <span className="text-[#64748d] truncate max-w-[200px]">
+                            <span className="text-slate-500 truncate max-w-[200px]">
                               Ticket:{' '}
                               {typeof log.complaintId.title === 'object'
                                 ? log.complaintId.title.en

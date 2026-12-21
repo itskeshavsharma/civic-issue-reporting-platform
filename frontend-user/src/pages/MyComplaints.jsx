@@ -113,12 +113,22 @@ const StatusBadge = ({ status }) => {
 
 // ─── Detail Modal with Citizen Confirmation & Reopen ─────────────────────────
 const DetailModal = ({ complaint, onClose, onCitizenAction }) => {
-  if (!complaint) return null;
   const [showComparison, setShowComparison] = useState(false);
   const [showReopenInput, setShowReopenInput] = useState(false);
   const [reopenReason, setReopenReason] = useState('');
   const [actionLoading, setActionLoading] = useState(false);
   const [actionToast, setActionToast] = useState('');
+
+  useEffect(() => {
+    if (!complaint) return;
+    const prev = document.body.style.overflow;
+    document.body.style.overflow = 'hidden';
+    return () => {
+      document.body.style.overflow = prev;
+    };
+  }, [complaint]);
+
+  if (!complaint) return null;
 
   const workInProgress = complaint.workInProgress || {};
   const resolutionProof = complaint.resolutionProof || {};
@@ -146,21 +156,23 @@ const DetailModal = ({ complaint, onClose, onCitizenAction }) => {
 
   return (
     <div
-      className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-slate-900/60 backdrop-blur-xs"
+      className="fixed inset-0 z-50 flex items-center justify-center p-3 bg-slate-900/60"
       onClick={onClose}
     >
       <div
-        className="bg-white rounded-2xl shadow-2xl w-full max-w-xl overflow-y-auto max-h-[92vh]"
+        className="bg-white rounded-lg border border-slate-200 w-full max-w-xl overflow-y-auto max-h-[90vh]"
         onClick={(e) => e.stopPropagation()}
       >
-        <div className="flex items-center justify-between px-6 pt-5 pb-4 border-b border-gray-100">
-          <div>
-            <h2 className="text-lg font-bold text-gray-900">Complaint Details</h2>
-            <span className="font-mono text-xs text-gray-400">ID: {complaint.id}</span>
+        <div className="sticky top-0 z-10 bg-white flex items-center justify-between px-4 sm:px-6 py-3.5 border-b border-slate-200">
+          <div className="min-w-0">
+            <h2 className="text-base font-semibold text-slate-900">Complaint Details</h2>
+            <span className="font-mono text-[11px] tabular-nums text-slate-500 break-all">ID: {complaint.id}</span>
           </div>
           <button
+            type="button"
             onClick={onClose}
-            className="p-1.5 rounded-lg text-gray-400 hover:bg-gray-100 hover:text-gray-700 transition-colors"
+            aria-label="Close details"
+            className="min-w-[40px] min-h-[40px] flex items-center justify-center rounded-md text-slate-500 hover:bg-slate-100 hover:text-slate-900 cursor-pointer shrink-0"
           >
             <X className="w-5 h-5" />
           </button>
@@ -168,69 +180,69 @@ const DetailModal = ({ complaint, onClose, onCitizenAction }) => {
 
         {/* Action Toast Feedback */}
         {actionToast && (
-          <div className="mx-6 mt-4 p-3 rounded-xl bg-emerald-50 border border-emerald-200 text-emerald-800 text-xs font-semibold flex items-center gap-2">
-            <CheckCircle2 className="w-4 h-4 text-emerald-600 flex-shrink-0" />
+          <div className="mx-4 sm:mx-6 mt-4 p-3 rounded-md bg-emerald-50 border border-emerald-200 text-emerald-800 text-xs font-semibold flex items-center gap-2">
+            <CheckCircle2 className="w-4 h-4 text-emerald-700 shrink-0" />
             <span>{actionToast}</span>
           </div>
         )}
 
         {/* Primary Reported Image */}
-        <div className="w-full overflow-hidden bg-gray-100 relative">
+        <div className="w-full overflow-hidden bg-slate-100 relative border-b border-slate-200">
           {complaint.boundingBox && complaint.boundingBox.some((v) => v > 0) ? (
             <BoundingBoxCanvas imageUrl={complaint.image} boundingBox={complaint.boundingBox} />
           ) : (
             <img src={complaint.image} alt={complaint.title} className="w-full h-56 object-cover" />
           )}
-          <div className="absolute top-2 left-2 bg-black/60 backdrop-blur-sm text-white text-[10px] font-semibold px-2 py-0.5 rounded">
+          <div className="absolute top-2 left-2 bg-slate-900/80 text-white text-[10px] font-semibold px-2 py-0.5 rounded">
             Citizen Reported Image
           </div>
         </div>
 
-        <div className="px-6 py-5 space-y-4">
-          <div className="flex items-start justify-between gap-3">
-            <div>
-              <h3 className="text-xl font-bold text-gray-900">{complaint.title}</h3>
-              {complaint.titleHi && <p className="text-xs text-gray-500 mt-0.5">{complaint.titleHi}</p>}
+        <div className="px-4 sm:px-6 py-5 space-y-4">
+          <div className="flex flex-wrap items-start justify-between gap-2">
+            <div className="min-w-0">
+              <h3 className="text-lg sm:text-xl font-bold text-slate-900 break-words">{complaint.title}</h3>
+              {complaint.titleHi && <p className="text-xs text-slate-500 mt-0.5 break-words">{complaint.titleHi}</p>}
             </div>
             <StatusBadge status={complaint.status} />
           </div>
 
           <div className="flex flex-wrap gap-2">
             <span
-              className={`text-[11px] font-bold px-2.5 py-0.5 rounded-md uppercase border ${getSeverityBadge(
+              className={`text-[11px] font-semibold px-2 py-0.5 rounded uppercase border ${getSeverityBadge(
                 complaint.severity
               )}`}
             >
               Severity: {complaint.severity}
             </span>
             {complaint.reportCount > 1 && (
-              <span className="text-[11px] font-bold px-2.5 py-0.5 rounded-md bg-amber-50 text-amber-800 border border-amber-200 flex items-center gap-1">
-                <Layers className="w-3 h-3 text-amber-600" />
+              <span className="text-[11px] font-semibold px-2 py-0.5 rounded bg-amber-50 text-amber-800 border border-amber-200 inline-flex items-center gap-1 tabular-nums">
+                <Layers className="w-3 h-3 text-amber-700" />
                 {complaint.reportCount} Citizens Reported
               </span>
             )}
             {complaint.wardName && (
-              <span className="text-[11px] font-bold px-2.5 py-0.5 rounded-md bg-indigo-50 text-indigo-800 border border-indigo-200 flex items-center gap-1">
-                <Building2 className="w-3 h-3 text-indigo-600" />
+              <span className="text-[11px] font-semibold px-2 py-0.5 rounded bg-slate-100 text-slate-800 border border-slate-200 inline-flex items-center gap-1">
+                <Building2 className="w-3 h-3 text-slate-600" />
                 {complaint.wardName}
               </span>
             )}
             {complaint.deptName && (
-              <span className="text-[11px] font-bold px-2.5 py-0.5 rounded-md bg-blue-50 text-blue-800 border border-blue-200 flex items-center gap-1">
-                <Briefcase className="w-3 h-3 text-blue-600" />
+              <span className="text-[11px] font-semibold px-2 py-0.5 rounded bg-blue-50 text-blue-900 border border-blue-200 inline-flex items-center gap-1">
+                <Briefcase className="w-3 h-3 text-blue-900" />
                 {complaint.deptName}
               </span>
             )}
           </div>
 
-          <div className="space-y-1.5 text-sm text-gray-600 bg-gray-50 p-3 rounded-xl border border-gray-100">
-            <div className="flex items-center gap-2">
-              <MapPin className="w-4 h-4 text-gray-400 shrink-0" />
-              <span className="text-xs font-medium">{complaint.location}</span>
+          <div className="space-y-1.5 text-sm text-slate-700 bg-slate-50 p-3 rounded-md border border-slate-200">
+            <div className="flex items-start gap-2">
+              <MapPin className="w-4 h-4 text-slate-500 shrink-0 mt-0.5" />
+              <span className="text-xs font-medium break-words">{complaint.location}</span>
             </div>
             <div className="flex items-center gap-2">
-              <Clock className="w-4 h-4 text-gray-400 shrink-0" />
-              <span className="text-xs">
+              <Clock className="w-4 h-4 text-slate-500 shrink-0" />
+              <span className="text-xs tabular-nums">
                 {complaint.date} &bull; {complaint.time}
               </span>
             </div>
@@ -238,16 +250,16 @@ const DetailModal = ({ complaint, onClose, onCitizenAction }) => {
 
           {/* Under Working Details */}
           {['In Progress', 'Under Working'].includes(complaint.rawStatus) && (
-            <div className="p-4 bg-blue-50/70 border border-blue-200 rounded-xl space-y-2">
-              <div className="flex items-center gap-2 text-blue-900 font-bold text-sm">
-                <Wrench className="w-4 h-4 text-blue-600" />
+            <div className="p-4 bg-blue-50 border border-blue-200 rounded-md space-y-2">
+              <div className="flex items-center gap-2 text-blue-900 font-semibold text-sm">
+                <Wrench className="w-4 h-4 text-blue-900" />
                 <span>Municipal Field Status</span>
               </div>
-              <p className="text-xs text-blue-800">
+              <p className="text-xs text-slate-700">
                 {workInProgress.officialRemark || 'Municipal team dispatched and actively resolving the issue.'}
               </p>
               {workInProgress.imageUrl && (
-                <div className="mt-2 rounded-lg overflow-hidden border border-blue-200">
+                <div className="mt-2 rounded-md overflow-hidden border border-blue-200">
                   <img src={workInProgress.imageUrl} alt="On Site Inspection" className="w-full h-44 object-cover" />
                 </div>
               )}
@@ -256,48 +268,48 @@ const DetailModal = ({ complaint, onClose, onCitizenAction }) => {
 
           {/* Resolved Proof Details (Before vs After) */}
           {['Resolved', 'Closed'].includes(complaint.rawStatus) && (
-            <div className="p-4 bg-emerald-50 border border-emerald-200 rounded-xl space-y-3">
-              <div className="flex items-center justify-between">
-                <div className="flex items-center gap-2 text-emerald-900 font-bold text-sm">
-                  <ShieldCheck className="w-4 h-4 text-emerald-600" />
+            <div className="p-4 bg-emerald-50 border border-emerald-200 rounded-md space-y-3">
+              <div className="flex flex-wrap items-center justify-between gap-2">
+                <div className="flex items-center gap-2 text-emerald-900 font-semibold text-sm">
+                  <ShieldCheck className="w-4 h-4 text-emerald-700" />
                   <span>Resolution Verification</span>
                 </div>
                 <button
                   type="button"
                   onClick={() => setShowComparison(!showComparison)}
-                  className="text-[11px] font-bold text-emerald-700 bg-emerald-100/80 px-2.5 py-1 rounded-lg hover:bg-emerald-200 transition-colors flex items-center gap-1 cursor-pointer"
+                  className="text-[11px] font-semibold text-emerald-800 bg-white border border-emerald-300 px-2.5 py-1 rounded hover:bg-emerald-50 transition-colors inline-flex items-center gap-1 cursor-pointer"
                 >
                   <SlidersHorizontal className="w-3 h-3" />
                   {showComparison ? 'Hide Grid' : 'Compare Before/After'}
                 </button>
               </div>
 
-              <p className="text-xs text-emerald-800">
+              <p className="text-xs text-emerald-900">
                 {resolutionProof.officialRemark || 'The civic issue has been resolved and verified by municipal officers.'}
               </p>
 
               {showComparison ? (
-                <div className="grid grid-cols-2 gap-2 pt-1">
+                <div className="grid grid-cols-1 md:grid-cols-2 gap-3 pt-1">
                   <div>
-                    <span className="text-[10px] font-bold text-red-600 uppercase block mb-1">
+                    <span className="text-[10px] font-semibold text-slate-600 uppercase tracking-wider block mb-1">
                       Before (Reported)
                     </span>
-                    <img src={complaint.image} alt="Before" className="w-full h-28 object-cover rounded-lg border border-red-200" />
+                    <img src={complaint.image} alt="Before" className="w-full h-44 object-cover rounded-md border border-slate-200" />
                   </div>
                   <div>
-                    <span className="text-[10px] font-bold text-emerald-600 uppercase block mb-1">
+                    <span className="text-[10px] font-semibold text-emerald-800 uppercase tracking-wider block mb-1">
                       After (Fixed)
                     </span>
                     <img
                       src={resolutionProof.imageUrl || complaint.image}
                       alt="After"
-                      className="w-full h-28 object-cover rounded-lg border border-emerald-300"
+                      className="w-full h-44 object-cover rounded-md border border-emerald-200"
                     />
                   </div>
                 </div>
               ) : resolutionProof.imageUrl ? (
-                <div className="rounded-lg overflow-hidden border border-emerald-200">
-                  <img src={resolutionProof.imageUrl} alt="Resolution Fix" className="w-full h-44 object-cover" />
+                <div className="rounded-md overflow-hidden border border-emerald-200">
+                  <img src={resolutionProof.imageUrl} alt="Resolution Fix" className="w-full h-48 object-cover" />
                 </div>
               ) : null}
             </div>
@@ -305,19 +317,19 @@ const DetailModal = ({ complaint, onClose, onCitizenAction }) => {
 
           {/* Citizen Confirmation Action Bar on 'Resolved' tickets */}
           {complaint.rawStatus === 'Resolved' && (
-            <div className="p-4 bg-slate-50 border border-slate-200 rounded-xl space-y-3">
-              <div className="flex items-center justify-between">
-                <span className="text-xs font-bold text-slate-800">Citizen Action Required</span>
-                <span className="text-[10px] text-slate-500">Confirm or request re-work</span>
+            <div className="p-4 bg-slate-50 border border-slate-200 rounded-md space-y-3">
+              <div className="flex flex-wrap items-center justify-between gap-1">
+                <span className="text-xs font-semibold text-slate-900">Citizen Action Required</span>
+                <span className="text-[11px] text-slate-500">Confirm or request re-work</span>
               </div>
 
               {!showReopenInput ? (
-                <div className="grid grid-cols-2 gap-2.5">
+                <div className="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
                   <button
                     type="button"
                     disabled={actionLoading}
                     onClick={handleConfirm}
-                    className="py-2.5 px-3 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white text-xs font-bold flex items-center justify-center gap-1.5 shadow-xs transition-colors cursor-pointer"
+                    className="min-h-[44px] py-2.5 px-3 rounded-md bg-emerald-700 hover:bg-emerald-800 text-white text-xs font-semibold flex items-center justify-center gap-1.5 transition-colors cursor-pointer"
                   >
                     <CheckCircle2 className="w-4 h-4" />
                     Confirm & Close
@@ -327,7 +339,7 @@ const DetailModal = ({ complaint, onClose, onCitizenAction }) => {
                     type="button"
                     disabled={actionLoading}
                     onClick={() => setShowReopenInput(true)}
-                    className="py-2.5 px-3 rounded-xl bg-rose-50 hover:bg-rose-100 text-rose-700 border border-rose-200 text-xs font-bold flex items-center justify-center gap-1.5 transition-colors cursor-pointer"
+                    className="min-h-[44px] py-2.5 px-3 rounded-md bg-white hover:bg-red-50 text-red-700 border border-red-300 text-xs font-semibold flex items-center justify-center gap-1.5 transition-colors cursor-pointer"
                   >
                     <RotateCcw className="w-4 h-4" />
                     Not Fixed? Reopen
@@ -335,7 +347,7 @@ const DetailModal = ({ complaint, onClose, onCitizenAction }) => {
                 </div>
               ) : (
                 <form onSubmit={handleReopen} className="space-y-2 pt-1">
-                  <label className="block text-[11px] font-bold text-rose-800">
+                  <label className="block text-[11px] font-semibold text-red-800 uppercase tracking-wider">
                     Reason for Reopening Issue *
                   </label>
                   <textarea
@@ -344,20 +356,20 @@ const DetailModal = ({ complaint, onClose, onCitizenAction }) => {
                     placeholder="Describe what was not resolved or if hazard returned..."
                     value={reopenReason}
                     onChange={(e) => setReopenReason(e.target.value)}
-                    className="w-full text-xs p-2.5 bg-white border border-rose-200 rounded-xl focus:outline-none focus:ring-2 focus:ring-rose-500"
+                    className="w-full text-xs p-2.5 bg-white border border-red-300 rounded-md focus:outline-none focus:ring-2 focus:ring-red-200 focus:border-red-600"
                   />
                   <div className="flex justify-end gap-2">
                     <button
                       type="button"
                       onClick={() => setShowReopenInput(false)}
-                      className="text-xs text-slate-500 hover:text-slate-800 px-3 py-1.5"
+                      className="min-h-[38px] text-xs font-medium text-slate-600 hover:text-slate-900 px-3 py-1.5 cursor-pointer"
                     >
                       Cancel
                     </button>
                     <button
                       type="submit"
                       disabled={actionLoading || !reopenReason.trim()}
-                      className="text-xs font-bold px-4 py-1.5 bg-rose-600 hover:bg-rose-700 text-white rounded-xl disabled:opacity-50 transition-colors cursor-pointer"
+                      className="min-h-[38px] text-xs font-semibold px-4 py-1.5 bg-red-700 hover:bg-red-800 text-white rounded-md disabled:opacity-50 transition-colors cursor-pointer"
                     >
                       {actionLoading ? 'Submitting...' : 'Submit Reopen'}
                     </button>
@@ -369,11 +381,11 @@ const DetailModal = ({ complaint, onClose, onCitizenAction }) => {
 
           {/* Verified Closed Banner */}
           {complaint.rawStatus === 'Closed' && (
-            <div className="p-3.5 bg-teal-50 border border-teal-200 rounded-xl flex items-center gap-2.5">
-              <CheckCircle2 className="w-5 h-5 text-teal-600 flex-shrink-0" />
-              <div className="text-xs text-teal-900">
-                <p className="font-bold">Issue Verified & Closed by You</p>
-                <p className="text-[11px] text-teal-700 mt-0.5">
+            <div className="p-3.5 bg-emerald-50 border border-emerald-200 rounded-md flex items-start gap-2.5">
+              <CheckCircle2 className="w-5 h-5 text-emerald-700 shrink-0 mt-0.5" />
+              <div className="text-xs text-emerald-900">
+                <p className="font-semibold">Issue Verified & Closed by You</p>
+                <p className="text-[11px] text-emerald-800 mt-0.5">
                   Thank you for confirming the repair. Your feedback helps ensure high municipal quality standards.
                 </p>
               </div>
@@ -382,15 +394,15 @@ const DetailModal = ({ complaint, onClose, onCitizenAction }) => {
 
           {/* Reopened Banner */}
           {complaint.rawStatus === 'Reopened' && (
-            <div className="p-3.5 bg-amber-50 border border-amber-200 rounded-xl flex items-start gap-2.5">
-              <RotateCcw className="w-5 h-5 text-amber-600 flex-shrink-0 mt-0.5" />
+            <div className="p-3.5 bg-amber-50 border border-amber-200 rounded-md flex items-start gap-2.5">
+              <RotateCcw className="w-5 h-5 text-amber-700 shrink-0 mt-0.5" />
               <div className="text-xs text-amber-900">
-                <p className="font-bold">Issue Reopened by You</p>
+                <p className="font-semibold">Issue Reopened by You</p>
                 <p className="text-[11px] text-amber-800 mt-0.5">
                   Returned to Ward Supervisor for re-inspection and corrective dispatch.
                 </p>
                 {complaint.reopenReason && (
-                  <p className="text-[11px] italic text-amber-700 mt-1">"{complaint.reopenReason}"</p>
+                  <p className="text-[11px] italic text-amber-800 mt-1">"{complaint.reopenReason}"</p>
                 )}
               </div>
             </div>
@@ -398,24 +410,24 @@ const DetailModal = ({ complaint, onClose, onCitizenAction }) => {
 
           {/* Activity Timeline */}
           <div>
-            <p className="text-xs font-semibold text-gray-400 uppercase tracking-wide mb-3">
+            <p className="text-xs font-medium text-slate-500 uppercase tracking-wider mb-3">
               5-Tier Municipal Timeline
             </p>
             <div className="space-y-3">
               {complaint.timeline?.map((event, idx) => (
                 <div key={idx} className="flex gap-3">
                   <div className="flex flex-col items-center">
-                    <div className="w-3 h-3 rounded-full bg-blue-600 shrink-0 mt-0.5" />
+                    <div className="w-2.5 h-2.5 rounded-full bg-blue-900 shrink-0 mt-1" />
                     {idx < complaint.timeline.length - 1 && (
-                      <div className="w-0.5 flex-1 bg-gray-200 my-1" style={{ minHeight: 20 }} />
+                      <div className="w-px flex-1 bg-slate-200 my-1" style={{ minHeight: 20 }} />
                     )}
                   </div>
-                  <div>
-                    <p className="text-xs font-bold text-gray-900">{event.step}</p>
-                    <p className="text-[11px] text-gray-400">
+                  <div className="min-w-0">
+                    <p className="text-xs font-semibold text-slate-900">{event.step}</p>
+                    <p className="text-[11px] text-slate-500 tabular-nums">
                       {event.date} &bull; {event.time}
                     </p>
-                    <p className="text-xs text-gray-600 mt-0.5">{event.note}</p>
+                    <p className="text-xs text-slate-600 mt-0.5 break-words">{event.note}</p>
                   </div>
                 </div>
               ))}
@@ -423,8 +435,9 @@ const DetailModal = ({ complaint, onClose, onCitizenAction }) => {
           </div>
 
           <button
+            type="button"
             onClick={onClose}
-            className="w-full py-2.5 rounded-xl bg-blue-600 text-white font-semibold text-sm hover:bg-blue-700 active:bg-blue-800 transition-colors cursor-pointer"
+            className="w-full min-h-[44px] py-2.5 rounded-md bg-blue-900 text-white font-semibold text-sm hover:bg-blue-800 active:bg-blue-950 transition-colors cursor-pointer"
           >
             Close
           </button>
@@ -694,24 +707,28 @@ const MyComplaints = () => {
 
   return (
     <>
-      <div className="min-h-screen bg-gray-50 pb-24">
+      <div className="min-h-screen bg-slate-50 pb-20">
         {/* Header */}
-        <div className="bg-white border-b border-gray-200">
-          <div className="max-w-4xl mx-auto px-4 py-6">
-            <div className="flex items-center justify-between">
-              <div>
-                <h1 className="text-xl sm:text-2xl font-bold text-gray-900 tracking-tight">
+        <div className="bg-white border-b border-slate-200">
+          <div className="max-w-4xl mx-auto px-3 sm:px-5 py-5">
+            <div className="flex items-start justify-between gap-3">
+              <div className="min-w-0">
+                <span className="text-xs font-medium uppercase tracking-wider text-slate-500 block mb-0.5">
+                  Citizen Grievance Register
+                </span>
+                <h1 className="text-xl sm:text-2xl font-bold text-slate-900 tracking-tight">
                   My Reported Issues
                 </h1>
-                <p className="text-xs text-gray-500 mt-1">
-                  Track real-time municipal resolution, inspect before vs after evidence, and confirm fixes.
+                <p className="text-xs sm:text-sm text-slate-500 mt-1">
+                  Track municipal resolution, inspect before and after evidence, and confirm fixes.
                 </p>
               </div>
               <button
                 type="button"
                 onClick={() => loadComplaints(activeFilter)}
-                className="p-2 rounded-xl text-gray-500 hover:text-gray-900 hover:bg-gray-100 transition-colors"
+                className="min-w-[40px] min-h-[40px] flex items-center justify-center rounded-md border border-slate-200 text-slate-600 hover:text-slate-900 hover:bg-slate-50 transition-colors shrink-0 cursor-pointer"
                 title="Refresh Grievances"
+                aria-label="Refresh grievances"
               >
                 <RefreshCw className={`w-4 h-4 ${loading ? 'animate-spin' : ''}`} />
               </button>
@@ -720,13 +737,14 @@ const MyComplaints = () => {
         </div>
 
         {/* Content */}
-        <div className="max-w-4xl mx-auto px-4 pt-6">
+        <div className="max-w-4xl mx-auto px-3 sm:px-5 pt-5">
           {error && (
-            <div className="p-4 mb-4 rounded-xl bg-amber-50 border border-amber-200 text-amber-800 text-xs flex items-center justify-between">
+            <div className="p-3.5 mb-4 rounded-md bg-amber-50 border border-amber-200 text-amber-800 text-xs flex flex-wrap items-center justify-between gap-2">
               <span>{error}</span>
               <button
+                type="button"
                 onClick={() => loadComplaints(activeFilter)}
-                className="font-bold underline ml-2 hover:text-amber-900"
+                className="font-semibold underline hover:text-amber-900 cursor-pointer"
               >
                 Retry
               </button>
@@ -734,7 +752,7 @@ const MyComplaints = () => {
           )}
 
           {/* Filter tabs */}
-          <div className="flex flex-wrap gap-2 mb-5">
+          <div className="flex items-center gap-2 overflow-x-auto pb-2 mb-4">
             {FILTER_OPTIONS.map((opt) => {
               let badgeCount = counts.total;
               if (opt.value === 'submitted') badgeCount = counts.submitted;
@@ -745,17 +763,18 @@ const MyComplaints = () => {
               return (
                 <button
                   key={opt.value}
+                  type="button"
                   onClick={() => setActiveFilter(opt.value)}
-                  className={`flex items-center gap-1.5 px-3.5 py-1.5 rounded-full text-xs font-medium border transition-colors cursor-pointer ${
+                  className={`min-h-[38px] flex items-center gap-1.5 px-3 py-1.5 rounded-md text-xs font-semibold border transition-colors cursor-pointer shrink-0 ${
                     activeFilter === opt.value
-                      ? 'bg-blue-600 text-white border-blue-600 shadow-xs'
-                      : 'bg-white text-gray-600 border-gray-200 hover:border-blue-300 hover:text-blue-600'
+                      ? 'bg-blue-900 text-white border-blue-900'
+                      : 'bg-white text-slate-700 border-slate-200 hover:bg-slate-50'
                   }`}
                 >
                   <span>{opt.label}</span>
                   <span
-                    className={`text-[10px] px-1.5 py-0.2 rounded-full font-bold ${
-                      activeFilter === opt.value ? 'bg-blue-500 text-white' : 'bg-gray-100 text-gray-600'
+                    className={`text-[10px] px-1.5 py-0.5 rounded font-semibold tabular-nums ${
+                      activeFilter === opt.value ? 'bg-blue-800 text-white' : 'bg-slate-100 text-slate-600'
                     }`}
                   >
                     {badgeCount}
@@ -766,10 +785,10 @@ const MyComplaints = () => {
           </div>
 
           {/* List */}
-          <div className="space-y-4">
+          <div className="space-y-3.5">
             {loading ? (
-              <div className="py-20 flex flex-col items-center justify-center text-gray-400">
-                <LoaderCircle className="w-8 h-8 animate-spin text-blue-600 mb-3" />
+              <div className="py-16 flex flex-col items-center justify-center text-slate-500">
+                <LoaderCircle className="w-7 h-7 animate-spin text-blue-900 mb-3" />
                 <p className="text-sm font-medium">Fetching your civic tickets...</p>
               </div>
             ) : complaints.length > 0 ? (
@@ -778,8 +797,8 @@ const MyComplaints = () => {
                 return (
                   <div
                     key={complaint.id}
-                    className={`transition-all rounded-2xl ${
-                      isHighlighted ? 'ring-2 ring-blue-500 shadow-md ring-offset-2' : ''
+                    className={`rounded-lg ${
+                      isHighlighted ? 'ring-2 ring-blue-900 ring-offset-2' : ''
                     }`}
                   >
                     <ComplaintCard complaint={complaint} onViewDetails={setSelectedComplaint} />
@@ -787,12 +806,12 @@ const MyComplaints = () => {
                 );
               })
             ) : (
-              <div className="text-center py-20 bg-white rounded-2xl border border-gray-200 p-8 shadow-xs">
-                <Circle className="w-12 h-12 text-gray-300 mx-auto mb-3" />
-                <h3 className="text-base font-semibold text-gray-900 mb-1">No complaints found</h3>
-                <p className="text-xs text-gray-400 max-w-sm mx-auto">
-                  You have not reported any civic issues under this filter yet. When you capture a hazard from the
-                  Home tab, it will appear here.
+              <div className="text-center py-14 bg-white rounded-lg border border-slate-200 p-6 sm:p-8">
+                <Circle className="w-10 h-10 text-slate-300 mx-auto mb-3" />
+                <h3 className="text-base font-semibold text-slate-900 mb-1">No complaints found</h3>
+                <p className="text-xs text-slate-500 max-w-sm mx-auto">
+                  You have not reported any civic issues under this filter yet. When you report an issue from the
+                  Home page, it will appear here.
                 </p>
               </div>
             )}

@@ -67,9 +67,9 @@ const ModalMap = ({ complaint }) => {
       const marker = L.marker([lat, lng], { icon: resolvedPinIcon }).addTo(map);
       marker
         .bindPopup(`
-          <div style="font-family: system-ui, sans-serif; font-size: 12px; padding: 2px;">
+          <div style="font-family: Inter, system-ui, sans-serif; font-size: 12px; padding: 2px;">
             <b>${displayTitle}</b>
-            <p style="color: #10B981; font-weight: bold; margin: 4px 0 0;">Status: Resolved ✅</p>
+            <p style="color: #047857; font-weight: 600; margin: 4px 0 0;">Status: Resolved</p>
             <p style="color: #64748B; font-family: monospace; font-size: 10px; margin: 2px 0 0;">${lat.toFixed(5)}, ${lng.toFixed(5)}</p>
           </div>
         `)
@@ -133,6 +133,15 @@ const ResolvedIssues = () => {
     fetchArchive();
   }, [selectedArea]);
 
+  useEffect(() => {
+    if (!selectedMapComplaint) return;
+    const prev = document.body.style.overflow;
+    document.body.style.overflow = 'hidden';
+    return () => {
+      document.body.style.overflow = prev;
+    };
+  }, [selectedMapComplaint]);
+
   const areaList = Object.keys(groupedByArea);
 
   // Filter complaints based on search query
@@ -162,78 +171,74 @@ const ResolvedIssues = () => {
   });
 
   return (
-    <div className="space-y-6 max-w-6xl mx-auto pb-16">
-      {/* Page Header */}
-      <div className="bg-gradient-to-r from-emerald-600 via-teal-600 to-cyan-700 rounded-3xl p-6 sm:p-8 text-white shadow-xl relative overflow-hidden">
-        <div className="absolute right-0 top-0 translate-x-10 -translate-y-10 w-64 h-64 bg-white/10 rounded-full blur-2xl pointer-events-none" />
+    <div className="space-y-5 max-w-6xl mx-auto px-3 sm:px-5 pt-5 pb-12">
+      {/* Page Header - Flat Civic Design */}
+      <div className="bg-white rounded-lg border border-slate-200 p-4 sm:p-6">
+        <div className="flex flex-col md:flex-row md:items-end md:justify-between gap-4">
+          <div className="min-w-0">
+            <span className="text-xs font-medium uppercase tracking-wider text-slate-500 block mb-1">
+              Public Redressal Archive
+            </span>
+            <h1 className="text-xl sm:text-2xl font-bold text-slate-900 tracking-tight">
+              Area-Wise Resolved Complaints
+            </h1>
+            <p className="text-sm text-slate-600 mt-1">
+              Before and after photographic evidence of completed repairs across municipal wards.
+            </p>
+          </div>
 
-        <div className="relative z-10 max-w-2xl">
-          <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-white/20 backdrop-blur-md text-white text-xs font-bold mb-3 border border-white/20">
-            <CheckCircle2 className="w-4 h-4 text-emerald-300" />
-            <span>Public Redressal Archive</span>
-          </div>
-          <h1 className="text-2xl sm:text-3xl font-black tracking-tight">
-            Area-Wise Resolved Complaints
-          </h1>
-          <p className="text-sm text-emerald-100 font-medium mt-1 leading-relaxed">
-            Transparent before & after photographic evidence of completed civic repairs across municipal wards.
-          </p>
-        </div>
-
-        {/* Floating Quick Stats */}
-        <div className="mt-6 pt-5 border-t border-white/15 flex flex-wrap items-center gap-6 text-xs font-semibold">
-          <div>
-            <span className="text-emerald-200 block text-[11px] font-normal uppercase tracking-wider">Total Resolved</span>
-            <span className="text-xl font-black">{complaints.length} Issues</span>
-          </div>
-          <div>
-            <span className="text-emerald-200 block text-[11px] font-normal uppercase tracking-wider">Wards Covered</span>
-            <span className="text-xl font-black">{areaList.length} Areas</span>
-          </div>
-          <div>
-            <span className="text-emerald-200 block text-[11px] font-normal uppercase tracking-wider">Inspection Status</span>
-            <span className="text-xl font-black">100% Verified</span>
+          <div className="grid grid-cols-3 gap-4 sm:gap-6 pt-3 md:pt-0 border-t md:border-t-0 border-slate-200 shrink-0">
+            <div>
+              <span className="text-[10px] font-medium uppercase tracking-wider text-slate-500 block">Resolved</span>
+              <span className="text-lg font-bold text-slate-900 tabular-nums">{complaints.length}</span>
+            </div>
+            <div>
+              <span className="text-[10px] font-medium uppercase tracking-wider text-slate-500 block">Areas</span>
+              <span className="text-lg font-bold text-slate-900 tabular-nums">{areaList.length}</span>
+            </div>
+            <div>
+              <span className="text-[10px] font-medium uppercase tracking-wider text-slate-500 block">Proof</span>
+              <span className="text-lg font-bold text-emerald-700 tabular-nums">100%</span>
+            </div>
           </div>
         </div>
       </div>
 
-      {/* Filter and Search Bar */}
-      <div className="bg-white rounded-2xl border border-gray-200 p-4 shadow-xs flex flex-col sm:flex-row items-center justify-between gap-3">
-        <div className="relative w-full sm:w-80">
-          <Search className="w-4 h-4 text-gray-400 absolute left-3 top-1/2 -translate-y-1/2" />
+      {/* Search Bar */}
+      <div className="bg-white rounded-lg border border-slate-200 p-3 flex flex-col sm:flex-row items-stretch sm:items-center justify-between gap-2.5">
+        <div className="relative flex-1 sm:max-w-md">
+          <Search className="w-4 h-4 text-slate-400 absolute left-3 top-1/2 -translate-y-1/2 pointer-events-none" />
           <input
             type="text"
             placeholder="Search by issue title, road, or area..."
             value={searchQuery}
             onChange={(e) => setSearchQuery(e.target.value)}
             onKeyDown={(e) => e.key === 'Enter' && fetchArchive()}
-            className="w-full pl-9 pr-3 py-2 text-xs rounded-xl border border-gray-200 bg-gray-50 focus:bg-white focus:outline-none focus:ring-2 focus:ring-emerald-500 transition-all"
+            className="w-full min-h-[40px] pl-9 pr-3 py-2 text-xs sm:text-sm rounded-md border border-slate-300 bg-white focus:outline-none focus:ring-2 focus:ring-blue-900/20 focus:border-blue-900"
           />
         </div>
 
-        <div className="flex items-center gap-2 w-full sm:w-auto justify-end">
-          <button
-            type="button"
-            onClick={fetchArchive}
-            disabled={loading}
-            className="flex items-center gap-1.5 px-3 py-2 text-xs font-bold rounded-xl bg-gray-100 hover:bg-gray-200 text-gray-700 transition-colors cursor-pointer"
-          >
-            <RefreshCw className={`w-3.5 h-3.5 ${loading ? 'animate-spin' : ''}`} />
-            <span>Refresh</span>
-          </button>
-        </div>
+        <button
+          type="button"
+          onClick={fetchArchive}
+          disabled={loading}
+          className="min-h-[40px] flex items-center justify-center gap-1.5 px-3.5 py-2 text-xs font-semibold rounded-md bg-white border border-slate-300 hover:bg-slate-50 text-slate-700 cursor-pointer shrink-0"
+        >
+          <RefreshCw className={`w-3.5 h-3.5 ${loading ? 'animate-spin' : ''}`} />
+          <span>Refresh</span>
+        </button>
       </div>
 
       {/* Area Chips */}
       {areaList.length > 0 && (
-        <div className="flex items-center gap-2 overflow-x-auto pb-1 scrollbar-thin">
+        <div className="flex items-center gap-2 overflow-x-auto pb-1">
           <button
             type="button"
             onClick={() => setSelectedArea('All')}
-            className={`px-3.5 py-1.5 rounded-xl text-xs font-bold transition-all shrink-0 cursor-pointer ${
+            className={`min-h-[36px] px-3 py-1.5 rounded-md text-xs font-semibold shrink-0 cursor-pointer border ${
               selectedArea === 'All'
-                ? 'bg-emerald-600 text-white shadow-xs'
-                : 'bg-white border border-gray-200 text-gray-600 hover:bg-gray-50'
+                ? 'bg-blue-900 text-white border-blue-900'
+                : 'bg-white border-slate-200 text-slate-700 hover:bg-slate-50'
             }`}
           >
             All Areas ({complaints.length})
@@ -243,10 +248,10 @@ const ResolvedIssues = () => {
               key={area}
               type="button"
               onClick={() => setSelectedArea(area)}
-              className={`px-3.5 py-1.5 rounded-xl text-xs font-bold transition-all shrink-0 cursor-pointer ${
+              className={`min-h-[36px] px-3 py-1.5 rounded-md text-xs font-semibold shrink-0 cursor-pointer border ${
                 selectedArea === area
-                  ? 'bg-emerald-600 text-white shadow-xs'
-                  : 'bg-white border border-gray-200 text-gray-600 hover:bg-gray-50'
+                  ? 'bg-blue-900 text-white border-blue-900'
+                  : 'bg-white border-slate-200 text-slate-700 hover:bg-slate-50'
               }`}
             >
               {area} ({groupedByArea[area]?.length || 0})
@@ -257,20 +262,20 @@ const ResolvedIssues = () => {
 
       {/* Complaints Grid */}
       {loading ? (
-        <div className="bg-white rounded-3xl border border-gray-200 p-12 text-center shadow-xs">
-          <RefreshCw className="w-8 h-8 text-emerald-500 animate-spin mx-auto mb-3" />
-          <p className="text-sm font-semibold text-gray-700">Loading resolved complaints archive...</p>
+        <div className="bg-white rounded-lg border border-slate-200 p-10 sm:p-12 text-center">
+          <RefreshCw className="w-7 h-7 text-blue-900 animate-spin mx-auto mb-3" />
+          <p className="text-sm font-medium text-slate-700">Loading resolved complaints archive...</p>
         </div>
       ) : filteredComplaints.length === 0 ? (
-        <div className="bg-white rounded-3xl border border-gray-200 p-12 text-center shadow-xs">
-          <div className="w-16 h-16 rounded-2xl bg-emerald-50 border border-emerald-100 text-emerald-600 flex items-center justify-center mx-auto mb-4">
-            <CheckCircle2 className="w-8 h-8" />
+        <div className="bg-white rounded-lg border border-slate-200 p-10 sm:p-12 text-center">
+          <div className="w-12 h-12 rounded-lg bg-emerald-50 border border-emerald-200 text-emerald-700 flex items-center justify-center mx-auto mb-3">
+            <CheckCircle2 className="w-6 h-6" />
           </div>
-          <h3 className="text-base font-bold text-gray-900 mb-1">No Resolved Complaints Yet</h3>
-          <p className="text-xs text-gray-500 max-w-sm mx-auto mb-4">
+          <h3 className="text-base font-semibold text-slate-900 mb-1">No Resolved Complaints Yet</h3>
+          <p className="text-xs text-slate-500 max-w-sm mx-auto mb-4">
             {searchQuery
               ? 'No resolved complaints match your search query.'
-              : 'Resolved civic issues with before & after photographic evidence will appear here.'}
+              : 'Resolved civic issues with before and after photographic evidence will appear here.'}
           </p>
           {searchQuery && (
             <button
@@ -279,7 +284,7 @@ const ResolvedIssues = () => {
                 setSearchQuery('');
                 setSelectedArea('All');
               }}
-              className="px-4 py-2 text-xs font-bold rounded-xl bg-gray-100 text-gray-700 hover:bg-gray-200 transition-colors"
+              className="min-h-[40px] px-4 py-2 text-xs font-semibold rounded-md bg-white border border-slate-300 text-slate-700 hover:bg-slate-50 cursor-pointer"
             >
               Reset Filters
             </button>
@@ -302,32 +307,29 @@ const ResolvedIssues = () => {
             return (
               <div
                 key={item._id}
-                className="bg-white rounded-3xl border border-gray-200 p-5 shadow-xs hover:shadow-md transition-shadow flex flex-col justify-between"
+                className="bg-white rounded-lg border border-slate-200 p-4 sm:p-5 flex flex-col justify-between"
               >
                 <div>
-                  {/* Top Bar */}
-                  <div className="flex items-center justify-between gap-2 mb-3">
-                    <span className="text-[10px] font-mono font-bold px-2 py-0.5 rounded-md bg-gray-100 text-gray-700 border border-gray-200">
-                      #{String(item._id).substring(String(item._id).length - 6).toUpperCase()}
+                  <div className="flex flex-wrap items-center justify-between gap-2 mb-2.5">
+                    <span className="text-[11px] font-mono tabular-nums font-semibold px-2 py-0.5 rounded bg-slate-100 text-slate-700 border border-slate-200">
+                      #{String(item._id).slice(-6).toUpperCase()}
                     </span>
 
-                    <span className="text-[11px] font-bold px-2.5 py-0.5 rounded-full bg-emerald-50 text-emerald-700 border border-emerald-200 flex items-center gap-1">
-                      <CheckCircle2 className="w-3.5 h-3.5 text-emerald-600" />
-                      Resolved on {resolvedAt}
+                    <span className="text-[11px] font-semibold px-2 py-0.5 rounded bg-emerald-50 text-emerald-800 border border-emerald-200 inline-flex items-center gap-1 tabular-nums">
+                      <CheckCircle2 className="w-3 h-3" />
+                      Resolved {resolvedAt}
                     </span>
                   </div>
 
-                  {/* Title */}
-                  <h3 className="text-base font-bold text-gray-900 mb-0.5">
+                  <h3 className="text-sm sm:text-base font-semibold text-slate-900 mb-0.5 break-words">
                     {item.title?.en || item.title || 'Civic Issue'}
                   </h3>
                   {item.title?.hi && (
-                    <p className="text-xs text-gray-500 mb-2">{item.title.hi}</p>
+                    <p className="text-xs text-slate-500 mb-2 break-words">{item.title.hi}</p>
                   )}
 
-                  {/* Location Banner */}
-                  <div className="flex items-center gap-1.5 text-xs text-gray-600 bg-gray-50 p-2.5 rounded-xl border border-gray-100 mb-4">
-                    <MapPin className="w-3.5 h-3.5 text-rose-500 shrink-0" />
+                  <div className="flex items-center gap-1.5 text-xs text-slate-600 bg-slate-50 px-2.5 py-2 rounded-md border border-slate-200 mb-4">
+                    <MapPin className="w-3.5 h-3.5 text-slate-500 shrink-0" />
                     <span className="truncate">
                       {[
                         item.address?.road,
@@ -339,77 +341,59 @@ const ResolvedIssues = () => {
                     </span>
                   </div>
 
-                  {/* Before vs After Photos */}
-                  <div className="grid grid-cols-2 gap-3 mb-4">
+                  {/* Before vs After Photos - Vertical on mobile, side-by-side on md+ */}
+                  <div className="grid grid-cols-1 md:grid-cols-2 gap-3 mb-4">
                     <div>
-                      <span className="text-[10px] font-extrabold uppercase tracking-wider text-gray-400 block mb-1">
-                        Reported (Before)
+                      <span className="text-[10px] font-semibold uppercase tracking-wider text-slate-500 block mb-1">
+                        Before (Reported)
                       </span>
-                      <div className="aspect-4/3 rounded-2xl overflow-hidden bg-gray-100 border border-gray-200 relative">
+                      <div className="aspect-4/3 rounded-md overflow-hidden bg-slate-100 border border-slate-200 relative">
                         {beforeUrl ? (
-                          <img
-                            src={beforeUrl}
-                            alt="Original Defect"
-                            className="w-full h-full object-cover"
-                          />
+                          <img src={beforeUrl} alt="Original Defect" className="w-full h-full object-cover" />
                         ) : (
-                          <div className="flex items-center justify-center h-full text-gray-400 text-xs">
+                          <div className="flex items-center justify-center h-full text-slate-400 text-xs">
                             No photo
                           </div>
                         )}
-                        <span className="absolute bottom-1.5 left-1.5 bg-black/60 backdrop-blur-xs text-white text-[9px] font-bold px-1.5 py-0.5 rounded-md">
-                          Before Fix
-                        </span>
                       </div>
                     </div>
 
                     <div>
-                      <span className="text-[10px] font-extrabold uppercase tracking-wider text-emerald-600 block mb-1">
-                        Resolved (After)
+                      <span className="text-[10px] font-semibold uppercase tracking-wider text-emerald-800 block mb-1">
+                        After (Resolved)
                       </span>
-                      <div className="aspect-4/3 rounded-2xl overflow-hidden bg-emerald-50 border border-emerald-200 relative">
+                      <div className="aspect-4/3 rounded-md overflow-hidden bg-emerald-50 border border-emerald-200 relative">
                         {afterUrl ? (
-                          <img
-                            src={afterUrl}
-                            alt="Resolution Evidence"
-                            className="w-full h-full object-cover"
-                          />
+                          <img src={afterUrl} alt="Resolution Evidence" className="w-full h-full object-cover" />
                         ) : (
-                          <div className="flex flex-col items-center justify-center h-full text-emerald-600 text-xs font-semibold p-2 text-center">
+                          <div className="flex flex-col items-center justify-center h-full text-emerald-700 text-xs font-medium p-2 text-center">
                             <ShieldCheck className="w-5 h-5 mb-1" />
                             <span>Verified on Site</span>
                           </div>
                         )}
-                        <span className="absolute bottom-1.5 left-1.5 bg-emerald-600 text-white text-[9px] font-bold px-1.5 py-0.5 rounded-md">
-                          Fixed ✅
-                        </span>
                       </div>
                     </div>
                   </div>
 
-                  {/* Official Remarks */}
                   {item.resolutionProof?.officialRemark && (
-                    <div className="bg-emerald-50/70 border border-emerald-200/80 rounded-2xl p-3 mb-4 text-xs text-emerald-900">
-                      <span className="font-extrabold block text-emerald-800 text-[11px] mb-0.5">
-                        Official Action Taken:
+                    <div className="bg-slate-50 border-l-2 border-emerald-700 rounded-r-md p-3 mb-4 text-xs text-slate-700 break-words">
+                      <span className="font-semibold block text-slate-900 mb-0.5">
+                        Official Action Taken
                       </span>
                       <p className="leading-relaxed">{item.resolutionProof.officialRemark}</p>
                     </div>
                   )}
                 </div>
 
-                {/* Footer Action: On-Demand Map */}
-                <div className="pt-3 border-t border-gray-100 flex items-center justify-between">
-                  <span className="text-[11px] text-gray-400">
-                    {item.reportCount > 1
-                      ? `${item.reportCount} citizens reported`
-                      : 'Verified by Field Crew'}
+                <div className="pt-3 border-t border-slate-200 flex items-center justify-between gap-2">
+                  <span className="text-[11px] text-slate-500 tabular-nums">
+                    {item.reportCount > 1 ? `${item.reportCount} citizens reported` : 'Verified by Field Crew'}
                   </span>
 
                   <button
                     type="button"
                     onClick={() => setSelectedMapComplaint(item)}
-                    className="flex items-center gap-1.5 px-3 py-1.5 text-xs font-bold rounded-xl bg-blue-50 text-blue-700 hover:bg-blue-100 transition-colors cursor-pointer"
+                    className="min-h-[36px] flex items-center gap-1.5 px-3 py-1.5 text-xs font-semibold rounded-md border border-slate-300 bg-white text-blue-900 hover:bg-slate-50 cursor-pointer shrink-0"
                   >
                     <MapPin className="w-3.5 h-3.5" />
                     <span>View on Map</span>
@@ -423,19 +407,16 @@ const ResolvedIssues = () => {
 
       {/* On-Demand Map Modal */}
       {selectedMapComplaint && (
-        <div className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-gray-900/50 backdrop-blur-xs">
-          <div className="bg-white rounded-3xl border border-gray-200 shadow-2xl w-full max-w-2xl overflow-hidden flex flex-col max-h-[90vh]">
-            {/* Modal Header */}
-            <div className="p-4 border-b border-gray-200 flex items-center justify-between bg-gray-50">
-              <div className="flex items-center gap-2">
-                <div className="p-2 rounded-xl bg-emerald-100 text-emerald-700">
-                  <MapPin className="w-4 h-4" />
-                </div>
-                <div>
-                  <h3 className="text-sm font-bold text-gray-900 truncate max-w-sm">
+        <div className="fixed inset-0 z-50 flex items-center justify-center p-2 sm:p-4 bg-slate-900/60">
+          <div className="bg-white rounded-lg border border-slate-200 w-full max-w-2xl overflow-hidden flex flex-col max-h-[90vh]">
+            <div className="p-3.5 border-b border-slate-200 flex items-center justify-between bg-white shrink-0 gap-2">
+              <div className="flex items-center gap-2 min-w-0">
+                <MapPin className="w-4 h-4 text-blue-900 shrink-0" />
+                <div className="min-w-0">
+                  <h3 className="text-sm font-semibold text-slate-900 truncate">
                     {selectedMapComplaint.title?.en || selectedMapComplaint.title}
                   </h3>
-                  <p className="text-[11px] text-gray-500">
+                  <p className="text-[11px] text-slate-500 truncate">
                     {[
                       selectedMapComplaint.address?.road,
                       selectedMapComplaint.address?.areaName,
@@ -450,27 +431,26 @@ const ResolvedIssues = () => {
               <button
                 type="button"
                 onClick={() => setSelectedMapComplaint(null)}
-                className="p-1.5 rounded-lg text-gray-400 hover:text-gray-700 hover:bg-gray-200 transition-colors"
+                aria-label="Close map modal"
+                className="min-w-[40px] min-h-[40px] flex items-center justify-center rounded-md text-slate-500 hover:text-slate-900 hover:bg-slate-100 cursor-pointer shrink-0"
               >
                 <X className="w-5 h-5" />
               </button>
             </div>
 
-            {/* Modal Body: Map */}
-            <div className="h-96 w-full relative">
+            <div className="h-[65vh] sm:h-[75vh] max-h-[500px] w-full relative">
               <ModalMap complaint={selectedMapComplaint} />
             </div>
 
-            {/* Modal Footer */}
-            <div className="p-3 border-t border-gray-200 bg-white flex items-center justify-between text-xs text-gray-500">
-              <span className="font-mono">
+            <div className="p-3 border-t border-slate-200 bg-slate-50 flex flex-wrap items-center justify-between gap-2 text-xs text-slate-600 shrink-0">
+              <span className="font-mono tabular-nums text-[11px]">
                 GPS: {selectedMapComplaint.location?.coordinates?.[1]?.toFixed(5) || 'N/A'},{' '}
                 {selectedMapComplaint.location?.coordinates?.[0]?.toFixed(5) || 'N/A'}
               </span>
               <button
                 type="button"
                 onClick={() => setSelectedMapComplaint(null)}
-                className="px-4 py-1.5 rounded-xl font-bold bg-gray-900 text-white hover:bg-gray-800 transition-colors"
+                className="min-h-[36px] px-4 py-1.5 rounded-md font-semibold bg-blue-900 text-white hover:bg-blue-800 cursor-pointer"
               >
                 Close
               </button>

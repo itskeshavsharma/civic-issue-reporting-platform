@@ -202,8 +202,8 @@ const Login = () => {
   };
 
   return (
-    <div className="min-h-screen flex items-center justify-center civic-mesh-hero px-4 py-10">
-      <div className="max-w-md w-full space-y-6 civic-card-elevated p-8 rounded-2xl relative">
+    <div className="min-h-screen flex items-center justify-center bg-slate-50 px-4 py-8">
+      <div className="max-w-md w-full space-y-6 bg-white p-6 sm:p-8 rounded-lg border border-slate-200 relative">
 
         {/* Demo OTP display */}
         {otpMode && (
@@ -216,31 +216,31 @@ const Login = () => {
 
         {/* Header */}
         <div className="text-center">
-          <div className="mx-auto h-16 w-16 p-2 bg-white rounded-2xl flex items-center justify-center mb-4 border border-[#e3e8ee] shadow-sm">
+          <div className="mx-auto h-14 w-14 p-1.5 bg-white rounded-lg flex items-center justify-center mb-3 border border-slate-200">
             <img src="/logo.png" alt="CivicSathi Logo" className="h-full w-full object-contain" />
           </div>
-          <h2 className="text-3xl font-bold text-[#0d253d] tracking-tight">
+          <h2 className="text-2xl font-bold text-slate-900 tracking-tight">
             {otpMode ? 'Verify your email' : 'CivicSathi'}
           </h2>
-          <p className="mt-1.5 text-sm text-[#64748d]">
+          <p className="mt-1 text-sm text-slate-500">
             {otpMode
               ? 'Enter the 6-digit OTP sent to your email'
-              : 'Citizen portal to report local issues and track resolutions'}
+              : 'Report local civic issues and track resolution progress'}
           </p>
           {otpMode && (
-            <p className="mt-1 text-sm font-medium text-[#0d253d]">{email}</p>
+            <p className="mt-1 text-sm font-medium text-slate-900 break-all">{email}</p>
           )}
         </div>
 
         {/* Alerts */}
         {error && (
-          <div className="bg-rose-50 border border-rose-200 text-rose-800 p-3.5 rounded-xl text-sm flex items-start gap-2.5">
-            <AlertCircle className="w-4 h-4 text-rose-600 shrink-0 mt-0.5" />
-            <span className="leading-snug font-medium">{error}</span>
+          <div className="bg-red-50 border border-red-200 text-red-800 p-3 rounded-md text-sm flex items-start gap-2.5">
+            <AlertCircle className="w-4 h-4 text-red-700 shrink-0 mt-0.5" />
+            <span className="leading-snug font-medium break-words">{error}</span>
           </div>
         )}
         {successMsg && (
-          <div className="bg-green-50 border border-green-200 text-green-700 p-3 rounded-lg text-sm text-center">
+          <div className="bg-emerald-50 border border-emerald-200 text-emerald-800 p-3 rounded-md text-sm text-center font-medium">
             {successMsg}
           </div>
         )}
@@ -248,12 +248,12 @@ const Login = () => {
         {!otpMode && (
           <>
             {/* Login / Register Toggle */}
-            <div className="flex bg-gray-100 p-1 rounded-lg">
+            <div className="flex bg-slate-100 border border-slate-200 p-1 rounded-md">
               <button
                 type="button"
-                className={`flex-1 py-2 text-sm font-medium rounded-md transition-colors ${!isRegistering
-                  ? 'bg-white text-gray-900 shadow'
-                  : 'text-gray-500 hover:text-gray-700'
+                className={`flex-1 min-h-[38px] py-1.5 text-sm font-semibold rounded transition-colors cursor-pointer ${!isRegistering
+                  ? 'bg-white text-slate-900 border border-slate-200'
+                  : 'text-slate-600 hover:text-slate-900 border border-transparent'
                   }`}
                 onClick={() => switchMode(false)}
               >
@@ -261,9 +261,9 @@ const Login = () => {
               </button>
               <button
                 type="button"
-                className={`flex-1 py-2 text-sm font-medium rounded-md transition-colors ${isRegistering
-                  ? 'bg-white text-gray-900 shadow'
-                  : 'text-gray-500 hover:text-gray-700'
+                className={`flex-1 min-h-[38px] py-1.5 text-sm font-semibold rounded transition-colors cursor-pointer ${isRegistering
+                  ? 'bg-white text-slate-900 border border-slate-200'
+                  : 'text-slate-600 hover:text-slate-900 border border-transparent'
                   }`}
                 onClick={() => switchMode(true)}
               >
@@ -272,18 +272,18 @@ const Login = () => {
             </div>
 
             {/* Form */}
-            <form className="mt-8 space-y-6" onSubmit={isRegistering ? handleSendOtp : handleLoginSubmit}>
-              <div className="space-y-4">
+            <form className="mt-6 space-y-4" onSubmit={isRegistering ? handleSendOtp : handleLoginSubmit}>
+              <div className="space-y-3.5">
 
                 {isRegistering && (
                   <div className="relative">
                     <div className="absolute inset-y-0 left-0 pl-3 flex items-center pointer-events-none">
-                      <User className="h-5 w-5 text-gray-400" />
+                      <User className="h-4 w-4 text-slate-400" />
                     </div>
                     <input
                       type="text"
                       required
-                      className="block w-full pl-10 pr-3 py-3 border border-gray-200 rounded-xl text-gray-900 placeholder-gray-400 focus:outline-none focus:ring-2 focus:ring-blue-500 focus:border-transparent transition-shadow bg-gray-50 focus:bg-white"
+                      className="block w-full pl-10 pr-3 py-2.5 min-h-[44px] border border-slate-300 rounded-md text-slate-900 placeholder-slate-400 focus:outline-none focus:ring-2 focus:ring-blue-900/20 focus:border-blue-900 bg-white text-sm"
                       placeholder="Full Name"
                       value={name}
                       onChange={(e) => setName(e.target.value)}
@@ -293,13 +293,13 @@ const Login = () => {
 
                 <div className="relative">
                   <div className="absolute inset-y-0 left-0 pl-3 flex items-center pointer-events-none">
-                    <Mail className="h-5 w-5 text-gray-400" />
+                    <Mail className="h-4 w-4 text-slate-400" />
                   </div>
                   <input
                     type="email"
                     required
                     autoComplete="email"
-                    className="block w-full pl-10 pr-3 py-3 border border-gray-200 rounded-xl text-gray-900 placeholder-gray-400 focus:outline-none focus:ring-2 focus:ring-blue-500 focus:border-transparent transition-shadow bg-gray-50 focus:bg-white"
+                    className="block w-full pl-10 pr-3 py-2.5 min-h-[44px] border border-slate-300 rounded-md text-slate-900 placeholder-slate-400 focus:outline-none focus:ring-2 focus:ring-blue-900/20 focus:border-blue-900 bg-white text-sm"
                     placeholder="Email address"
                     value={email}
                     onChange={(e) => setEmail(e.target.value)}
@@ -309,14 +309,14 @@ const Login = () => {
                 {!isRegistering && (
                   <div className="relative">
                     <div className="absolute inset-y-0 left-0 pl-3 flex items-center pointer-events-none">
-                      <Lock className="h-4 w-4 text-[#64748d]" />
+                      <Lock className="h-4 w-4 text-slate-400" />
                     </div>
                     <input
                       type={showPassword ? 'text' : 'password'}
                       required
                       minLength={6}
                       autoComplete="current-password"
-                      className="block w-full pl-10 pr-10 py-3 border border-[#cbd5e1] rounded-xl text-[#0d253d] placeholder-[#64748d] focus:outline-none focus:ring-2 focus:ring-[#533afd]/30 focus:border-[#533afd] transition-all bg-white text-sm"
+                      className="block w-full pl-10 pr-11 py-2.5 min-h-[44px] border border-slate-300 rounded-md text-slate-900 placeholder-slate-400 focus:outline-none focus:ring-2 focus:ring-blue-900/20 focus:border-blue-900 bg-white text-sm"
                       placeholder="Password"
                       value={password}
                       onChange={(e) => setPassword(e.target.value)}
@@ -325,7 +325,7 @@ const Login = () => {
                       type="button"
                       onClick={() => setShowPassword((prev) => !prev)}
                       aria-label={showPassword ? 'Hide password' : 'Show password'}
-                      className="absolute inset-y-0 right-0 pr-3 flex items-center text-[#64748d] hover:text-[#0d253d] cursor-pointer"
+                      className="absolute inset-y-0 right-0 px-3 flex items-center text-slate-500 hover:text-slate-800 cursor-pointer"
                     >
                       {showPassword ? <EyeOff className="h-4 w-4" /> : <Eye className="h-4 w-4" />}
                     </button>
@@ -336,7 +336,7 @@ const Login = () => {
               <button
                 type="submit"
                 disabled={loading}
-                className="group relative w-full flex justify-center items-center py-3 px-4 border border-transparent text-sm font-semibold rounded-full text-white bg-[#533afd] hover:bg-[#4434d4] active:bg-[#2e2b8c] focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-[#533afd] transition-all shadow-sm active:scale-[0.99] disabled:opacity-70 disabled:cursor-not-allowed cursor-pointer"
+                className="w-full min-h-[44px] flex justify-center items-center py-2.5 px-4 border border-transparent text-sm font-semibold rounded-md text-white bg-blue-900 hover:bg-blue-800 active:bg-blue-950 focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-blue-900 transition-colors disabled:opacity-60 disabled:cursor-not-allowed cursor-pointer"
               >
                 {loading ? (
                   <Loader2 className="animate-spin h-5 w-5" />
@@ -347,23 +347,23 @@ const Login = () => {
             </form>
 
             {/* Divider & Google Login */}
-            <div className="mt-6">
+            <div className="mt-5">
               <div className="relative">
                 <div className="absolute inset-0 flex items-center">
-                  <div className="w-full border-t border-gray-200" />
+                  <div className="w-full border-t border-slate-200" />
                 </div>
-                <div className="relative flex justify-center text-sm">
-                  <span className="px-2 bg-white text-gray-500">Or continue with</span>
+                <div className="relative flex justify-center text-xs">
+                  <span className="px-2 bg-white text-slate-500 uppercase tracking-wider">Or continue with</span>
                 </div>
               </div>
-              <div className="mt-6">
+              <div className="mt-4">
                 <button
                   type="button"
                   onClick={handleGoogleLogin}
                   disabled={loading}
-                  className="w-full flex items-center justify-center px-4 py-3 border border-gray-200 rounded-xl shadow-sm text-sm font-medium text-gray-700 bg-white hover:bg-gray-50 focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-blue-500 transition-all active:scale-[0.98] disabled:opacity-70 disabled:cursor-not-allowed"
+                  className="w-full min-h-[44px] flex items-center justify-center px-4 py-2.5 border border-slate-300 rounded-md text-sm font-semibold text-slate-700 bg-white hover:bg-slate-50 focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-blue-900/30 transition-colors disabled:opacity-60 disabled:cursor-not-allowed cursor-pointer"
                 >
-                  <Globe2 className="h-5 w-5 mr-2 text-blue-500" />
+                  <Globe2 className="h-4 w-4 mr-2 text-blue-900" />
                   Sign in with Google
                 </button>
               </div>
@@ -372,42 +372,43 @@ const Login = () => {
         )}
 
         {otpMode && (
-          <form className="mt-8 space-y-6" onSubmit={handleVerifyOtp}>
-            <div className="flex justify-between gap-2 mb-6">
+          <form className="mt-6 space-y-5" onSubmit={handleVerifyOtp}>
+            <div className="flex justify-between gap-1.5 sm:gap-2">
               {otp.map((digit, index) => (
                 <input
                   key={index}
                   ref={(el) => (otpInputRefs.current[index] = el)}
                   type="text"
+                  inputMode="numeric"
                   maxLength={1}
                   value={digit}
                   onChange={(e) => handleOtpChange(index, e.target.value)}
                   onKeyDown={(e) => handleOtpKeyDown(index, e)}
-                  className="w-12 h-14 text-center text-2xl font-bold border border-gray-200 rounded-xl text-gray-900 focus:outline-none focus:ring-2 focus:ring-blue-500 focus:border-transparent transition-shadow bg-gray-50 focus:bg-white"
+                  className="w-full min-w-0 h-12 sm:h-14 text-center text-xl sm:text-2xl font-bold tabular-nums border border-slate-300 rounded-md text-slate-900 focus:outline-none focus:ring-2 focus:ring-blue-900/20 focus:border-blue-900 bg-white"
                 />
               ))}
             </div>
 
             <button
               type="submit"
-              className="w-full flex justify-center items-center py-3 px-4 border border-transparent text-sm font-medium rounded-xl text-white bg-blue-600 hover:bg-blue-700 focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-blue-500 transition-all shadow-md active:scale-[0.98]"
+              className="w-full min-h-[44px] flex justify-center items-center py-2.5 px-4 border border-transparent text-sm font-semibold rounded-md text-white bg-blue-900 hover:bg-blue-800 active:bg-blue-950 focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-blue-900 transition-colors cursor-pointer"
             >
               Verify OTP
             </button>
 
-            <div className="flex flex-col space-y-3 mt-4">
+            <div className="flex flex-col space-y-2 pt-1">
               <button
                 type="button"
                 onClick={handleResendOtp}
                 disabled={resendCooldown > 0}
-                className="text-sm font-medium text-gray-600 hover:text-gray-900 disabled:opacity-50 disabled:cursor-not-allowed transition-colors"
+                className="min-h-[40px] text-sm font-medium text-blue-900 hover:text-blue-800 disabled:opacity-50 disabled:cursor-not-allowed transition-colors cursor-pointer"
               >
                 {resendCooldown > 0 ? `Resend OTP in ${resendCooldown}s` : 'Resend OTP'}
               </button>
               <button
                 type="button"
                 onClick={handleChangeEmail}
-                className="text-sm font-medium text-gray-600 hover:text-gray-900 transition-colors"
+                className="min-h-[40px] text-sm font-medium text-slate-600 hover:text-slate-900 transition-colors cursor-pointer"
               >
                 Change Email
               </button>
@@ -416,8 +417,8 @@ const Login = () => {
         )}
 
         {/* Footer */}
-        <p className="text-center text-xs text-gray-400 mt-6">
-          By continuing, you agree to use Civic responsibly.
+        <p className="text-center text-xs text-slate-500 mt-4">
+          By continuing, you agree to use CivicSathi responsibly.
         </p>
 
       </div>

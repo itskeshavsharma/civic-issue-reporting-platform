@@ -45,7 +45,7 @@ const getSeverityBadge = (severity) => {
   switch (severity?.toUpperCase()) {
     case 'CRITICAL':
       return (
-        <span className="inline-flex items-center gap-1 text-[10px] font-black px-2 py-0.5 rounded-full bg-red-100 text-red-800 border border-red-300">
+        <span className="inline-flex items-center gap-1 text-[10px] font-bold px-2 py-0.5 rounded-full bg-red-100 text-red-800 border border-red-300">
           <Flame className="w-2.5 h-2.5 text-red-600" />
           CRITICAL
         </span>
@@ -349,8 +349,8 @@ const Dashboard = () => {
     }
 
     return (
-      <span className="inline-flex items-center gap-1 text-[10px] font-bold px-2 py-0.5 rounded-full bg-indigo-50 text-indigo-700 border border-indigo-200">
-        <Clock className="w-3 h-3 text-indigo-500" />
+      <span className="inline-flex items-center gap-1 text-[10px] font-bold px-2 py-0.5 rounded-full bg-blue-50 text-blue-900 border border-blue-200">
+        <Clock className="w-3 h-3 text-blue-900" />
         {label}: {diffHours.toFixed(1)}h left
       </span>
     );
@@ -360,17 +360,17 @@ const Dashboard = () => {
     <div className="space-y-6 font-sans">
       {/* Toast Notification */}
       {toastMessage && (
-        <div className="fixed bottom-6 right-6 z-50 bg-slate-900 text-white px-4 py-3 rounded-xl shadow-2xl flex items-center gap-2.5 backdrop-blur-md animate-fade-in text-sm font-semibold border border-slate-700">
+        <div className="fixed bottom-6 right-6 z-50 bg-slate-900 text-white px-4 py-3 rounded-md flex items-center gap-2.5 text-sm font-semibold border border-slate-700">
           <CheckCircle2 className="w-5 h-5 text-emerald-400 flex-shrink-0" />
           <span>{toastMessage}</span>
         </div>
       )}
 
       {/* Top Banner / Heading */}
-      <div className="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-4 bg-white p-5 rounded-2xl border border-slate-200 shadow-2xs">
+      <div className="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-4 bg-white p-5 rounded-lg border border-slate-200">
         <div>
           <div className="flex items-center gap-2">
-            <h1 className="text-xl sm:text-2xl font-black text-slate-900 tracking-tight">
+            <h1 className="text-xl sm:text-2xl font-bold tabular-nums text-slate-900 tracking-tight">
               {isSuperAdmin
                 ? 'City Executive Command Center'
                 : isManagingOfficer
@@ -379,7 +379,7 @@ const Dashboard = () => {
                 ? 'Ward Dispatch & Field Allocation'
                 : 'Ground Crew Field Tasks'}
             </h1>
-            <span className="text-xs bg-indigo-50 text-indigo-700 border border-indigo-200 font-mono px-2 py-0.5 rounded-md font-bold">
+            <span className="text-xs bg-blue-50 text-blue-900 border border-blue-200 font-mono px-2 py-0.5 rounded-md font-bold">
               LIVE HIERARCHY
             </span>
           </div>
@@ -399,14 +399,14 @@ const Dashboard = () => {
             <>
               <Link
                 to="/admin/officers"
-                className="inline-flex items-center gap-1.5 px-3.5 py-2 bg-white hover:bg-[#f6f9fc] text-[#273951] text-xs font-semibold rounded-full border border-[#e3e8ee] transition-colors"
+                className="inline-flex items-center gap-1.5 px-3.5 py-2 bg-white hover:bg-slate-50 text-slate-700 text-xs font-semibold rounded-md border border-slate-200 transition-colors"
               >
-                <Users className="w-3.5 h-3.5 text-[#533afd]" />
+                <Users className="w-3.5 h-3.5 text-blue-900" />
                 My Field Officers
               </Link>
               <Link
                 to="/admin/officers?action=create"
-                className="inline-flex items-center gap-1.5 px-4 py-2 bg-[#533afd] hover:bg-[#4434d4] text-white text-xs font-semibold rounded-full shadow-sm transition-colors"
+                className="inline-flex items-center gap-1.5 px-4 py-2 bg-blue-900 hover:bg-blue-800 text-white text-xs font-semibold rounded-md transition-colors"
               >
                 <UserCheck className="w-3.5 h-3.5" />
                 + Add Field Officer
@@ -417,7 +417,7 @@ const Dashboard = () => {
             type="button"
             onClick={loadData}
             disabled={loading}
-            className="inline-flex items-center gap-1.5 px-3.5 py-2 bg-[#f6f9fc] hover:bg-slate-200/70 text-[#273951] text-xs font-semibold rounded-full border border-[#e3e8ee] transition-colors cursor-pointer"
+            className="inline-flex items-center gap-1.5 px-3.5 py-2 bg-slate-50 hover:bg-slate-200/70 text-slate-700 text-xs font-semibold rounded-md border border-slate-200 transition-colors cursor-pointer"
           >
             <RefreshCw className={`w-3.5 h-3.5 ${loading ? 'animate-spin' : ''}`} />
             Refresh
@@ -432,61 +432,61 @@ const Dashboard = () => {
         <div className="space-y-6">
           {/* Executive KPI Cards */}
           <div className="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-6 gap-4">
-            <div className="bg-white p-4 rounded-2xl border border-slate-200 shadow-2xs">
+            <div className="bg-white p-4 rounded-lg border border-slate-200">
               <span className="text-[10px] font-bold uppercase text-slate-400 block tracking-wider">
                 Total Grievances
               </span>
-              <span className="text-2xl font-black text-slate-900 mt-1 block">
+              <span className="text-2xl font-bold tabular-nums text-slate-900 mt-1 block">
                 {analytics?.totalComplaints ?? 0}
               </span>
               <span className="text-[10px] text-slate-500">All Master Wards</span>
             </div>
 
-            <div className="bg-white p-4 rounded-2xl border border-slate-200 shadow-2xs">
+            <div className="bg-white p-4 rounded-lg border border-slate-200">
               <span className="text-[10px] font-bold uppercase text-blue-500 block tracking-wider">
                 Intake Pending
               </span>
-              <span className="text-2xl font-black text-blue-700 mt-1 block">
+              <span className="text-2xl font-bold tabular-nums text-blue-700 mt-1 block">
                 {analytics?.submittedCount ?? 0}
               </span>
               <span className="text-[10px] text-slate-500">Awaiting Ward Router</span>
             </div>
 
-            <div className="bg-white p-4 rounded-2xl border border-slate-200 shadow-2xs">
+            <div className="bg-white p-4 rounded-lg border border-slate-200">
               <span className="text-[10px] font-bold uppercase text-amber-500 block tracking-wider">
                 Active Ground Work
               </span>
-              <span className="text-2xl font-black text-amber-600 mt-1 block">
+              <span className="text-2xl font-bold tabular-nums text-amber-600 mt-1 block">
                 {(analytics?.assignedCount || 0) + (analytics?.inProgressCount || 0)}
               </span>
               <span className="text-[10px] text-slate-500">Field Crew Dispatched</span>
             </div>
 
-            <div className="bg-white p-4 rounded-2xl border border-slate-200 shadow-2xs">
+            <div className="bg-white p-4 rounded-lg border border-slate-200">
               <span className="text-[10px] font-bold uppercase text-emerald-500 block tracking-wider">
                 Resolved & Closed
               </span>
-              <span className="text-2xl font-black text-emerald-700 mt-1 block">
+              <span className="text-2xl font-bold tabular-nums text-emerald-700 mt-1 block">
                 {(analytics?.resolvedCount || 0) + (analytics?.closedCount || 0)}
               </span>
               <span className="text-[10px] text-slate-500">Proof Verified</span>
             </div>
 
-            <div className="bg-white p-4 rounded-2xl border border-slate-200 shadow-2xs">
+            <div className="bg-white p-4 rounded-lg border border-slate-200">
               <span className="text-[10px] font-bold uppercase text-rose-500 block tracking-wider">
                 SLA Breaches
               </span>
-              <span className="text-2xl font-black text-rose-700 mt-1 block">
+              <span className="text-2xl font-bold tabular-nums text-rose-700 mt-1 block">
                 {analytics?.slaBreachCount ?? 0}
               </span>
               <span className="text-[10px] text-rose-500 font-semibold">Immediate Action</span>
             </div>
 
-            <div className="bg-white p-4 rounded-2xl border border-slate-200 shadow-2xs">
-              <span className="text-[10px] font-bold uppercase text-purple-500 block tracking-wider">
+            <div className="bg-white p-4 rounded-lg border border-slate-200">
+              <span className="text-[10px] font-bold uppercase text-slate-500 block tracking-wider">
                 Avg Resolution
               </span>
-              <span className="text-2xl font-black text-purple-700 mt-1 block">
+              <span className="text-2xl font-bold tabular-nums text-slate-800 mt-1 block">
                 {analytics?.avgResolutionHours ?? 0}h
               </span>
               <span className="text-[10px] text-slate-500">City Turnaround</span>
@@ -495,7 +495,7 @@ const Dashboard = () => {
 
           {/* 3-Strike Escalation Radar Banner */}
           {analytics?.escalatedCount > 0 && (
-            <div className="bg-rose-50 border border-rose-300 rounded-2xl p-5 shadow-xs">
+            <div className="bg-rose-50 border border-rose-300 rounded-lg p-5">
               <div className="flex items-center gap-3 mb-2">
                 <ShieldAlert className="w-6 h-6 text-rose-600 flex-shrink-0" />
                 <div>
@@ -510,8 +510,8 @@ const Dashboard = () => {
               </div>
 
               {/* Escalated Queue Table */}
-              <div className="mt-4 bg-white rounded-xl border border-rose-200 overflow-hidden">
-                <table className="w-full text-left text-xs">
+              <div className="mt-4 bg-white rounded-md border border-red-200 overflow-x-auto">
+                <table className="w-full text-left text-xs min-w-[600px]">
                   <thead className="bg-rose-100/60 text-rose-900 font-bold uppercase text-[10px]">
                     <tr>
                       <th className="px-3 py-2.5">Ticket</th>
@@ -527,7 +527,7 @@ const Dashboard = () => {
                         <td className="px-3 py-2 font-bold text-slate-900">{formatTitle(t.title)}</td>
                         <td className="px-3 py-2 text-slate-600">{t.wardId?.name || 'Unassigned'}</td>
                         <td className="px-3 py-2">
-                          <span className="px-2 py-0.5 rounded-full text-[10px] font-black bg-rose-200 text-rose-900">
+                          <span className="px-2 py-0.5 rounded-full text-[10px] font-bold bg-rose-200 text-rose-900">
                             {t.returnCount} Returns
                           </span>
                         </td>
@@ -538,10 +538,10 @@ const Dashboard = () => {
                           <div className="inline-flex items-center gap-1.5 justify-end">
                             <Link
                               to={`/admin/map?locate=${t._id}`}
-                              className="px-2.5 py-1 text-[11px] font-bold text-indigo-700 bg-indigo-50 hover:bg-indigo-100 border border-indigo-200 rounded-lg inline-flex items-center gap-1 transition-colors"
+                              className="px-2.5 py-1 text-[11px] font-bold text-blue-900 bg-blue-50 hover:bg-blue-100 border border-blue-200 rounded-lg inline-flex items-center gap-1 transition-colors"
                               title="Locate pin on Live GIS Map"
                             >
-                              <MapPin className="w-3 h-3 text-indigo-600" />
+                              <MapPin className="w-3 h-3 text-blue-900" />
                               <span>Map</span>
                             </Link>
                             <button
@@ -567,15 +567,15 @@ const Dashboard = () => {
           {/* Master Breakdown Grids */}
           <div className="grid grid-cols-1 lg:grid-cols-2 gap-6">
             {/* Ward Breakdown */}
-            <div className="bg-white rounded-2xl border border-slate-200 p-5 shadow-xs">
+            <div className="bg-white rounded-lg border border-slate-200 p-5">
               <div className="flex items-center justify-between pb-3 border-b border-slate-100 mb-3">
                 <div className="flex items-center gap-2">
-                  <Building2 className="w-5 h-5 text-indigo-600" />
+                  <Building2 className="w-5 h-5 text-blue-900" />
                   <h3 className="text-sm font-bold text-slate-900">Master Ward Distribution</h3>
                 </div>
                 <Link
                   to="/admin/wards"
-                  className="text-xs text-indigo-600 hover:text-indigo-800 font-semibold flex items-center gap-1"
+                  className="text-xs text-blue-900 hover:text-blue-800 font-semibold flex items-center gap-1"
                 >
                   Manage Wards <ChevronRight className="w-3.5 h-3.5" />
                 </Link>
@@ -588,12 +588,12 @@ const Dashboard = () => {
                   {analytics?.wardBreakdown?.map((wb) => (
                     <div
                       key={wb._id}
-                      className="flex items-center justify-between p-2.5 bg-slate-50 rounded-xl border border-slate-100 text-xs"
+                      className="flex items-center justify-between p-2.5 bg-slate-50 rounded-md border border-slate-100 text-xs"
                     >
                       <span className="font-bold text-slate-800">
                         {wb.name} <span className="text-[10px] text-slate-400 font-normal">({wb.code})</span>
                       </span>
-                      <span className="font-black text-indigo-700 bg-indigo-50 border border-indigo-200 px-2 py-0.5 rounded-full">
+                      <span className="font-bold text-blue-900 bg-blue-50 border border-blue-200 px-2 py-0.5 rounded-full">
                         {wb.count} tickets
                       </span>
                     </div>
@@ -603,7 +603,7 @@ const Dashboard = () => {
             </div>
 
             {/* Department Breakdown */}
-            <div className="bg-white rounded-2xl border border-slate-200 p-5 shadow-xs">
+            <div className="bg-white rounded-lg border border-slate-200 p-5">
               <div className="flex items-center justify-between pb-3 border-b border-slate-100 mb-3">
                 <div className="flex items-center gap-2">
                   <Briefcase className="w-5 h-5 text-blue-600" />
@@ -624,12 +624,12 @@ const Dashboard = () => {
                   {analytics?.deptBreakdown?.map((db) => (
                     <div
                       key={db._id}
-                      className="flex items-center justify-between p-2.5 bg-slate-50 rounded-xl border border-slate-100 text-xs"
+                      className="flex items-center justify-between p-2.5 bg-slate-50 rounded-md border border-slate-100 text-xs"
                     >
                       <span className="font-bold text-slate-800">
                         {db.name} <span className="text-[10px] text-slate-400 font-normal">({db.code})</span>
                       </span>
-                      <span className="font-black text-blue-700 bg-blue-50 border border-blue-200 px-2 py-0.5 rounded-full">
+                      <span className="font-bold text-blue-700 bg-blue-50 border border-blue-200 px-2 py-0.5 rounded-full">
                         {db.count} tasks
                       </span>
                     </div>
@@ -648,46 +648,46 @@ const Dashboard = () => {
         <div className="space-y-6">
           {/* Quick Counter */}
           <div className="grid grid-cols-1 sm:grid-cols-3 gap-4">
-            <div className="bg-white p-4 rounded-2xl border border-slate-200 shadow-2xs">
+            <div className="bg-white p-4 rounded-lg border border-slate-200">
               <span className="text-[10px] font-bold uppercase text-slate-400 block tracking-wider">
                 Intake Pending Routing
               </span>
-              <span className="text-2xl font-black text-indigo-700 mt-1 block">{queueTotal}</span>
+              <span className="text-2xl font-bold tabular-nums text-blue-900 mt-1 block">{queueTotal}</span>
               <span className="text-[10px] text-slate-500">Requires Ward Determination</span>
             </div>
-            <div className="bg-white p-4 rounded-2xl border border-slate-200 shadow-2xs">
+            <div className="bg-white p-4 rounded-lg border border-slate-200">
               <span className="text-[10px] font-bold uppercase text-amber-500 block tracking-wider">
                 Upward Returns from Wards
               </span>
-              <span className="text-2xl font-black text-amber-600 mt-1 block">
+              <span className="text-2xl font-bold tabular-nums text-amber-600 mt-1 block">
                 {queue.filter((q) => q.returnedBy?.role === 'ward_officer').length}
               </span>
               <span className="text-[10px] text-slate-500">Needs Ward Re-routing</span>
             </div>
-            <div className="bg-white p-4 rounded-2xl border border-slate-200 shadow-2xs">
+            <div className="bg-white p-4 rounded-lg border border-slate-200">
               <span className="text-[10px] font-bold uppercase text-emerald-500 block tracking-wider">
                 Master Wards Available
               </span>
-              <span className="text-2xl font-black text-emerald-600 mt-1 block">{wards.length}</span>
+              <span className="text-2xl font-bold tabular-nums text-emerald-600 mt-1 block">{wards.length}</span>
               <span className="text-[10px] text-slate-500">Configured in System</span>
             </div>
           </div>
 
           {/* Central Intake Queue List */}
-          <div className="bg-white rounded-2xl border border-slate-200 shadow-xs overflow-hidden">
+          <div className="bg-white rounded-lg border border-slate-200 overflow-hidden">
             <div className="p-4 sm:p-5 border-b border-slate-100 flex items-center justify-between">
               <div className="flex items-center gap-2">
-                <Inbox className="w-5 h-5 text-indigo-600" />
+                <Inbox className="w-5 h-5 text-blue-900" />
                 <h3 className="text-base font-bold text-slate-900">Central Intake & Routing Queue</h3>
               </div>
-              <span className="text-xs font-semibold px-2.5 py-0.5 rounded-full bg-indigo-50 text-indigo-700 border border-indigo-200">
+              <span className="text-xs font-semibold px-2.5 py-0.5 rounded-full bg-blue-50 text-blue-900 border border-blue-200">
                 {queue.length} ticket(s)
               </span>
             </div>
 
             {loading ? (
               <div className="p-12 text-center text-slate-500">
-                <Loader2 className="w-8 h-8 animate-spin mx-auto text-indigo-600 mb-2" />
+                <Loader2 className="w-8 h-8 animate-spin mx-auto text-blue-900 mb-2" />
                 <p className="text-xs">Loading central intake queue...</p>
               </div>
             ) : queue.length === 0 ? (
@@ -709,14 +709,14 @@ const Dashboard = () => {
                             <img
                               src={item.imageUrl}
                               alt={formatTitle(item.title)}
-                              className="w-16 h-16 rounded-xl object-cover border border-slate-200 flex-shrink-0 cursor-pointer hover:opacity-90"
+                              className="w-16 h-16 rounded-md object-cover border border-slate-200 flex-shrink-0 cursor-pointer hover:opacity-90"
                               onClick={() => {
                                 setInspectorComplaint(item);
                                 setIsInspectorOpen(true);
                               }}
                             />
                           ) : (
-                            <div className="w-16 h-16 rounded-xl bg-slate-100 flex items-center justify-center text-slate-400 flex-shrink-0">
+                            <div className="w-16 h-16 rounded-md bg-slate-100 flex items-center justify-center text-slate-400 flex-shrink-0">
                               <MapPin className="w-6 h-6" />
                             </div>
                           )}
@@ -738,7 +738,7 @@ const Dashboard = () => {
 
                             <div className="flex flex-wrap items-center gap-3 text-[11px] text-slate-500 pt-1">
                               <span className="flex items-center gap-1 font-medium">
-                                <MapPin className="w-3.5 h-3.5 text-indigo-500" />
+                                <MapPin className="w-3.5 h-3.5 text-blue-900" />
                                 {item.address?.areaName || item.address?.formattedAddress || 'Pin Location'}
                               </span>
                               {item.location?.coordinates && (
@@ -766,7 +766,7 @@ const Dashboard = () => {
                               setForwardComplaint(item);
                               setForwardWardId(item.wardId?._id || item.wardId || '');
                             }}
-                            className="inline-flex items-center gap-1.5 px-3.5 py-2 bg-indigo-600 hover:bg-indigo-700 text-white text-xs font-bold rounded-xl shadow-xs transition-colors cursor-pointer"
+                            className="inline-flex items-center gap-1.5 px-3.5 py-2 bg-blue-900 hover:bg-blue-800 text-white text-xs font-bold rounded-md transition-colors cursor-pointer"
                           >
                             <Send className="w-3.5 h-3.5" />
                             Forward to Ward
@@ -775,10 +775,10 @@ const Dashboard = () => {
                           <div className="flex items-center gap-1.5">
                             <Link
                               to={`/admin/map?locate=${item._id}`}
-                              className="inline-flex items-center gap-1 px-3 py-1.5 bg-indigo-50 hover:bg-indigo-100 text-indigo-700 border border-indigo-200 text-xs font-bold rounded-lg transition-colors shadow-2xs"
+                              className="inline-flex items-center gap-1 px-3 py-1.5 bg-blue-50 hover:bg-blue-100 text-blue-900 border border-blue-200 text-xs font-bold rounded-lg transition-colors"
                               title="Locate on Map"
                             >
-                              <MapPin className="w-3.5 h-3.5 text-indigo-600" />
+                              <MapPin className="w-3.5 h-3.5 text-blue-900" />
                               <span>Locate</span>
                             </Link>
                             <button
@@ -811,38 +811,38 @@ const Dashboard = () => {
         <div className="space-y-6">
           {/* Ward Header Counters */}
           <div className="grid grid-cols-1 sm:grid-cols-4 gap-4">
-            <div className="bg-white p-4 rounded-2xl border border-slate-200 shadow-2xs">
+            <div className="bg-white p-4 rounded-lg border border-slate-200">
               <span className="text-[10px] font-bold uppercase text-slate-400 block tracking-wider">
                 Awaiting Field Crew
               </span>
-              <span className="text-2xl font-black text-indigo-700 mt-1 block">
+              <span className="text-2xl font-bold tabular-nums text-blue-900 mt-1 block">
                 {queue.filter((q) => ['Assigned to Ward', 'Reopened'].includes(q.status)).length}
               </span>
               <span className="text-[10px] text-slate-500">Requires Field Dispatch</span>
             </div>
-            <div className="bg-white p-4 rounded-2xl border border-slate-200 shadow-2xs">
+            <div className="bg-white p-4 rounded-lg border border-slate-200">
               <span className="text-[10px] font-bold uppercase text-amber-500 block tracking-wider">
                 Ground Work In Progress
               </span>
-              <span className="text-2xl font-black text-amber-600 mt-1 block">
+              <span className="text-2xl font-bold tabular-nums text-amber-600 mt-1 block">
                 {queue.filter((q) => ['Assigned', 'In Progress'].includes(q.status)).length}
               </span>
               <span className="text-[10px] text-slate-500">Under Execution</span>
             </div>
-            <div className="bg-white p-4 rounded-2xl border border-slate-200 shadow-2xs">
+            <div className="bg-white p-4 rounded-lg border border-slate-200">
               <span className="text-[10px] font-bold uppercase text-rose-500 block tracking-wider">
                 Returned by Ground Crew
               </span>
-              <span className="text-2xl font-black text-rose-700 mt-1 block">
+              <span className="text-2xl font-bold tabular-nums text-rose-700 mt-1 block">
                 {queue.filter((q) => q.returnedBy?.role === 'field_officer').length}
               </span>
               <span className="text-[10px] text-rose-500 font-semibold">Needs Reassignment</span>
             </div>
-            <div className="bg-white p-4 rounded-2xl border border-slate-200 shadow-2xs">
+            <div className="bg-white p-4 rounded-lg border border-slate-200">
               <span className="text-[10px] font-bold uppercase text-blue-500 block tracking-wider">
                 Crew on Leave
               </span>
-              <span className="text-2xl font-black text-blue-700 mt-1 block">
+              <span className="text-2xl font-bold tabular-nums text-blue-700 mt-1 block">
                 {staffOfficers.filter((o) => o.isOnLeave).length}
               </span>
               <span className="text-[10px] text-slate-500">Reassign Active Tasks</span>
@@ -850,20 +850,20 @@ const Dashboard = () => {
           </div>
 
           {/* Ward Queue */}
-          <div className="bg-white rounded-2xl border border-slate-200 shadow-xs overflow-hidden">
+          <div className="bg-white rounded-lg border border-slate-200 overflow-hidden">
             <div className="p-4 sm:p-5 border-b border-slate-100 flex items-center justify-between">
               <div className="flex items-center gap-2">
-                <Users className="w-5 h-5 text-indigo-600" />
+                <Users className="w-5 h-5 text-blue-900" />
                 <h3 className="text-base font-bold text-slate-900">Ward Task Dispatch Queue</h3>
               </div>
-              <span className="text-xs font-semibold px-2.5 py-0.5 rounded-full bg-indigo-50 text-indigo-700 border border-indigo-200">
+              <span className="text-xs font-semibold px-2.5 py-0.5 rounded-full bg-blue-50 text-blue-900 border border-blue-200">
                 {queue.length} ticket(s)
               </span>
             </div>
 
             {loading ? (
               <div className="p-12 text-center text-slate-500">
-                <Loader2 className="w-8 h-8 animate-spin mx-auto text-indigo-600 mb-2" />
+                <Loader2 className="w-8 h-8 animate-spin mx-auto text-blue-900 mb-2" />
                 <p className="text-xs">Loading ward tasks...</p>
               </div>
             ) : queue.length === 0 ? (
@@ -885,14 +885,14 @@ const Dashboard = () => {
                             <img
                               src={item.imageUrl}
                               alt={formatTitle(item.title)}
-                              className="w-16 h-16 rounded-xl object-cover border border-slate-200 flex-shrink-0 cursor-pointer"
+                              className="w-16 h-16 rounded-md object-cover border border-slate-200 flex-shrink-0 cursor-pointer"
                               onClick={() => {
                                 setInspectorComplaint(item);
                                 setIsInspectorOpen(true);
                               }}
                             />
                           ) : (
-                            <div className="w-16 h-16 rounded-xl bg-slate-100 flex items-center justify-center text-slate-400 flex-shrink-0">
+                            <div className="w-16 h-16 rounded-md bg-slate-100 flex items-center justify-center text-slate-400 flex-shrink-0">
                               <MapPin className="w-6 h-6" />
                             </div>
                           )}
@@ -909,10 +909,10 @@ const Dashboard = () => {
                                     ? 'bg-rose-100 text-rose-800 border border-rose-300'
                                     : item.status === 'In Progress'
                                     ? 'bg-amber-100 text-amber-800'
-                                    : 'bg-indigo-100 text-indigo-800'
+                                    : 'bg-blue-50 text-indigo-800'
                                 }`}
                               >
-                                {item.status === 'Reopened' ? '⚠️ Reopened by Citizen' : item.status}
+                                {item.status === 'Reopened' ? 'Reopened by Citizen' : item.status}
                               </span>
                               {renderSlaBadge(item)}
                             </div>
@@ -925,7 +925,7 @@ const Dashboard = () => {
 
                             <div className="flex flex-wrap items-center gap-3 text-[11px] text-slate-500 pt-1">
                               <span className="flex items-center gap-1 font-medium">
-                                <MapPin className="w-3.5 h-3.5 text-indigo-500" />
+                                <MapPin className="w-3.5 h-3.5 text-blue-900" />
                                 {item.address?.areaName || item.address?.formattedAddress || 'Ward Location'}
                               </span>
                               {item.departmentId && (
@@ -1002,7 +1002,7 @@ const Dashboard = () => {
                                 setAssignDeptId(item.departmentId?._id || item.departmentId || '');
                                 setAssignOfficerId('');
                               }}
-                              className="inline-flex items-center gap-1.5 px-3.5 py-2 bg-indigo-600 hover:bg-indigo-700 text-white text-xs font-bold rounded-xl shadow-xs transition-colors cursor-pointer"
+                              className="inline-flex items-center gap-1.5 px-3.5 py-2 bg-blue-900 hover:bg-blue-800 text-white text-xs font-bold rounded-md transition-colors cursor-pointer"
                             >
                               <UserCheck className="w-3.5 h-3.5" />
                               {item.status === 'Reopened' ? 'Re-dispatch Field Crew' : 'Assign Field Crew'}
@@ -1040,10 +1040,10 @@ const Dashboard = () => {
                             </button>
                             <Link
                               to={`/admin/map?locate=${item._id}`}
-                              className="inline-flex items-center gap-1 px-3 py-1.5 bg-indigo-50 hover:bg-indigo-100 text-indigo-700 border border-indigo-200 text-xs font-bold rounded-lg transition-colors shadow-2xs"
+                              className="inline-flex items-center gap-1 px-3 py-1.5 bg-blue-50 hover:bg-blue-100 text-blue-900 border border-blue-200 text-xs font-bold rounded-lg transition-colors"
                               title="Locate on Map"
                             >
-                              <MapPin className="w-3.5 h-3.5 text-indigo-600" />
+                              <MapPin className="w-3.5 h-3.5 text-blue-900" />
                               <span>Locate</span>
                             </Link>
                             <button
@@ -1076,27 +1076,27 @@ const Dashboard = () => {
         <div className="space-y-6">
           {/* Task Metrics */}
           <div className="grid grid-cols-1 sm:grid-cols-3 gap-4">
-            <div className="bg-white p-4 rounded-2xl border border-slate-200 shadow-2xs">
+            <div className="bg-white p-4 rounded-lg border border-slate-200">
               <span className="text-[10px] font-bold uppercase text-slate-400 block tracking-wider">
                 My Assigned Tasks
               </span>
-              <span className="text-2xl font-black text-indigo-700 mt-1 block">{queueTotal}</span>
+              <span className="text-2xl font-bold tabular-nums text-blue-900 mt-1 block">{queueTotal}</span>
               <span className="text-[10px] text-slate-500">Active Ground Queue</span>
             </div>
-            <div className="bg-white p-4 rounded-2xl border border-slate-200 shadow-2xs">
+            <div className="bg-white p-4 rounded-lg border border-slate-200">
               <span className="text-[10px] font-bold uppercase text-amber-500 block tracking-wider">
                 Work In Progress
               </span>
-              <span className="text-2xl font-black text-amber-600 mt-1 block">
+              <span className="text-2xl font-bold tabular-nums text-amber-600 mt-1 block">
                 {queue.filter((q) => q.status === 'In Progress').length}
               </span>
               <span className="text-[10px] text-slate-500">Under Repair</span>
             </div>
-            <div className="bg-white p-4 rounded-2xl border border-slate-200 shadow-2xs">
+            <div className="bg-white p-4 rounded-lg border border-slate-200">
               <span className="text-[10px] font-bold uppercase text-emerald-500 block tracking-wider">
                 Awaiting Start
               </span>
-              <span className="text-2xl font-black text-emerald-600 mt-1 block">
+              <span className="text-2xl font-bold tabular-nums text-emerald-600 mt-1 block">
                 {queue.filter((q) => q.status === 'Assigned').length}
               </span>
               <span className="text-[10px] text-slate-500">Ready to Initiate</span>
@@ -1104,20 +1104,20 @@ const Dashboard = () => {
           </div>
 
           {/* Ground Queue List */}
-          <div className="bg-white rounded-2xl border border-slate-200 shadow-xs overflow-hidden">
+          <div className="bg-white rounded-lg border border-slate-200 overflow-hidden">
             <div className="p-4 sm:p-5 border-b border-slate-100 flex items-center justify-between">
               <div className="flex items-center gap-2">
-                <Wrench className="w-5 h-5 text-indigo-600" />
+                <Wrench className="w-5 h-5 text-blue-900" />
                 <h3 className="text-base font-bold text-slate-900">Assigned Operational Tasks</h3>
               </div>
-              <span className="text-xs font-semibold px-2.5 py-0.5 rounded-full bg-indigo-50 text-indigo-700 border border-indigo-200">
+              <span className="text-xs font-semibold px-2.5 py-0.5 rounded-full bg-blue-50 text-blue-900 border border-blue-200">
                 {queue.length} task(s)
               </span>
             </div>
 
             {loading ? (
               <div className="p-12 text-center text-slate-500">
-                <Loader2 className="w-8 h-8 animate-spin mx-auto text-indigo-600 mb-2" />
+                <Loader2 className="w-8 h-8 animate-spin mx-auto text-blue-900 mb-2" />
                 <p className="text-xs">Loading operational tasks...</p>
               </div>
             ) : queue.length === 0 ? (
@@ -1136,14 +1136,14 @@ const Dashboard = () => {
                           <img
                             src={item.imageUrl}
                             alt={formatTitle(item.title)}
-                            className="w-20 h-20 rounded-xl object-cover border border-slate-200 flex-shrink-0 cursor-pointer"
+                            className="w-20 h-20 rounded-md object-cover border border-slate-200 flex-shrink-0 cursor-pointer"
                             onClick={() => {
                               setInspectorComplaint(item);
                               setIsInspectorOpen(true);
                             }}
                           />
                         ) : (
-                          <div className="w-20 h-20 rounded-xl bg-slate-100 flex items-center justify-center text-slate-400 flex-shrink-0">
+                          <div className="w-20 h-20 rounded-md bg-slate-100 flex items-center justify-center text-slate-400 flex-shrink-0">
                             <MapPin className="w-6 h-6" />
                           </div>
                         )}
@@ -1171,7 +1171,7 @@ const Dashboard = () => {
 
                           <div className="flex flex-wrap items-center gap-3 text-[11px] text-slate-500 pt-1">
                             <span className="flex items-center gap-1 font-medium">
-                              <MapPin className="w-3.5 h-3.5 text-indigo-500" />
+                              <MapPin className="w-3.5 h-3.5 text-blue-900" />
                               {item.address?.areaName || item.address?.formattedAddress || 'Location'}
                             </span>
                             {item.departmentId && (
@@ -1201,7 +1201,7 @@ const Dashboard = () => {
                               setStartPhotoFile(null);
                               setStartPhotoPreview(null);
                             }}
-                            className="inline-flex items-center gap-1.5 px-4 py-2 bg-amber-600 hover:bg-amber-700 text-white text-xs font-bold rounded-xl shadow-xs transition-colors cursor-pointer"
+                            className="inline-flex items-center gap-1.5 px-4 py-2 bg-amber-600 hover:bg-amber-700 text-white text-xs font-bold rounded-md transition-colors cursor-pointer"
                           >
                             <Wrench className="w-3.5 h-3.5" />
                             Start Work
@@ -1217,7 +1217,7 @@ const Dashboard = () => {
                               setResolvePhotoFile(null);
                               setResolvePhotoPreview(null);
                             }}
-                            className="inline-flex items-center gap-1.5 px-4 py-2 bg-emerald-600 hover:bg-emerald-700 text-white text-xs font-bold rounded-xl shadow-xs transition-colors cursor-pointer"
+                            className="inline-flex items-center gap-1.5 px-4 py-2 bg-emerald-600 hover:bg-emerald-700 text-white text-xs font-bold rounded-md transition-colors cursor-pointer"
                           >
                             <CheckCircle2 className="w-3.5 h-3.5" />
                             Resolve & Submit Proof
@@ -1227,10 +1227,10 @@ const Dashboard = () => {
                         <div className="flex items-center gap-1.5">
                           <Link
                             to={`/admin/map?locate=${item._id}`}
-                            className="inline-flex items-center gap-1 px-3 py-1.5 bg-indigo-50 hover:bg-indigo-100 text-indigo-700 border border-indigo-200 text-xs font-bold rounded-lg transition-colors shadow-2xs"
+                            className="inline-flex items-center gap-1 px-3 py-1.5 bg-blue-50 hover:bg-blue-100 text-blue-900 border border-blue-200 text-xs font-bold rounded-lg transition-colors"
                             title="Locate pin on Live GIS Map"
                           >
-                            <MapPin className="w-3.5 h-3.5 text-indigo-600" />
+                            <MapPin className="w-3.5 h-3.5 text-blue-900" />
                             <span>Locate</span>
                           </Link>
                           <button
@@ -1261,11 +1261,11 @@ const Dashboard = () => {
 
       {/* 1. Forward to Ward Modal (Managing Officer) */}
       {forwardComplaint && (
-        <div className="fixed inset-0 bg-slate-900/50 backdrop-blur-xs flex items-center justify-center p-4 z-50">
-          <div className="bg-white rounded-2xl max-w-md w-full p-6 shadow-2xl border border-slate-200">
+        <div className="fixed inset-0 bg-slate-900/50 flex items-center justify-center p-4 z-50">
+          <div className="bg-white rounded-lg max-w-md w-full max-h-[90vh] overflow-y-auto p-5 sm:p-6 border border-slate-200">
             <div className="flex items-center justify-between pb-3 border-b border-slate-100 mb-4">
               <div className="flex items-center gap-2">
-                <Send className="w-5 h-5 text-indigo-600" />
+                <Send className="w-5 h-5 text-blue-900" />
                 <h3 className="text-base font-bold text-slate-900">Route Complaint to Official Ward</h3>
               </div>
               <button
@@ -1278,7 +1278,7 @@ const Dashboard = () => {
             </div>
 
             <form onSubmit={handleForwardToWard} className="space-y-4">
-              <div className="p-3 bg-slate-50 rounded-xl border border-slate-200 text-xs space-y-1">
+              <div className="p-3 bg-slate-50 rounded-md border border-slate-200 text-xs space-y-1">
                 <p className="font-bold text-slate-800">{formatTitle(forwardComplaint.title)}</p>
                 <p className="text-slate-500">
                   Citizen Pin Location:{' '}
@@ -1299,7 +1299,7 @@ const Dashboard = () => {
                   required
                   value={forwardWardId}
                   onChange={(e) => setForwardWardId(e.target.value)}
-                  className="w-full px-3 py-2 text-sm bg-slate-50 border border-slate-200 rounded-xl focus:bg-white focus:ring-2 focus:ring-indigo-500 focus:outline-none"
+                  className="w-full px-3 py-2 text-sm bg-slate-50 border border-slate-200 rounded-md focus:bg-white focus:ring-2 focus:ring-blue-900/20 focus:outline-none"
                 >
                   <option value="">-- Select Master Ward --</option>
                   {wards.map((w) => (
@@ -1318,14 +1318,14 @@ const Dashboard = () => {
                   type="button"
                   onClick={() => setForwardComplaint(null)}
                   disabled={isForwarding}
-                  className="px-4 py-2 text-xs font-semibold text-slate-600 hover:bg-slate-100 rounded-xl"
+                  className="px-4 py-2 text-xs font-semibold text-slate-600 hover:bg-slate-100 rounded-md"
                 >
                   Cancel
                 </button>
                 <button
                   type="submit"
                   disabled={isForwarding || !forwardWardId}
-                  className="px-5 py-2 text-xs font-bold text-white bg-indigo-600 hover:bg-indigo-700 rounded-xl shadow-xs transition-colors flex items-center gap-1.5 disabled:opacity-50"
+                  className="px-5 py-2 text-xs font-bold text-white bg-blue-900 hover:bg-blue-800 rounded-md transition-colors flex items-center gap-1.5 disabled:opacity-50"
                 >
                   {isForwarding ? <Loader2 className="w-3.5 h-3.5 animate-spin" /> : <Send className="w-3.5 h-3.5" />}
                   Forward to Ward
@@ -1338,11 +1338,11 @@ const Dashboard = () => {
 
       {/* 2. Assign to Field Crew Modal (Ward Officer) */}
       {assignComplaint && (
-        <div className="fixed inset-0 bg-slate-900/50 backdrop-blur-xs flex items-center justify-center p-4 z-50">
-          <div className="bg-white rounded-2xl max-w-lg w-full p-6 shadow-2xl border border-slate-200">
+        <div className="fixed inset-0 bg-slate-900/50 flex items-center justify-center p-4 z-50">
+          <div className="bg-white rounded-lg max-w-lg w-full max-h-[90vh] overflow-y-auto p-5 sm:p-6 border border-slate-200">
             <div className="flex items-center justify-between pb-3 border-b border-slate-100 mb-4">
               <div className="flex items-center gap-2">
-                <UserCheck className="w-5 h-5 text-indigo-600" />
+                <UserCheck className="w-5 h-5 text-blue-900" />
                 <h3 className="text-base font-bold text-slate-900">Dispatch Task to Field Crew</h3>
               </div>
               <button
@@ -1355,7 +1355,7 @@ const Dashboard = () => {
             </div>
 
             <form onSubmit={handleAssignToField} className="space-y-4">
-              <div className="p-3 bg-slate-50 rounded-xl border border-slate-200 text-xs space-y-1">
+              <div className="p-3 bg-slate-50 rounded-md border border-slate-200 text-xs space-y-1">
                 <p className="font-bold text-slate-800">{formatTitle(assignComplaint.title)}</p>
                 <p className="text-slate-500">{assignComplaint.address?.areaName || 'Location'}</p>
               </div>
@@ -1369,7 +1369,7 @@ const Dashboard = () => {
                   required
                   value={assignDeptId}
                   onChange={(e) => setAssignDeptId(e.target.value)}
-                  className="w-full px-3 py-2 text-sm bg-slate-50 border border-slate-200 rounded-xl focus:bg-white focus:ring-2 focus:ring-indigo-500 focus:outline-none"
+                  className="w-full px-3 py-2 text-sm bg-slate-50 border border-slate-200 rounded-md focus:bg-white focus:ring-2 focus:ring-blue-900/20 focus:outline-none"
                 >
                   <option value="">-- Select Department --</option>
                   {departments.map((d) => (
@@ -1389,7 +1389,7 @@ const Dashboard = () => {
                   required
                   value={assignOfficerId}
                   onChange={(e) => setAssignOfficerId(e.target.value)}
-                  className="w-full px-3 py-2 text-sm bg-slate-50 border border-slate-200 rounded-xl focus:bg-white focus:ring-2 focus:ring-indigo-500 focus:outline-none"
+                  className="w-full px-3 py-2 text-sm bg-slate-50 border border-slate-200 rounded-md focus:bg-white focus:ring-2 focus:ring-blue-900/20 focus:outline-none"
                 >
                   <option value="">-- Select Field Officer --</option>
                   {staffOfficers
@@ -1407,14 +1407,14 @@ const Dashboard = () => {
                   type="button"
                   onClick={() => setAssignComplaint(null)}
                   disabled={isAssigning}
-                  className="px-4 py-2 text-xs font-semibold text-slate-600 hover:bg-slate-100 rounded-xl"
+                  className="px-4 py-2 text-xs font-semibold text-slate-600 hover:bg-slate-100 rounded-md"
                 >
                   Cancel
                 </button>
                 <button
                   type="submit"
                   disabled={isAssigning || !assignDeptId || !assignOfficerId}
-                  className="px-5 py-2 text-xs font-bold text-white bg-indigo-600 hover:bg-indigo-700 rounded-xl shadow-xs transition-colors flex items-center gap-1.5 disabled:opacity-50"
+                  className="px-5 py-2 text-xs font-bold text-white bg-blue-900 hover:bg-blue-800 rounded-md transition-colors flex items-center gap-1.5 disabled:opacity-50"
                 >
                   {isAssigning ? <Loader2 className="w-3.5 h-3.5 animate-spin" /> : <UserCheck className="w-3.5 h-3.5" />}
                   Dispatch Officer
@@ -1427,11 +1427,11 @@ const Dashboard = () => {
 
       {/* 3. Reassign Modal (Ward Officer Leave Coverage) */}
       {reassignComplaint && (
-        <div className="fixed inset-0 bg-slate-900/50 backdrop-blur-xs flex items-center justify-center p-4 z-50">
-          <div className="bg-white rounded-2xl max-w-lg w-full p-6 shadow-2xl border border-slate-200">
+        <div className="fixed inset-0 bg-slate-900/50 flex items-center justify-center p-4 z-50">
+          <div className="bg-white rounded-lg max-w-lg w-full max-h-[90vh] overflow-y-auto p-5 sm:p-6 border border-slate-200">
             <div className="flex items-center justify-between pb-3 border-b border-slate-100 mb-4">
               <div className="flex items-center gap-2">
-                <RotateCcw className="w-5 h-5 text-indigo-600" />
+                <RotateCcw className="w-5 h-5 text-blue-900" />
                 <h3 className="text-base font-bold text-slate-900">Reassign Task to Available Crew</h3>
               </div>
               <button
@@ -1452,7 +1452,7 @@ const Dashboard = () => {
                   required
                   value={newOfficerId}
                   onChange={(e) => setNewOfficerId(e.target.value)}
-                  className="w-full px-3 py-2 text-sm bg-slate-50 border border-slate-200 rounded-xl focus:bg-white focus:ring-2 focus:ring-indigo-500 focus:outline-none"
+                  className="w-full px-3 py-2 text-sm bg-slate-50 border border-slate-200 rounded-md focus:bg-white focus:ring-2 focus:ring-blue-900/20 focus:outline-none"
                 >
                   <option value="">-- Select Active Replacement Crew --</option>
                   {staffOfficers
@@ -1474,7 +1474,7 @@ const Dashboard = () => {
                   placeholder="e.g. Officer on medical leave, workload rebalancing"
                   value={reassignReason}
                   onChange={(e) => setReassignReason(e.target.value)}
-                  className="w-full px-3 py-2 text-sm bg-slate-50 border border-slate-200 rounded-xl focus:bg-white focus:ring-2 focus:ring-indigo-500 focus:outline-none"
+                  className="w-full px-3 py-2 text-sm bg-slate-50 border border-slate-200 rounded-md focus:bg-white focus:ring-2 focus:ring-blue-900/20 focus:outline-none"
                 />
               </div>
 
@@ -1483,14 +1483,14 @@ const Dashboard = () => {
                   type="button"
                   onClick={() => setReassignComplaint(null)}
                   disabled={isReassigning}
-                  className="px-4 py-2 text-xs font-semibold text-slate-600 hover:bg-slate-100 rounded-xl"
+                  className="px-4 py-2 text-xs font-semibold text-slate-600 hover:bg-slate-100 rounded-md"
                 >
                   Cancel
                 </button>
                 <button
                   type="submit"
                   disabled={isReassigning || !newOfficerId}
-                  className="px-5 py-2 text-xs font-bold text-white bg-indigo-600 hover:bg-indigo-700 rounded-xl shadow-xs transition-colors flex items-center gap-1.5 disabled:opacity-50"
+                  className="px-5 py-2 text-xs font-bold text-white bg-blue-900 hover:bg-blue-800 rounded-md transition-colors flex items-center gap-1.5 disabled:opacity-50"
                 >
                   {isReassigning ? <Loader2 className="w-3.5 h-3.5 animate-spin" /> : <RotateCcw className="w-3.5 h-3.5" />}
                   Confirm Reassignment
@@ -1503,8 +1503,8 @@ const Dashboard = () => {
 
       {/* 4. Upward Return Modal (Ward & Field Officers) */}
       {returnComplaint && (
-        <div className="fixed inset-0 bg-slate-900/50 backdrop-blur-xs flex items-center justify-center p-4 z-50">
-          <div className="bg-white rounded-2xl max-w-md w-full p-6 shadow-2xl border border-slate-200">
+        <div className="fixed inset-0 bg-slate-900/50 flex items-center justify-center p-4 z-50">
+          <div className="bg-white rounded-lg max-w-md w-full max-h-[90vh] overflow-y-auto p-5 sm:p-6 border border-slate-200">
             <div className="flex items-center gap-3 mb-3 text-rose-600">
               <div className="w-10 h-10 rounded-full bg-rose-50 flex items-center justify-center border border-rose-100">
                 <RotateCcw className="w-5 h-5" />
@@ -1530,7 +1530,7 @@ const Dashboard = () => {
                   placeholder="e.g. Beyond ward boundary, requires heavy machinery, jurisdiction mismatch..."
                   value={returnReason}
                   onChange={(e) => setReturnReason(e.target.value)}
-                  className="w-full px-3 py-2 text-sm bg-slate-50 border border-slate-200 rounded-xl focus:bg-white focus:ring-2 focus:ring-rose-500 focus:outline-none"
+                  className="w-full px-3 py-2 text-sm bg-slate-50 border border-slate-200 rounded-md focus:bg-white focus:ring-2 focus:ring-rose-500 focus:outline-none"
                 />
               </div>
 
@@ -1539,14 +1539,14 @@ const Dashboard = () => {
                   type="button"
                   onClick={() => setReturnComplaint(null)}
                   disabled={isReturning}
-                  className="px-4 py-2 text-xs font-semibold text-slate-600 hover:bg-slate-100 rounded-xl"
+                  className="px-4 py-2 text-xs font-semibold text-slate-600 hover:bg-slate-100 rounded-md"
                 >
                   Cancel
                 </button>
                 <button
                   type="submit"
                   disabled={isReturning || !returnReason.trim()}
-                  className="px-5 py-2 text-xs font-bold text-white bg-rose-600 hover:bg-rose-700 rounded-xl shadow-xs transition-colors flex items-center gap-1.5 disabled:opacity-50"
+                  className="px-5 py-2 text-xs font-bold text-white bg-rose-600 hover:bg-rose-700 rounded-md transition-colors flex items-center gap-1.5 disabled:opacity-50"
                 >
                   {isReturning ? <Loader2 className="w-3.5 h-3.5 animate-spin" /> : <RotateCcw className="w-3.5 h-3.5" />}
                   Confirm Upward Return
@@ -1559,8 +1559,8 @@ const Dashboard = () => {
 
       {/* 5. Field Officer Start Work Modal */}
       {startComplaint && (
-        <div className="fixed inset-0 bg-slate-900/50 backdrop-blur-xs flex items-center justify-center p-4 z-50">
-          <div className="bg-white rounded-2xl max-w-md w-full p-6 shadow-2xl border border-slate-200">
+        <div className="fixed inset-0 bg-slate-900/50 flex items-center justify-center p-4 z-50">
+          <div className="bg-white rounded-lg max-w-md w-full max-h-[90vh] overflow-y-auto p-5 sm:p-6 border border-slate-200">
             <div className="flex items-center justify-between pb-3 border-b border-slate-100 mb-4">
               <div className="flex items-center gap-2">
                 <Wrench className="w-5 h-5 text-amber-600" />
@@ -1585,7 +1585,7 @@ const Dashboard = () => {
                   placeholder="e.g. Crew arrived on site, commenced excavation"
                   value={startRemark}
                   onChange={(e) => setStartRemark(e.target.value)}
-                  className="w-full px-3 py-2 text-sm bg-slate-50 border border-slate-200 rounded-xl focus:bg-white focus:ring-2 focus:ring-amber-500 focus:outline-none"
+                  className="w-full px-3 py-2 text-sm bg-slate-50 border border-slate-200 rounded-md focus:bg-white focus:ring-2 focus:ring-amber-500 focus:outline-none"
                 />
               </div>
 
@@ -1609,7 +1609,7 @@ const Dashboard = () => {
                   <img
                     src={startPhotoPreview}
                     alt="Preview"
-                    className="w-full h-32 object-cover rounded-xl mt-2 border border-slate-200"
+                    className="w-full h-32 object-cover rounded-md mt-2 border border-slate-200"
                   />
                 )}
               </div>
@@ -1619,14 +1619,14 @@ const Dashboard = () => {
                   type="button"
                   onClick={() => setStartComplaint(null)}
                   disabled={isStarting}
-                  className="px-4 py-2 text-xs font-semibold text-slate-600 hover:bg-slate-100 rounded-xl"
+                  className="px-4 py-2 text-xs font-semibold text-slate-600 hover:bg-slate-100 rounded-md"
                 >
                   Cancel
                 </button>
                 <button
                   type="submit"
                   disabled={isStarting}
-                  className="px-5 py-2 text-xs font-bold text-white bg-amber-600 hover:bg-amber-700 rounded-xl shadow-xs transition-colors flex items-center gap-1.5"
+                  className="px-5 py-2 text-xs font-bold text-white bg-amber-600 hover:bg-amber-700 rounded-md transition-colors flex items-center gap-1.5"
                 >
                   {isStarting ? <Loader2 className="w-3.5 h-3.5 animate-spin" /> : <Wrench className="w-3.5 h-3.5" />}
                   Mark In Progress
@@ -1639,8 +1639,8 @@ const Dashboard = () => {
 
       {/* 6. Field Officer Resolve Work Modal (Mandatory Proof Photo) */}
       {resolveComplaint && (
-        <div className="fixed inset-0 bg-slate-900/50 backdrop-blur-xs flex items-center justify-center p-4 z-50">
-          <div className="bg-white rounded-2xl max-w-lg w-full p-6 shadow-2xl border border-slate-200">
+        <div className="fixed inset-0 bg-slate-900/50 flex items-center justify-center p-4 z-50">
+          <div className="bg-white rounded-lg max-w-lg w-full max-h-[90vh] overflow-y-auto p-5 sm:p-6 border border-slate-200">
             <div className="flex items-center justify-between pb-3 border-b border-slate-100 mb-4">
               <div className="flex items-center gap-2">
                 <CheckCircle2 className="w-5 h-5 text-emerald-600" />
@@ -1666,7 +1666,7 @@ const Dashboard = () => {
                   placeholder="e.g. Pothole filled with cold mix bitumen, road open for traffic"
                   value={resolveRemark}
                   onChange={(e) => setResolveRemark(e.target.value)}
-                  className="w-full px-3 py-2 text-sm bg-slate-50 border border-slate-200 rounded-xl focus:bg-white focus:ring-2 focus:ring-emerald-500 focus:outline-none"
+                  className="w-full px-3 py-2 text-sm bg-slate-50 border border-slate-200 rounded-md focus:bg-white focus:ring-2 focus:ring-emerald-500 focus:outline-none"
                 />
               </div>
 
@@ -1694,7 +1694,7 @@ const Dashboard = () => {
                   <img
                     src={resolvePhotoPreview}
                     alt="Proof Preview"
-                    className="w-full h-40 object-cover rounded-xl mt-2 border border-slate-200"
+                    className="w-full h-40 object-cover rounded-md mt-2 border border-slate-200"
                   />
                 )}
               </div>
@@ -1704,14 +1704,14 @@ const Dashboard = () => {
                   type="button"
                   onClick={() => setResolveComplaint(null)}
                   disabled={isResolving}
-                  className="px-4 py-2 text-xs font-semibold text-slate-600 hover:bg-slate-100 rounded-xl"
+                  className="px-4 py-2 text-xs font-semibold text-slate-600 hover:bg-slate-100 rounded-md"
                 >
                   Cancel
                 </button>
                 <button
                   type="submit"
                   disabled={isResolving || !resolvePhotoFile || !resolveRemark.trim()}
-                  className="px-5 py-2 text-xs font-bold text-white bg-emerald-600 hover:bg-emerald-700 rounded-xl shadow-xs transition-colors flex items-center gap-1.5 disabled:opacity-50"
+                  className="px-5 py-2 text-xs font-bold text-white bg-emerald-600 hover:bg-emerald-700 rounded-md transition-colors flex items-center gap-1.5 disabled:opacity-50"
                 >
                   {isResolving ? (
                     <Loader2 className="w-3.5 h-3.5 animate-spin" />

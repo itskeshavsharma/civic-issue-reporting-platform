@@ -9,7 +9,7 @@ const BASE_URL = (
 
 export const axiosClient = axios.create({
   baseURL: BASE_URL,
-  timeout: 30000,
+  timeout: 60000, // Allow time for Render free-tier cold starts
 });
 
 // Request Interceptor: Attach live Firebase Bearer Token
@@ -40,6 +40,10 @@ axiosClient.interceptors.request.use(
 axiosClient.interceptors.response.use(
   (response) => response,
   (error) => {
+    if (!error.response && (error.code === 'ERR_NETWORK' || error.code === 'ECONNABORTED')) {
+      error.message =
+        'Cannot reach the municipal backend server right now. If it was waking up from sleep, please wait 15–30 seconds and try again.';
+    }
     const message =
       error.response?.data?.message ||
       error.response?.data?.error ||

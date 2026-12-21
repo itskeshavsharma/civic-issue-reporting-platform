@@ -114,105 +114,106 @@ const MasterWards = () => {
   });
 
   return (
-    <div className="max-w-6xl mx-auto space-y-6 pb-12 font-sans">
-      {/* Top Banner */}
-      <div className="bg-white rounded-3xl border border-slate-200 p-6 sm:p-8 shadow-xs flex flex-col md:flex-row md:items-center md:justify-between gap-4">
-        <div>
-          <div className="flex items-center gap-2.5">
-            <span className="p-2 rounded-xl bg-indigo-50 text-indigo-600 border border-indigo-200">
-              <MapPin className="w-6 h-6" />
+    <div className="max-w-6xl mx-auto space-y-5 pb-12 font-sans">
+      <div className="bg-white rounded-lg border border-slate-200 p-4 sm:p-5 flex flex-col md:flex-row md:items-center md:justify-between gap-4">
+        <div className="flex items-start gap-3 min-w-0">
+          <span className="p-2 rounded-md bg-slate-100 text-blue-900 border border-slate-200 shrink-0">
+            <MapPin className="w-5 h-5" />
+          </span>
+          <div className="min-w-0">
+            <span className="text-[11px] font-medium uppercase tracking-wider text-slate-500 block">
+              Configuration
             </span>
-            <div>
-              <h1 className="text-xl font-black text-slate-900 tracking-tight">Master Wards & Zones</h1>
-              <p className="text-xs text-slate-500 font-medium">
-                Configure jurisdictional municipal wards and administrative zones dynamically
-              </p>
-            </div>
+            <h1 className="text-lg sm:text-xl font-bold text-slate-900 tracking-tight">Master Wards &amp; Zones</h1>
+            <p className="text-xs text-slate-500 mt-0.5">
+              Configure municipal wards and administrative zones
+            </p>
           </div>
         </div>
 
-        <div className="flex flex-wrap items-center gap-3">
-          <div className="relative min-w-[200px]">
-            <Search className="w-4 h-4 text-slate-400 absolute left-3 top-1/2 -translate-y-1/2" />
+        <div className="flex flex-col sm:flex-row items-stretch sm:items-center gap-2 shrink-0">
+          <div className="relative flex-1 sm:min-w-[200px]">
+            <Search className="w-4 h-4 text-slate-400 absolute left-3 top-1/2 -translate-y-1/2 pointer-events-none" />
             <input
               type="text"
               placeholder="Search ward name or code..."
               value={searchQuery}
               onChange={(e) => setSearchQuery(e.target.value)}
-              className="w-full pl-9 pr-3 py-2 text-xs rounded-xl border border-slate-200 bg-slate-50 focus:bg-white focus:outline-none focus:ring-2 focus:ring-indigo-500"
+              className="w-full min-h-[40px] pl-9 pr-3 py-2 text-xs sm:text-sm rounded-md border border-slate-300 bg-white focus:outline-none focus:ring-2 focus:ring-blue-900/20 focus:border-blue-900"
             />
           </div>
 
           <button
             type="button"
             onClick={openCreateModal}
-            className="flex items-center gap-1.5 px-4 py-2 text-xs font-bold rounded-xl bg-indigo-600 hover:bg-indigo-700 text-white shadow-xs transition-colors cursor-pointer"
+            className="min-h-[40px] flex items-center justify-center gap-1.5 px-4 py-2 text-xs font-semibold rounded-md bg-blue-900 hover:bg-blue-800 text-white cursor-pointer shrink-0"
           >
             <Plus className="w-4 h-4" />
-            <span>Add New Ward</span>
+            <span>Add Ward</span>
           </button>
         </div>
       </div>
 
-      {/* Wards Grid / Table */}
       {loading ? (
-        <div className="bg-white rounded-3xl border border-slate-200 p-12 text-center">
-          <RefreshCw className="w-8 h-8 text-indigo-500 animate-spin mx-auto mb-3" />
-          <p className="text-sm font-semibold text-slate-600">Loading master wards...</p>
+        <div className="bg-white rounded-lg border border-slate-200 p-10 text-center">
+          <RefreshCw className="w-7 h-7 text-blue-900 animate-spin mx-auto mb-3" />
+          <p className="text-sm font-medium text-slate-600">Loading master wards...</p>
         </div>
       ) : filteredWards.length === 0 ? (
-        <div className="bg-white rounded-3xl border border-slate-200 p-12 text-center">
-          <div className="w-16 h-16 rounded-2xl bg-slate-100 border border-slate-200 text-slate-400 flex items-center justify-center mx-auto mb-4">
-            <MapPin className="w-8 h-8" />
+        <div className="bg-white rounded-lg border border-slate-200 p-10 text-center">
+          <div className="w-12 h-12 rounded-lg bg-slate-100 border border-slate-200 text-slate-400 flex items-center justify-center mx-auto mb-3">
+            <MapPin className="w-6 h-6" />
           </div>
-          <h3 className="text-base font-bold text-slate-900 mb-1">No Wards Configured Yet</h3>
+          <h3 className="text-base font-semibold text-slate-900 mb-1">No Wards Configured Yet</h3>
           <p className="text-xs text-slate-500 max-w-sm mx-auto mb-4">
             Create your municipality's first ward to begin routing grievances and assigning Ward Officers.
           </p>
           <button
             type="button"
             onClick={openCreateModal}
-            className="px-4 py-2 text-xs font-bold rounded-xl bg-indigo-600 text-white hover:bg-indigo-700 transition-colors cursor-pointer"
+            className="min-h-[40px] px-4 py-2 text-xs font-semibold rounded-md bg-blue-900 text-white hover:bg-blue-800 cursor-pointer"
           >
             Create Ward
           </button>
         </div>
       ) : (
-        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-5">
+        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4">
           {filteredWards.map((w) => (
             <div
               key={w._id}
-              className="bg-white rounded-2xl border border-slate-200 p-5 shadow-xs flex flex-col justify-between hover:shadow-md transition-shadow"
+              className="bg-white rounded-lg border border-slate-200 p-4 sm:p-5 flex flex-col justify-between"
             >
               <div>
-                <div className="flex items-center justify-between mb-2">
-                  <span className="text-xs font-mono font-bold px-2 py-0.5 rounded-md bg-indigo-50 text-indigo-700 border border-indigo-200">
+                <div className="flex items-center justify-between gap-2 mb-2">
+                  <span className="text-xs font-mono font-semibold px-2 py-0.5 rounded bg-slate-100 text-slate-800 border border-slate-200">
                     {w.code}
                   </span>
-                  <span className="text-[10px] font-bold px-2 py-0.5 rounded-full bg-emerald-50 text-emerald-700 border border-emerald-200">
+                  <span className="text-[11px] font-semibold px-2 py-0.5 rounded bg-emerald-50 text-emerald-800 border border-emerald-200">
                     Active
                   </span>
                 </div>
-                <h3 className="text-base font-bold text-slate-900 mb-1">{w.name}</h3>
-                <p className="text-xs text-slate-500 leading-relaxed min-h-[2rem]">
+                <h3 className="text-sm sm:text-base font-semibold text-slate-900 mb-1 break-words">{w.name}</h3>
+                <p className="text-xs text-slate-500 leading-relaxed min-h-[2rem] break-words">
                   {w.description || 'No specific zone notes added.'}
                 </p>
               </div>
 
-              <div className="pt-4 border-t border-slate-100 flex items-center justify-end gap-2 mt-4">
+              <div className="pt-3.5 border-t border-slate-200 flex items-center justify-end gap-1.5 mt-4">
                 <button
                   type="button"
                   onClick={() => openEditModal(w)}
-                  className="p-1.5 rounded-lg text-slate-500 hover:text-indigo-600 hover:bg-slate-100 transition-colors"
+                  className="min-w-[36px] min-h-[36px] flex items-center justify-center rounded-md text-slate-600 hover:text-blue-900 hover:bg-slate-100 cursor-pointer"
                   title="Edit Ward"
+                  aria-label="Edit ward"
                 >
                   <Edit2 className="w-4 h-4" />
                 </button>
                 <button
                   type="button"
                   onClick={() => handleDelete(w._id, w.name)}
-                  className="p-1.5 rounded-lg text-slate-500 hover:text-rose-600 hover:bg-rose-50 transition-colors"
+                  className="min-w-[36px] min-h-[36px] flex items-center justify-center rounded-md text-slate-600 hover:text-red-700 hover:bg-red-50 cursor-pointer"
                   title="Deactivate Ward"
+                  aria-label="Deactivate ward"
                 >
                   <Trash2 className="w-4 h-4" />
                 </button>
@@ -222,33 +223,32 @@ const MasterWards = () => {
         </div>
       )}
 
-      {/* Create / Edit Modal */}
       {modalOpen && (
-        <div className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-slate-900/50 backdrop-blur-xs">
-          <div className="bg-white rounded-3xl border border-slate-200 shadow-2xl w-full max-w-md overflow-hidden">
-            <div className="p-5 border-b border-slate-100 flex items-center justify-between bg-slate-50">
-              <h3 className="text-base font-bold text-slate-900">
+        <div className="fixed inset-0 z-50 flex items-center justify-center p-3 bg-slate-900/60">
+          <div className="bg-white rounded-lg border border-slate-200 w-full max-w-md max-h-[90vh] overflow-y-auto">
+            <div className="sticky top-0 p-4 border-b border-slate-200 flex items-center justify-between bg-white">
+              <h3 className="text-base font-semibold text-slate-900">
                 {editingWard ? 'Edit Ward Details' : 'Register New Ward'}
               </h3>
               <button
                 type="button"
                 onClick={() => setModalOpen(false)}
-                className="p-1.5 rounded-lg text-slate-400 hover:text-slate-700"
+                className="min-w-[36px] min-h-[36px] flex items-center justify-center rounded-md text-slate-500 hover:text-slate-900 hover:bg-slate-100 cursor-pointer"
               >
                 <X className="w-5 h-5" />
               </button>
             </div>
 
-            <form onSubmit={handleSave} className="p-6 space-y-4">
+            <form onSubmit={handleSave} className="p-4 sm:p-5 space-y-4">
               {feedback.message && (
-                <div className="p-3 rounded-xl bg-rose-50 border border-rose-200 text-rose-700 text-xs font-semibold flex items-center gap-2">
+                <div className="p-3 rounded-md bg-red-50 border border-red-200 text-red-800 text-xs font-medium flex items-center gap-2">
                   <AlertCircle className="w-4 h-4 shrink-0" />
                   <span>{feedback.message}</span>
                 </div>
               )}
 
               <div>
-                <label className="block text-xs font-bold uppercase tracking-wider text-slate-600 mb-1">
+                <label className="block text-xs font-medium uppercase tracking-wider text-slate-600 mb-1">
                   Ward / Zone Name
                 </label>
                 <input
@@ -257,12 +257,12 @@ const MasterWards = () => {
                   placeholder="e.g. Ward 10 - Downtown Zone"
                   value={name}
                   onChange={(e) => setName(e.target.value)}
-                  className="w-full px-3.5 py-2.5 bg-slate-50 border border-slate-300 rounded-xl text-sm focus:bg-white focus:outline-none focus:ring-2 focus:ring-indigo-500"
+                  className="w-full min-h-[42px] px-3 py-2 bg-white border border-slate-300 rounded-md text-sm focus:outline-none focus:ring-2 focus:ring-blue-900/20 focus:border-blue-900"
                 />
               </div>
 
               <div>
-                <label className="block text-xs font-bold uppercase tracking-wider text-slate-600 mb-1">
+                <label className="block text-xs font-medium uppercase tracking-wider text-slate-600 mb-1">
                   Unique Ward Code
                 </label>
                 <input
@@ -271,12 +271,12 @@ const MasterWards = () => {
                   placeholder="e.g. W10 or DZ-01"
                   value={code}
                   onChange={(e) => setCode(e.target.value)}
-                  className="w-full px-3.5 py-2.5 bg-slate-50 border border-slate-300 rounded-xl text-sm font-mono uppercase focus:bg-white focus:outline-none focus:ring-2 focus:ring-indigo-500"
+                  className="w-full min-h-[42px] px-3 py-2 bg-white border border-slate-300 rounded-md text-sm font-mono uppercase focus:outline-none focus:ring-2 focus:ring-blue-900/20 focus:border-blue-900"
                 />
               </div>
 
               <div>
-                <label className="block text-xs font-bold uppercase tracking-wider text-slate-600 mb-1">
+                <label className="block text-xs font-medium uppercase tracking-wider text-slate-600 mb-1">
                   Zone Notes / Description
                 </label>
                 <textarea
@@ -284,22 +284,22 @@ const MasterWards = () => {
                   placeholder="Boundaries, landmarks, or jurisdiction details..."
                   value={description}
                   onChange={(e) => setDescription(e.target.value)}
-                  className="w-full px-3.5 py-2.5 bg-slate-50 border border-slate-300 rounded-xl text-sm focus:bg-white focus:outline-none focus:ring-2 focus:ring-indigo-500"
+                  className="w-full px-3 py-2 bg-white border border-slate-300 rounded-md text-sm focus:outline-none focus:ring-2 focus:ring-blue-900/20 focus:border-blue-900"
                 />
               </div>
 
-              <div className="pt-2 flex justify-end gap-2">
+              <div className="pt-2 flex flex-col-reverse sm:flex-row justify-end gap-2">
                 <button
                   type="button"
                   onClick={() => setModalOpen(false)}
-                  className="px-4 py-2 rounded-xl text-xs font-bold text-slate-600 hover:bg-slate-100"
+                  className="min-h-[40px] px-4 py-2 rounded-md text-xs font-semibold text-slate-700 bg-white border border-slate-300 hover:bg-slate-50 cursor-pointer"
                 >
                   Cancel
                 </button>
                 <button
                   type="submit"
                   disabled={submitting}
-                  className="px-5 py-2 rounded-xl text-xs font-bold text-white bg-indigo-600 hover:bg-indigo-700 disabled:opacity-60 flex items-center gap-1.5"
+                  className="min-h-[40px] px-5 py-2 rounded-md text-xs font-semibold text-white bg-blue-900 hover:bg-blue-800 disabled:opacity-60 flex items-center justify-center gap-1.5 cursor-pointer"
                 >
                   {submitting && <Loader2 className="w-3.5 h-3.5 animate-spin" />}
                   <span>{editingWard ? 'Save Changes' : 'Register Ward'}</span>

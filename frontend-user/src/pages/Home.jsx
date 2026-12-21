@@ -390,120 +390,124 @@ const Home = () => {
     const complaintData = complaintResult?.complaint;
 
     return (
-      <div className="flex flex-col items-center justify-center p-4 h-full min-h-[calc(100vh-4rem)]">
-        <div className="bg-white rounded-2xl shadow-xl border border-gray-100 p-6 sm:p-8 text-center max-w-md w-full animate-in fade-in zoom-in duration-300">
-          <div className="mx-auto h-20 w-20 bg-green-50 text-green-500 rounded-full flex items-center justify-center mb-6 shadow-[0_0_20px_rgba(34,197,94,0.3)]">
-            <CheckCircle2 className="h-10 w-10" strokeWidth={2.5} />
+      <div className="flex flex-col items-center justify-center px-3 py-6 sm:p-6 min-h-[calc(100vh-4rem)]">
+        <div className="bg-white rounded-lg border border-slate-200 p-5 sm:p-7 text-center max-w-md w-full">
+          <div className="mx-auto h-14 w-14 bg-emerald-50 border border-emerald-200 text-emerald-700 rounded-full flex items-center justify-center mb-4">
+            <CheckCircle2 className="h-7 w-7" strokeWidth={2.2} />
           </div>
 
-          <h2 className="text-2xl font-bold text-gray-900 mb-2">
-            {isDuplicate ? 'Report Upvoted & Prioritized!' : 'Request Successfully Submitted'}
+          <h2 className="text-xl font-bold text-slate-900 tracking-tight mb-1.5">
+            {isDuplicate ? 'Report Upvoted & Prioritized' : 'Complaint Submitted'}
           </h2>
 
-          <p className="text-gray-500 mb-6 text-sm">
+          <p className="text-slate-600 mb-5 text-sm leading-relaxed">
             {isDuplicate
-              ? `AI spatial deduplication detected an existing active issue within 50 meters (similarity: ${(similarityScore * 100).toFixed(1)}%). We've upvoted its priority!`
-              : 'Your civic complaint has been recorded and assigned to the municipal department.'}
+              ? `Spatial deduplication matched an active issue within 50 meters (similarity: ${(similarityScore * 100).toFixed(1)}%). Priority has been increased.`
+              : 'Your civic complaint has been recorded and routed to the municipal desk.'}
           </p>
 
           {isDuplicate && (
-            <div className="mb-6 p-3 bg-amber-50 border border-amber-200 rounded-xl text-left text-xs text-amber-800 flex items-start gap-2">
-              <Layers className="h-4 w-4 text-amber-600 flex-shrink-0 mt-0.5" />
+            <div className="mb-5 p-3 bg-amber-50 border border-amber-200 rounded-md text-left text-xs text-amber-900 flex items-start gap-2">
+              <Layers className="h-4 w-4 text-amber-700 shrink-0 mt-0.5" />
               <div>
-                <span className="font-bold block mb-0.5">Community Deduplication Match</span>
-                Total reports on this issue: <strong>{complaintData?.reportCount || 2}</strong>. Priority escalated to <strong>{complaintData?.severity || 'HIGH'}</strong>.
+                <span className="font-semibold block mb-0.5">Community Deduplication Match</span>
+                Total reports on this issue: <strong className="tabular-nums">{complaintData?.reportCount || 2}</strong>. Priority: <strong>{complaintData?.severity || 'HIGH'}</strong>.
               </div>
             </div>
           )}
 
           {!isDuplicate && complaintResult?.is_recurrent && (
-            <div className="mb-6 p-3 bg-amber-50 border border-amber-200 rounded-xl text-left text-xs text-amber-800 flex items-start gap-2">
-              <RefreshCw className="h-4 w-4 text-amber-600 flex-shrink-0 mt-0.5" />
+            <div className="mb-5 p-3 bg-amber-50 border border-amber-200 rounded-md text-left text-xs text-amber-900 flex items-start gap-2">
+              <RefreshCw className="h-4 w-4 text-amber-700 shrink-0 mt-0.5" />
               <div>
-                <span className="font-bold block mb-0.5">Recurring Defect Tracked</span>
-                Our system detected that a similar issue was previously resolved at this location. A fresh grievance has been registered and prioritized for municipal addressing!
+                <span className="font-semibold block mb-0.5">Recurring Defect Tracked</span>
+                A similar issue was previously resolved at this location. A fresh complaint has been registered.
               </div>
             </div>
           )}
 
-          <div className="bg-gray-50 rounded-xl border border-gray-200 p-4 mb-6">
-            <p className="text-xs text-gray-500 font-medium mb-1 uppercase tracking-wider">Ticket Identifier</p>
+          <div className="bg-slate-50 rounded-md border border-slate-200 p-3.5 mb-5">
+            <p className="text-[11px] text-slate-500 font-medium mb-1 uppercase tracking-wider">Ticket ID</p>
             <div className="flex items-center justify-center gap-2">
-              <span className="text-base font-bold text-gray-900 font-mono tracking-wide">
+              <span className="text-sm sm:text-base font-bold text-slate-900 font-mono tabular-nums break-all">
                 {complaintId}
               </span>
               <button
+                type="button"
                 onClick={() => {
                   navigator.clipboard.writeText(complaintId);
                   setCopySuccess(true);
                   setTimeout(() => setCopySuccess(false), 2000);
                 }}
-                className="p-1.5 text-gray-400 hover:text-gray-700 bg-white border border-gray-200 rounded-lg shadow-sm transition-colors"
+                className="min-w-[36px] min-h-[36px] flex items-center justify-center text-slate-500 hover:text-slate-900 bg-white border border-slate-300 rounded-md transition-colors cursor-pointer shrink-0"
                 title="Copy ID"
+                aria-label="Copy ticket ID"
               >
                 {copySuccess ? (
-                  <CheckCircle2 className="h-4 w-4 text-green-500" />
+                  <CheckCircle2 className="h-4 w-4 text-emerald-700" />
                 ) : (
                   <Copy className="h-4 w-4" />
                 )}
               </button>
             </div>
             {copySuccess && (
-              <p className="text-xs text-green-600 mt-1 font-medium">Ticket ID copied to clipboard</p>
+              <p className="text-xs text-emerald-700 mt-1 font-medium">Ticket ID copied</p>
             )}
           </div>
 
-          <div className="text-left bg-gray-50 rounded-xl border border-gray-200 p-4 mb-8 space-y-3">
-            <div className="grid grid-cols-3 gap-2 text-sm">
-              <span className="text-gray-500 font-medium">Issue:</span>
-              <span className="col-span-2 font-bold text-gray-900">
+          <div className="text-left bg-slate-50 rounded-md border border-slate-200 p-3.5 mb-6 space-y-2.5">
+            <div className="grid grid-cols-3 gap-2 text-xs sm:text-sm">
+              <span className="text-slate-500 font-medium">Issue</span>
+              <span className="col-span-2 font-semibold text-slate-900 break-words">
                 {selectedLanguage === 'HI' ? defectType.hi : defectType.en}
               </span>
             </div>
-            <div className="grid grid-cols-3 gap-2 text-sm">
-              <span className="text-gray-500 font-medium">Severity:</span>
+            <div className="grid grid-cols-3 gap-2 text-xs sm:text-sm">
+              <span className="text-slate-500 font-medium">Severity</span>
               <span className="col-span-2">
                 <span
-                  className={`text-xs font-bold px-2 py-0.5 rounded uppercase ${
+                  className={`text-[11px] font-semibold px-2 py-0.5 rounded border uppercase ${
                     complaintData?.severity === 'CRITICAL'
-                      ? 'bg-red-100 text-red-700'
+                      ? 'bg-red-50 text-red-800 border-red-200'
                       : complaintData?.severity === 'HIGH'
-                      ? 'bg-orange-100 text-orange-700'
-                      : 'bg-blue-100 text-blue-700'
+                      ? 'bg-amber-50 text-amber-800 border-amber-200'
+                      : 'bg-blue-50 text-blue-900 border-blue-200'
                   }`}
                 >
                   {complaintData?.severity || 'MEDIUM'}
                 </span>
               </span>
             </div>
-            <div className="grid grid-cols-3 gap-2 text-sm">
-              <span className="text-gray-500 font-medium">Status:</span>
-              <span className="col-span-2 text-amber-700 font-semibold bg-amber-50 px-2 py-0.5 rounded-md inline-block w-max border border-amber-200 text-xs">
+            <div className="grid grid-cols-3 gap-2 text-xs sm:text-sm">
+              <span className="text-slate-500 font-medium">Status</span>
+              <span className="col-span-2 text-amber-800 font-semibold bg-amber-50 px-2 py-0.5 rounded inline-block w-max border border-amber-200 text-xs">
                 {complaintData?.status || 'Pending'}
               </span>
             </div>
-            <div className="grid grid-cols-3 gap-2 text-sm">
-              <span className="text-gray-500 font-medium">Location:</span>
-              <span className="col-span-2 text-gray-900 text-xs line-clamp-2">
+            <div className="grid grid-cols-3 gap-2 text-xs sm:text-sm">
+              <span className="text-slate-500 font-medium">Location</span>
+              <span className="col-span-2 text-slate-800 text-xs line-clamp-2 break-words">
                 {locationData?.formattedAddress || `${locationData?.latitude}, ${locationData?.longitude}`}
               </span>
             </div>
-            <div className="grid grid-cols-3 gap-2 text-sm">
-              <span className="text-gray-500 font-medium">Submitted:</span>
-              <span className="col-span-2 text-gray-900 text-xs">
+            <div className="grid grid-cols-3 gap-2 text-xs sm:text-sm">
+              <span className="text-slate-500 font-medium">Submitted</span>
+              <span className="col-span-2 text-slate-800 text-xs tabular-nums">
                 {formattedDate} &bull; {formattedTime}
               </span>
             </div>
           </div>
 
-          <div className="flex flex-col gap-3">
+          <div className="flex flex-col gap-2.5">
             <button
+              type="button"
               onClick={() => navigate('/my-complaints')}
-              className="w-full flex items-center justify-center gap-2 py-3 px-4 bg-blue-600 text-white rounded-xl font-medium shadow-md hover:bg-blue-700 transition-colors"
+              className="w-full min-h-[44px] flex items-center justify-center gap-2 py-2.5 px-4 bg-blue-900 text-white rounded-md text-sm font-semibold hover:bg-blue-800 active:bg-blue-950 transition-colors cursor-pointer"
             >
               View My Complaints <ArrowRight className="h-4 w-4" />
             </button>
             <button
+              type="button"
               onClick={() => {
                 setCurrentStep(1);
                 setImagePreview(null);
@@ -523,9 +527,9 @@ const Home = () => {
                 setBoundingBox([0, 0, 0, 0]);
                 setDefectType({ en: 'Civic Defect', hi: 'नागरिक समस्या' });
               }}
-              className="w-full flex items-center justify-center py-3 px-4 bg-white text-gray-700 border border-gray-200 rounded-xl font-medium shadow-sm hover:bg-gray-50 transition-colors"
+              className="w-full min-h-[44px] flex items-center justify-center py-2.5 px-4 bg-white text-slate-700 border border-slate-300 rounded-md text-sm font-semibold hover:bg-slate-50 transition-colors cursor-pointer"
             >
-              Report Another Hazard
+              Report Another Issue
             </button>
           </div>
         </div>
@@ -550,24 +554,29 @@ const Home = () => {
     });
 
     return (
-      <div className="p-4 flex items-center justify-center min-h-[calc(100vh-4rem)]">
-        <div className="w-full max-w-md bg-white rounded-2xl shadow-xl border border-gray-100 p-6 sm:p-8">
-          <h1 className="text-2xl font-extrabold text-gray-900 mb-2 text-center tracking-tight">
-            Ready to Submit
-          </h1>
-          <p className="text-center text-sm text-gray-500 mb-6">
-            Please review your civic complaint details before final submission.
-          </p>
+      <div className="px-3 py-6 sm:p-6 flex items-center justify-center min-h-[calc(100vh-4rem)]">
+        <div className="w-full max-w-lg bg-white rounded-lg border border-slate-200 p-5 sm:p-7">
+          <div className="mb-5 pb-3 border-b border-slate-200">
+            <span className="text-[11px] font-medium uppercase tracking-wider text-slate-500 block mb-0.5 tabular-nums">
+              Step 3 of 3
+            </span>
+            <h1 className="text-xl font-bold text-slate-900 tracking-tight">
+              Review &amp; Submit
+            </h1>
+            <p className="text-xs sm:text-sm text-slate-500 mt-0.5">
+              Confirm your complaint details before final submission.
+            </p>
+          </div>
 
           {hasError && (
-            <div className="bg-red-50 border border-red-200 text-red-700 p-4 rounded-xl mb-6 text-sm text-center">
-              <p className="font-bold mb-1">Submission Failed</p>
+            <div className="bg-red-50 border border-red-200 text-red-800 p-3.5 rounded-md mb-5 text-xs sm:text-sm">
+              <p className="font-semibold mb-0.5">Submission Failed</p>
               <p>{submissionErrorMsg || 'Could not connect to backend server. Please try again.'}</p>
             </div>
           )}
 
-          <div className="space-y-6">
-            <div className="rounded-xl overflow-hidden border border-gray-200 bg-gray-50 shadow-sm relative">
+          <div className="space-y-4">
+            <div className="rounded-md overflow-hidden border border-slate-200 bg-slate-50 relative">
               {boundingBox && boundingBox.some((v) => v > 0) ? (
                 <BoundingBoxCanvas imageUrl={imagePreview} boundingBox={boundingBox} />
               ) : (
@@ -579,84 +588,85 @@ const Home = () => {
               )}
             </div>
 
-            {/* Detected Defect (1-2 Word Name) */}
-            <div className="bg-gray-50 p-4 rounded-xl border border-gray-200">
-              <div className="flex items-center justify-between mb-1">
-                <span className="text-xs font-semibold text-blue-600 uppercase tracking-wider">
+            <div className="bg-slate-50 p-3.5 rounded-md border border-slate-200">
+              <div className="flex items-center justify-between gap-2 mb-1">
+                <span className="text-[11px] font-medium text-slate-500 uppercase tracking-wider">
                   Identified Defect
                 </span>
-                <span className="text-[10px] font-bold text-emerald-700 bg-emerald-50 px-2 py-0.5 rounded border border-emerald-200 flex items-center gap-1">
-                  <Sparkles className="h-3 w-3 text-emerald-600" />
+                <span className="text-[10px] font-semibold text-emerald-800 bg-emerald-50 px-2 py-0.5 rounded border border-emerald-200 inline-flex items-center gap-1">
+                  <Sparkles className="h-3 w-3 text-emerald-700" />
                   AI Verified
                 </span>
               </div>
-              <p className="text-gray-900 font-extrabold text-lg">
+              <p className="text-slate-900 font-bold text-base sm:text-lg break-words">
                 {selectedLanguage === 'HI' ? defectType.hi : defectType.en}
               </p>
             </div>
 
-            {/* Location Display in Final Step */}
             {locationData && (
-              <div className="bg-gray-50 p-4 rounded-xl border border-gray-200">
-                <div className="flex items-center justify-between mb-2">
-                  <div className="flex items-center gap-1.5 text-blue-600">
+              <div className="bg-slate-50 p-3.5 rounded-md border border-slate-200">
+                <div className="flex items-center justify-between gap-2 mb-1.5">
+                  <div className="flex items-center gap-1.5 text-blue-900">
                     <MapPin className="h-4 w-4" />
-                    <span className="text-xs font-semibold uppercase tracking-wider">
+                    <span className="text-[11px] font-medium uppercase tracking-wider">
                       Location
                     </span>
                   </div>
                   <button
                     type="button"
                     onClick={() => setIsMapPickerOpen(true)}
-                    className="text-xs font-semibold text-blue-600 hover:text-blue-800 flex items-center gap-1"
+                    className="text-xs font-semibold text-blue-900 hover:underline inline-flex items-center gap-1 cursor-pointer"
                   >
                     <MapIcon className="h-3.5 w-3.5" /> Adjust
                   </button>
                 </div>
                 {locationData.formattedAddress ? (
-                  <p className="text-gray-900 font-medium text-sm mb-2 leading-snug">
+                  <p className="text-slate-900 font-medium text-sm mb-1.5 leading-snug break-words">
                     {locationData.formattedAddress}
                   </p>
                 ) : (
-                  <p className="text-amber-700 font-medium text-sm mb-2">
-                    Coordinates captured, but reverse address is pending.
+                  <p className="text-amber-800 font-medium text-xs mb-1.5">
+                    Coordinates captured, reverse address pending.
                   </p>
                 )}
-                <div className="text-xs text-gray-500 font-mono">
+                <div className="text-xs text-slate-500 font-mono tabular-nums">
                   {locationData.latitude.toFixed(6)}, {locationData.longitude.toFixed(6)}
                 </div>
               </div>
             )}
 
-            <div className="bg-gray-50 p-4 rounded-xl border border-gray-200 relative">
-              <span className="text-xs font-semibold text-blue-600 uppercase tracking-wider mb-1 block">
-                Final Description
-              </span>
-              <p className="text-gray-900 text-sm leading-relaxed">{aiDescription}</p>
-              {wasEdited && (
-                <span className="absolute top-4 right-4 bg-blue-100 text-blue-800 text-[10px] font-bold px-2 py-0.5 rounded border border-blue-200">
-                  Edited
+            <div className="bg-slate-50 p-3.5 rounded-md border border-slate-200 relative">
+              <div className="flex items-center justify-between gap-2 mb-1">
+                <span className="text-[11px] font-medium text-slate-500 uppercase tracking-wider">
+                  Final Description
                 </span>
-              )}
+                {wasEdited && (
+                  <span className="bg-blue-50 text-blue-900 text-[10px] font-semibold px-2 py-0.5 rounded border border-blue-200">
+                    Edited
+                  </span>
+                )}
+              </div>
+              <p className="text-slate-800 text-sm leading-relaxed break-words">{aiDescription}</p>
             </div>
 
-            {/* Date & Time */}
-            <div className="text-center text-xs text-gray-500 font-medium">
+            <div className="text-center text-xs text-slate-500 tabular-nums">
               {formattedDate} &bull; {formattedTime}
             </div>
 
-            <div className="flex gap-3">
+            <div className="flex flex-col-reverse sm:flex-row gap-2.5">
               <button
+                type="button"
                 onClick={() => setCurrentStep(2)}
                 disabled={isSubmitting}
-                className="flex-1 flex items-center justify-center py-3 px-4 bg-white text-gray-700 rounded-xl font-medium shadow-sm hover:bg-gray-50 border border-gray-200 transition-colors disabled:opacity-50"
+                className="sm:flex-1 min-h-[44px] flex items-center justify-center py-2.5 px-4 bg-white text-slate-700 rounded-md text-sm font-semibold hover:bg-slate-50 border border-slate-300 transition-colors disabled:opacity-50 cursor-pointer"
               >
                 Back
               </button>
               <button
+                type="button"
                 onClick={handleSubmit}
                 disabled={isSubmitting}
-                className="flex-[2] flex items-center justify-center py-3 px-4 border border-transparent text-sm font-medium rounded-xl text-white bg-blue-600 hover:bg-blue-700 focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-blue-500 transition-all shadow-md active:scale-[0.98] disabled:opacity-70 disabled:cursor-not-allowed"
+                className="sm:flex-[2] min-h-[44px] flex items-center justify-center py-2.5 px-4 text-sm font-semibold rounded-md text-white bg-blue-900 hover:bg-blue-800 active:bg-blue-950 transition-colors disabled:opacity-60 disabled:cursor-not-allowed cursor-pointer"
               >
                 {isSubmitting ? (
                   <span className="flex items-center gap-2">
@@ -689,24 +699,28 @@ const Home = () => {
   // Step 2: AI Review Screen
   if (currentStep === 2) {
     return (
-      <div className="p-4 flex items-center justify-center min-h-[calc(100vh-4rem)]">
-        <div className="w-full max-w-md bg-white rounded-2xl shadow-xl border border-gray-100 p-6 sm:p-8">
-          <h1 className="text-2xl font-extrabold text-gray-900 mb-1 text-center tracking-tight">
-            AI Defect Inspection
-          </h1>
-          <p className="text-center text-xs text-gray-500 mb-6">
-            Multi-modal vision analysis by Florence-2 &amp; FLAN-T5
-          </p>
+      <div className="px-3 py-6 sm:p-6 flex items-center justify-center min-h-[calc(100vh-4rem)]">
+        <div className="w-full max-w-lg bg-white rounded-lg border border-slate-200 p-5 sm:p-7">
+          <div className="mb-5 pb-3 border-b border-slate-200">
+            <span className="text-[11px] font-medium uppercase tracking-wider text-slate-500 block mb-0.5 tabular-nums">
+              Step 2 of 3
+            </span>
+            <h1 className="text-xl font-bold text-slate-900 tracking-tight">
+              AI Defect Inspection
+            </h1>
+            <p className="text-xs sm:text-sm text-slate-500 mt-0.5">
+              Review the automated detection and adjust description if needed.
+            </p>
+          </div>
 
           {aiError && (
-            <div className="bg-amber-50 border border-amber-200 text-amber-800 p-3 rounded-xl mb-4 text-xs">
+            <div className="bg-amber-50 border border-amber-200 text-amber-900 p-3 rounded-md mb-4 text-xs">
               {aiError}
             </div>
           )}
 
-          <div className="space-y-6">
-            {/* Visualizer with BoundingBoxCanvas */}
-            <div className="relative w-full rounded-xl overflow-hidden border border-gray-200 bg-gray-50 shadow-sm">
+          <div className="space-y-4">
+            <div className="relative w-full rounded-md overflow-hidden border border-slate-200 bg-slate-50">
               {boundingBox && boundingBox.some((v) => v > 0) ? (
                 <BoundingBoxCanvas imageUrl={imagePreview} boundingBox={boundingBox} />
               ) : (
@@ -718,47 +732,43 @@ const Home = () => {
               )}
             </div>
 
-            {/* AI Analysis Section */}
-            <div className="bg-blue-50/60 p-4 rounded-xl border border-blue-100">
-              <div className="flex items-center justify-between mb-3">
-                <div className="flex items-center gap-2 text-blue-600">
-                  <Bot className="h-5 w-5" />
-                  <span className="font-semibold text-xs uppercase tracking-wider">
-                    AI Grounding &amp; Detection
+            <div className="bg-slate-50 p-3.5 rounded-md border border-slate-200">
+              <div className="flex flex-wrap items-center justify-between gap-2 mb-3">
+                <div className="flex items-center gap-2 text-blue-900">
+                  <Bot className="h-4 w-4" />
+                  <span className="font-semibold text-[11px] uppercase tracking-wider">
+                    Detection Output
                   </span>
                 </div>
-                <span className="inline-flex items-center gap-1 text-[11px] font-bold text-emerald-700 bg-emerald-50 px-2 py-0.5 rounded border border-emerald-200">
-                  <Sparkles className="h-3 w-3 text-emerald-600" />
+                <span className="inline-flex items-center gap-1 text-[10px] font-semibold text-emerald-800 bg-emerald-50 px-2 py-0.5 rounded border border-emerald-200">
+                  <Sparkles className="h-3 w-3 text-emerald-700" />
                   Model Output
                 </span>
               </div>
 
-              {/* Identified Defect: One-Word / Two-Word Label */}
-              <div className="mb-4 bg-white p-3.5 rounded-xl border border-blue-100 shadow-sm">
-                <span className="text-[11px] font-bold text-gray-400 uppercase tracking-wider block mb-1">
-                  Identified Defect (Issue)
+              <div className="mb-3.5 bg-white p-3 rounded-md border border-slate-200">
+                <span className="text-[11px] font-medium text-slate-500 uppercase tracking-wider block mb-0.5">
+                  Identified Defect
                 </span>
-                <p className="font-extrabold text-gray-900 text-xl tracking-tight text-blue-900">
+                <p className="font-bold text-slate-900 text-lg break-words">
                   {selectedLanguage === 'HI' ? defectType.hi : defectType.en}
                 </p>
               </div>
 
-              {/* Model Generated Description */}
               <div className="space-y-2">
-                <div className="flex items-center justify-between">
-                  <span className="text-xs font-semibold text-gray-600 uppercase tracking-wider">
-                    AI Description
+                <div className="flex items-center justify-between gap-2">
+                  <span className="text-[11px] font-medium text-slate-600 uppercase tracking-wider">
+                    Description
                   </span>
 
-                  {/* Language Toggle */}
-                  <div className="flex bg-white rounded-lg border border-gray-200 p-0.5">
+                  <div className="flex bg-white rounded-md border border-slate-300 p-0.5">
                     <button
                       type="button"
                       onClick={() => handleLanguageToggle('EN')}
-                      className={`text-[10px] font-bold px-2.5 py-1 rounded-md transition-colors ${
+                      className={`text-[11px] font-semibold px-2.5 py-1 rounded transition-colors cursor-pointer ${
                         selectedLanguage === 'EN'
-                          ? 'bg-blue-600 text-white shadow-sm'
-                          : 'text-gray-500 hover:text-gray-700'
+                          ? 'bg-blue-900 text-white'
+                          : 'text-slate-600 hover:text-slate-900'
                       }`}
                     >
                       EN
@@ -766,10 +776,10 @@ const Home = () => {
                     <button
                       type="button"
                       onClick={() => handleLanguageToggle('HI')}
-                      className={`text-[10px] font-bold px-2.5 py-1 rounded-md transition-colors ${
+                      className={`text-[11px] font-semibold px-2.5 py-1 rounded transition-colors cursor-pointer ${
                         selectedLanguage === 'HI'
-                          ? 'bg-blue-600 text-white shadow-sm'
-                          : 'text-gray-500 hover:text-gray-700'
+                          ? 'bg-blue-900 text-white'
+                          : 'text-slate-600 hover:text-slate-900'
                       }`}
                     >
                       हिंदी
@@ -779,34 +789,33 @@ const Home = () => {
 
                 <div className="relative">
                   <textarea
-                    className="w-full border border-gray-200 rounded-xl p-3 text-gray-900 text-sm focus:outline-none focus:ring-2 focus:ring-blue-500 focus:border-transparent min-h-[110px] resize-none bg-white shadow-sm transition-shadow leading-relaxed"
+                    className="w-full border border-slate-300 rounded-md p-3 text-slate-900 text-sm focus:outline-none focus:ring-2 focus:ring-blue-900/20 focus:border-blue-900 min-h-[110px] resize-none bg-white leading-relaxed"
                     value={aiDescription}
                     onChange={handleAiDescriptionChange}
                     placeholder="Provide details about the issue..."
                   />
                   {wasEdited && (
-                    <span className="absolute bottom-3 right-3 bg-yellow-100 text-yellow-800 text-[10px] font-bold px-2 py-0.5 rounded border border-yellow-200">
-                      Description edited
+                    <span className="mt-1 inline-block bg-amber-50 text-amber-800 text-[10px] font-semibold px-2 py-0.5 rounded border border-amber-200">
+                      Edited
                     </span>
                   )}
                 </div>
               </div>
             </div>
 
-            {/* Tagged Location with Map Adjustment */}
             {locationData && (
-              <div className="bg-white p-4 rounded-xl border border-gray-200 shadow-sm">
-                <div className="flex items-center justify-between mb-2">
-                  <div className="flex items-center gap-2 text-blue-600">
+              <div className="bg-white p-3.5 rounded-md border border-slate-200">
+                <div className="flex flex-wrap items-center justify-between gap-2 mb-2">
+                  <div className="flex items-center gap-1.5 text-blue-900">
                     <Navigation className="h-4 w-4" />
-                    <span className="font-semibold text-xs uppercase tracking-wider">
+                    <span className="font-semibold text-[11px] uppercase tracking-wider">
                       Tagged Location
                     </span>
                   </div>
                   <button
                     type="button"
                     onClick={() => setIsMapPickerOpen(true)}
-                    className="text-xs font-semibold text-blue-600 hover:text-blue-800 flex items-center gap-1 bg-blue-50 hover:bg-blue-100 px-2 py-1 rounded-lg transition-colors"
+                    className="text-xs font-semibold text-blue-900 hover:bg-slate-100 flex items-center gap-1 bg-slate-50 px-2.5 py-1 rounded-md border border-slate-300 transition-colors cursor-pointer"
                   >
                     <MapIcon className="h-3.5 w-3.5" /> Adjust on Map
                   </button>
@@ -814,24 +823,24 @@ const Home = () => {
 
                 {locationData.formattedAddress ? (
                   <div className="flex items-start gap-2 mb-2">
-                    <MapPin className="h-4 w-4 text-red-500 mt-0.5 flex-shrink-0" />
-                    <p className="font-medium text-gray-900 text-sm leading-snug">
+                    <MapPin className="h-4 w-4 text-slate-500 mt-0.5 shrink-0" />
+                    <p className="font-medium text-slate-900 text-sm leading-snug break-words">
                       {locationData.formattedAddress}
                     </p>
                   </div>
                 ) : (
                   <div className="flex items-start gap-2 mb-2">
-                    <AlertCircle className="h-4 w-4 text-amber-500 mt-0.5 flex-shrink-0" />
-                    <p className="font-medium text-amber-700 text-sm leading-snug">
+                    <AlertCircle className="h-4 w-4 text-amber-600 mt-0.5 shrink-0" />
+                    <p className="font-medium text-amber-800 text-xs leading-snug">
                       Coordinates captured, reverse address could not be resolved.
                     </p>
                   </div>
                 )}
 
-                <div className="text-xs text-gray-500 font-mono bg-gray-50 p-2.5 rounded-lg flex items-center justify-between">
+                <div className="text-xs text-slate-500 font-mono tabular-nums bg-slate-50 border border-slate-200 p-2 rounded-md flex flex-wrap items-center justify-between gap-2">
                   <span>{locationData.latitude.toFixed(6)}, {locationData.longitude.toFixed(6)}</span>
                   {locationData.isManual && (
-                    <span className="text-[10px] font-bold text-purple-700 bg-purple-50 px-1.5 py-0.5 rounded">
+                    <span className="text-[10px] font-semibold text-blue-900 bg-blue-50 border border-blue-200 px-1.5 py-0.5 rounded">
                       Pinned on Map
                     </span>
                   )}
@@ -839,17 +848,18 @@ const Home = () => {
               </div>
             )}
 
-            {/* Navigation Buttons */}
-            <div className="flex gap-3">
+            <div className="flex flex-col-reverse sm:flex-row gap-2.5">
               <button
+                type="button"
                 onClick={() => setCurrentStep(1)}
-                className="flex-1 flex items-center justify-center py-3 px-4 bg-gray-50 text-gray-700 rounded-xl font-medium shadow-sm hover:bg-gray-100 border border-gray-200 transition-colors"
+                className="sm:flex-1 min-h-[44px] flex items-center justify-center py-2.5 px-4 bg-white text-slate-700 rounded-md text-sm font-semibold hover:bg-slate-50 border border-slate-300 transition-colors cursor-pointer"
               >
                 Back
               </button>
               <button
+                type="button"
                 onClick={handleNextToStep3}
-                className="flex-[2] flex justify-center py-3 px-4 border border-transparent text-sm font-medium rounded-xl text-white bg-blue-600 hover:bg-blue-700 focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-blue-500 transition-all shadow-md active:scale-[0.98]"
+                className="sm:flex-[2] min-h-[44px] flex items-center justify-center py-2.5 px-4 text-sm font-semibold rounded-md text-white bg-blue-900 hover:bg-blue-800 active:bg-blue-950 transition-colors cursor-pointer"
               >
                 Proceed to Review
               </button>
@@ -873,27 +883,30 @@ const Home = () => {
 
   // Step 1: Image Capture & Location Setup
   return (
-    <div className="p-4 flex items-center justify-center min-h-[calc(100vh-4rem)]">
-      <div className="w-full max-w-md bg-white rounded-2xl shadow-xl border border-gray-100 p-6 sm:p-8">
-        <h1 className="text-2xl font-extrabold text-gray-900 mb-1 text-center tracking-tight">
-          Report Civic Hazard
-        </h1>
-        <p className="text-center text-xs text-gray-500 mb-6">
-          Capture photo and verify location for multimodal AI inspection
-        </p>
+    <div className="px-3 py-6 sm:p-6 flex items-center justify-center min-h-[calc(100vh-4rem)]">
+      <div className="w-full max-w-lg bg-white rounded-lg border border-slate-200 p-5 sm:p-7">
+        <div className="mb-5 pb-3 border-b border-slate-200">
+          <span className="text-[11px] font-medium uppercase tracking-wider text-slate-500 block mb-0.5 tabular-nums">
+            Step 1 of 3
+          </span>
+          <h1 className="text-xl sm:text-2xl font-bold text-slate-900 tracking-tight">
+            Report an Issue
+          </h1>
+          <p className="text-xs sm:text-sm text-slate-500 mt-0.5">
+            Upload a clear photo and verify the location for municipal action.
+          </p>
+        </div>
 
-        <div className="space-y-6">
-          {/* Error Message */}
+        <div className="space-y-5">
           {error && (
-            <div className="bg-red-50 border border-red-200 text-red-700 p-3 rounded-xl text-sm text-center">
+            <div className="bg-red-50 border border-red-200 text-red-800 p-3 rounded-md text-xs sm:text-sm">
               {error}
             </div>
           )}
 
-          {/* Image Capture Area */}
           <div className="flex flex-col items-center justify-center">
             {imagePreview ? (
-              <div className="relative w-full rounded-xl overflow-hidden border border-gray-200 bg-gray-50 shadow-sm">
+              <div className="relative w-full rounded-md overflow-hidden border border-slate-200 bg-slate-50">
                 <img
                   src={imagePreview}
                   alt="Captured preview"
@@ -902,7 +915,7 @@ const Home = () => {
                 <button
                   type="button"
                   onClick={() => fileInputRef.current?.click()}
-                  className="absolute bottom-3 right-3 bg-white/90 backdrop-blur text-gray-800 p-2 rounded-lg shadow-sm font-medium text-xs border border-gray-200 hover:bg-white transition-colors"
+                  className="absolute bottom-3 right-3 min-h-[38px] bg-white text-slate-800 px-3 py-1.5 rounded-md font-semibold text-xs border border-slate-300 hover:bg-slate-50 transition-colors cursor-pointer"
                 >
                   Change Photo
                 </button>
@@ -910,14 +923,14 @@ const Home = () => {
             ) : (
               <div
                 onClick={() => fileInputRef.current?.click()}
-                className="w-full border-2 border-dashed border-gray-300 rounded-xl p-10 bg-gray-50 hover:bg-gray-100 transition-colors cursor-pointer flex flex-col items-center justify-center text-gray-500"
+                className="w-full border border-dashed border-slate-300 rounded-md p-8 sm:p-10 bg-slate-50 hover:bg-slate-100 transition-colors cursor-pointer flex flex-col items-center justify-center text-slate-600 text-center"
               >
-                <div className="bg-white p-3 rounded-full shadow-sm mb-3 text-blue-600">
-                  <Camera className="h-8 w-8" />
+                <div className="bg-white border border-slate-200 p-3 rounded-md mb-3 text-blue-900">
+                  <Camera className="h-7 w-7" />
                 </div>
-                <span className="font-semibold text-gray-900">Upload or Capture Hazard</span>
-                <span className="text-xs text-gray-500 mt-1">
-                  Click to select JPEG, PNG, or camera snapshot
+                <span className="font-semibold text-sm text-slate-900">Capture or Upload Photo</span>
+                <span className="text-xs text-slate-500 mt-1">
+                  Tap to take a photo or choose JPEG/PNG from your device
                 </span>
               </div>
             )}
@@ -932,19 +945,18 @@ const Home = () => {
             />
           </div>
 
-          {/* Location UI Section */}
           {imagePreview && (
-            <div className="mt-2 space-y-3">
+            <div className="space-y-3">
               {locationStatus === 'detecting' && (
-                <div className="flex items-center justify-between p-4 bg-blue-50 text-blue-700 rounded-xl border border-blue-100 shadow-sm">
-                  <div className="flex items-center gap-3">
-                    <LoaderCircle className="h-5 w-5 animate-spin flex-shrink-0" />
-                    <span className="text-sm font-medium">Detecting GPS location...</span>
+                <div className="flex flex-wrap items-center justify-between gap-2 p-3.5 bg-blue-50 text-blue-900 rounded-md border border-blue-200">
+                  <div className="flex items-center gap-2.5">
+                    <LoaderCircle className="h-4 w-4 animate-spin shrink-0" />
+                    <span className="text-xs sm:text-sm font-medium">Detecting GPS location...</span>
                   </div>
                   <button
                     type="button"
                     onClick={() => setIsMapPickerOpen(true)}
-                    className="text-xs font-bold text-blue-700 underline ml-2 hover:text-blue-900"
+                    className="text-xs font-semibold text-blue-900 underline cursor-pointer"
                   >
                     Set on Map
                   </button>
@@ -952,25 +964,25 @@ const Home = () => {
               )}
 
               {locationStatus === 'error' && (
-                <div className="flex flex-col gap-3 p-4 bg-red-50 text-red-700 rounded-xl border border-red-200 shadow-sm">
+                <div className="flex flex-col gap-3 p-3.5 bg-red-50 text-red-800 rounded-md border border-red-200">
                   <div className="flex items-start gap-2">
-                    <AlertCircle className="h-5 w-5 flex-shrink-0 mt-0.5" />
-                    <span className="text-sm font-semibold leading-snug">
+                    <AlertCircle className="h-4 w-4 shrink-0 mt-0.5" />
+                    <span className="text-xs sm:text-sm font-medium leading-snug">
                       {locationError}
                     </span>
                   </div>
-                  <div className="flex items-center gap-2">
+                  <div className="flex flex-wrap items-center gap-2">
                     <button
                       type="button"
                       onClick={() => setIsMapPickerOpen(true)}
-                      className="flex items-center gap-1.5 px-3 py-2 bg-blue-600 text-white rounded-xl text-xs font-bold shadow hover:bg-blue-700 transition-colors"
+                      className="min-h-[40px] flex items-center gap-1.5 px-3 py-2 bg-blue-900 text-white rounded-md text-xs font-semibold hover:bg-blue-800 cursor-pointer"
                     >
-                      <MapPin className="h-4 w-4" /> Drop Pin on Map
+                      <MapPin className="h-3.5 w-3.5" /> Drop Pin on Map
                     </button>
                     <button
                       type="button"
                       onClick={detectLocation}
-                      className="flex items-center gap-1 px-3 py-2 bg-white text-gray-700 rounded-xl text-xs font-medium border border-gray-200 shadow-sm hover:bg-gray-50 transition-colors"
+                      className="min-h-[40px] flex items-center gap-1.5 px-3 py-2 bg-white text-slate-700 rounded-md text-xs font-semibold border border-slate-300 hover:bg-slate-50 cursor-pointer"
                     >
                       <RefreshCw className="h-3.5 w-3.5" /> Retry GPS
                     </button>
@@ -979,43 +991,34 @@ const Home = () => {
               )}
 
               {locationStatus === 'success' && locationData && (
-                <div className="flex flex-col gap-3 p-4 bg-white rounded-xl border border-gray-200 shadow-sm relative overflow-hidden">
-                  <div
-                    className={`absolute top-0 left-0 w-1.5 h-full ${
-                      locationData.isManual ? 'bg-purple-500' : 'bg-green-500'
-                    }`}
-                  ></div>
-
-                  <div className="flex items-center justify-between mb-1 pl-2">
-                    <div className="flex items-center gap-2 text-gray-900">
-                      <MapPin
-                        className={`h-4 w-4 ${
-                          locationData.isManual ? 'text-purple-600' : 'text-green-600'
-                        }`}
-                      />
-                      <span className="text-sm font-bold tracking-tight">
+                <div className="flex flex-col gap-3 p-3.5 bg-white rounded-md border border-slate-200 border-l-4 border-l-emerald-700">
+                  <div className="flex flex-wrap items-center justify-between gap-2">
+                    <div className="flex items-center gap-1.5 text-slate-900">
+                      <MapPin className={`h-4 w-4 ${locationData.isManual ? 'text-blue-900' : 'text-emerald-700'}`} />
+                      <span className="text-xs sm:text-sm font-semibold">
                         {locationData.isManual ? 'Manual Location Pinned' : 'Location Detected'}
                       </span>
                     </div>
 
-                    <div className="flex items-center gap-1">
+                    <div className="flex items-center gap-1.5">
                       <button
                         type="button"
                         onClick={() => setIsMapPickerOpen(true)}
-                        className="flex items-center gap-1 text-xs font-semibold text-blue-600 hover:text-blue-800 bg-blue-50 hover:bg-blue-100 px-2.5 py-1 rounded-lg border border-blue-200 transition-colors"
+                        className="min-h-[34px] flex items-center gap-1 text-xs font-semibold text-blue-900 bg-slate-50 hover:bg-slate-100 px-2.5 py-1 rounded-md border border-slate-300 cursor-pointer"
                       >
                         <MapIcon className="h-3.5 w-3.5" />
-                        <span>Change on Map</span>
+                        <span>Adjust</span>
                       </button>
 
                       <button
                         type="button"
                         onClick={handleCopyCoords}
-                        className="text-gray-400 hover:text-gray-600 p-1 rounded hover:bg-gray-100 transition-colors"
+                        className="min-w-[34px] min-h-[34px] flex items-center justify-center text-slate-500 hover:text-slate-800 rounded-md border border-slate-200 hover:bg-slate-50 cursor-pointer"
                         title="Copy Coordinates"
+                        aria-label="Copy coordinates"
                       >
                         {copySuccess ? (
-                          <CheckCircle2 className="h-3.5 w-3.5 text-green-500" />
+                          <CheckCircle2 className="h-3.5 w-3.5 text-emerald-700" />
                         ) : (
                           <Copy className="h-3.5 w-3.5" />
                         )}
@@ -1023,87 +1026,84 @@ const Home = () => {
                     </div>
                   </div>
 
-                  <div className="pl-2">
+                  <div>
                     {locationData.formattedAddress ? (
-                      <p className="text-sm text-gray-800 font-medium leading-snug mb-2">
+                      <p className="text-xs sm:text-sm text-slate-800 font-medium leading-snug mb-2 break-words">
                         {locationData.formattedAddress}
                       </p>
                     ) : (
                       <div className="flex items-start gap-2 mb-2">
-                        <AlertCircle className="h-4 w-4 text-amber-500 mt-0.5 flex-shrink-0" />
-                        <p className="text-sm text-amber-700 font-medium leading-snug">
+                        <AlertCircle className="h-4 w-4 text-amber-600 mt-0.5 shrink-0" />
+                        <p className="text-xs text-amber-800 font-medium leading-snug">
                           Coordinates captured, reverse address could not be resolved.
                         </p>
                       </div>
                     )}
 
-                    <div className="grid grid-cols-2 gap-2 text-xs text-gray-600 bg-gray-50 p-2.5 rounded-lg">
+                    <div className="grid grid-cols-1 sm:grid-cols-2 gap-1.5 text-xs text-slate-600 bg-slate-50 border border-slate-200 p-2.5 rounded-md tabular-nums">
                       <div>
-                        <span className="font-semibold text-gray-500">Lat:</span>{' '}
+                        <span className="font-medium text-slate-500">Lat:</span>{' '}
                         <span className="font-mono">{locationData.latitude.toFixed(6)}</span>
                       </div>
                       <div>
-                        <span className="font-semibold text-gray-500">Lng:</span>{' '}
+                        <span className="font-medium text-slate-500">Lng:</span>{' '}
                         <span className="font-mono">{locationData.longitude.toFixed(6)}</span>
                       </div>
                     </div>
                   </div>
 
-                  {/* Manual Pin Change / Open Map Action */}
                   <button
                     type="button"
                     onClick={() => setIsMapPickerOpen(true)}
-                    className="mt-1 w-full flex items-center justify-center gap-2 py-2 bg-slate-50 hover:bg-slate-100 text-slate-700 border border-slate-200 rounded-xl text-xs font-semibold transition-colors"
+                    className="w-full min-h-[40px] flex items-center justify-center gap-2 py-2 bg-slate-50 hover:bg-slate-100 text-slate-700 border border-slate-200 rounded-md text-xs font-semibold transition-colors cursor-pointer"
                   >
-                    <Crosshair className="h-3.5 w-3.5 text-blue-600" />
-                    <span>Drop / Drag Pin on Interactive Map</span>
+                    <Crosshair className="h-3.5 w-3.5 text-blue-900" />
+                    <span>Adjust Pin on Interactive Map</span>
                   </button>
                 </div>
               )}
 
-              {/* In case no location is active yet */}
               {locationStatus === 'idle' && (
                 <button
                   type="button"
                   onClick={() => setIsMapPickerOpen(true)}
-                  className="w-full flex items-center justify-center gap-2 py-2.5 bg-blue-50 text-blue-700 border border-blue-200 rounded-xl text-xs font-bold hover:bg-blue-100 transition-colors"
+                  className="w-full min-h-[44px] flex items-center justify-center gap-2 py-2.5 bg-white text-blue-900 border border-slate-300 rounded-md text-xs font-semibold hover:bg-slate-50 transition-colors cursor-pointer"
                 >
-                  <MapPin className="h-4 w-4 text-red-500" />
+                  <MapPin className="h-4 w-4" />
                   <span>Set / Drop Pin on Map Manually</span>
                 </button>
               )}
             </div>
           )}
 
-          {/* Quick optional description */}
           <div className="space-y-1.5">
-            <label htmlFor="description" className="block text-xs font-semibold text-gray-600 uppercase tracking-wider">
+            <label htmlFor="description" className="block text-xs font-medium text-slate-600 uppercase tracking-wider">
               Citizen Notes (Optional)
             </label>
             <textarea
               id="description"
-              className="w-full border border-gray-200 rounded-xl p-3 text-gray-900 placeholder-gray-400 focus:outline-none focus:ring-2 focus:ring-blue-500 focus:border-transparent min-h-[90px] resize-none bg-gray-50 focus:bg-white transition-shadow text-sm"
-              placeholder="e.g., Sadak par gehra gaddha hai ya pipeline leak ho rhi hai..."
+              className="w-full border border-slate-300 rounded-md p-3 text-slate-900 placeholder-slate-400 focus:outline-none focus:ring-2 focus:ring-blue-900/20 focus:border-blue-900 min-h-[90px] resize-none bg-white text-sm"
+              placeholder="e.g., Deep pothole near bus stop or leaking water pipe..."
               value={originalDescription}
               onChange={(e) => setOriginalDescription(e.target.value)}
             />
           </div>
 
-          {/* Action Button */}
           <button
+            type="button"
             onClick={handleNextToStep2}
             disabled={aiLoading}
-            className="group relative w-full flex items-center justify-center gap-2 py-3.5 px-4 border border-transparent text-sm font-medium rounded-xl text-white bg-blue-600 hover:bg-blue-700 focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-blue-500 transition-all shadow-md active:scale-[0.98] disabled:opacity-75"
+            className="w-full min-h-[44px] flex items-center justify-center gap-2 py-3 px-4 text-sm font-semibold rounded-md text-white bg-blue-900 hover:bg-blue-800 active:bg-blue-950 transition-colors disabled:opacity-60 disabled:cursor-not-allowed cursor-pointer"
           >
             {aiLoading ? (
               <>
                 <LoaderCircle className="h-4 w-4 animate-spin" />
-                <span>Running Florence-2 AI Inspection...</span>
+                <span>Analyzing Photo...</span>
               </>
             ) : (
               <>
                 <Sparkles className="h-4 w-4" />
-                <span>Inspect Hazard with AI</span>
+                <span>Continue to AI Inspection</span>
               </>
             )}
           </button>

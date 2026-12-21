@@ -35,6 +35,10 @@ axiosClient.interceptors.request.use(
 axiosClient.interceptors.response.use(
   (response) => response,
   (error) => {
+    if (!error.response && (error.code === 'ERR_NETWORK' || error.code === 'ECONNABORTED')) {
+      error.message =
+        'Cannot reach the municipal backend server right now. If it was waking up from sleep, please wait 15–30 seconds and try again.';
+    }
     const errorMsg =
       error.response?.data?.message ||
       error.response?.data?.error ||

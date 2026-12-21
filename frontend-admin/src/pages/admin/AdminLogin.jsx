@@ -1,16 +1,7 @@
 import React, { useState } from 'react';
 import { useNavigate, useLocation } from 'react-router-dom';
 import { useAuth } from '../../context/AuthContext';
-import {
-  Lock,
-  Mail,
-  AlertCircle,
-  Loader2,
-  Building2,
-  Shield,
-  Eye,
-  EyeOff,
-} from 'lucide-react';
+import { Lock, Mail, AlertCircle, Loader2, Eye, EyeOff } from 'lucide-react';
 
 const AdminLogin = () => {
   const [email, setEmail] = useState('');
@@ -30,7 +21,7 @@ const AdminLogin = () => {
     setFormError('');
 
     if (!email.trim() || !password.trim()) {
-      setFormError('Please enter both your municipal official email and password.');
+      setFormError('Please enter both your official email and password.');
       return;
     }
 
@@ -46,56 +37,49 @@ const AdminLogin = () => {
   };
 
   return (
-    <div className="min-h-screen civic-mesh-hero flex flex-col justify-center py-12 sm:px-6 lg:px-8 relative overflow-hidden font-sans">
-      {/* Header Container with Brand Emblem */}
-      <div className="sm:mx-auto sm:w-full sm:max-w-md text-center z-10 px-4">
-        <div className="inline-flex items-center justify-center p-3 rounded-2xl bg-white shadow-sm border border-[#e3e8ee] mb-4">
+    <div className="min-h-screen bg-slate-50 flex flex-col justify-center py-10 px-4 sm:px-6">
+      <div className="mx-auto w-full max-w-md">
+        <div className="mb-6 flex items-center gap-3">
           <img
             src="/logo.png"
-            alt="Civic Official Logo"
-            className="w-14 h-14 object-contain"
+            alt="CivicSathi Logo"
+            className="w-11 h-11 object-contain rounded-lg border border-slate-200 bg-white p-1 shrink-0"
           />
+          <div>
+            <h1 className="text-xl font-bold text-slate-900 tracking-tight leading-tight">
+              CivicSathi Municipal Console
+            </h1>
+            <p className="text-xs text-slate-500">
+              Authorized staff access only
+            </p>
+          </div>
         </div>
-        <h1 className="text-2xl sm:text-3xl font-bold text-[#0d253d] tracking-tight">
-          Civic<span className="text-[#533afd]">Console</span>
-        </h1>
-        <p className="mt-1 text-sm text-[#64748d] font-medium">
-          5-Tier Municipal Governance & Operational Redressal Portal
-        </p>
-      </div>
 
-      {/* Login Card */}
-      <div className="mt-7 sm:mx-auto sm:w-full sm:max-w-md z-10 px-4">
-        <div className="bg-white border border-[#e3e8ee] shadow-[0_12px_32px_rgba(0,55,112,0.08)] rounded-2xl p-6 sm:p-8">
-          {/* Security Notice Pill */}
-          <div className="mb-6 flex items-center gap-2 px-3.5 py-2 rounded-full bg-[#533afd]/6 border border-[#533afd]/20 text-[#0d253d] text-xs font-semibold justify-center">
-            <Building2 className="w-4 h-4 text-[#533afd] shrink-0" />
-            <span>Authorized Municipal Staff & Officers Only</span>
+        <div className="bg-white border border-slate-200 rounded-lg p-6 sm:p-7">
+          <div className="mb-5 pb-4 border-b border-slate-200">
+            <h2 className="text-base font-semibold text-slate-900">Sign in to your account</h2>
+            <p className="text-xs text-slate-500 mt-1">
+              Use your municipal email and password assigned by your supervisor.
+            </p>
           </div>
 
-          {/* Error Banner */}
           {(formError || authError) && (
-            <div className="mb-5 p-3.5 rounded-xl bg-rose-50 border border-rose-200 flex items-start gap-3 text-rose-800 text-xs sm:text-sm">
-              <AlertCircle className="w-4 h-4 text-rose-600 shrink-0 mt-0.5" />
-              <div className="flex-1 font-medium leading-relaxed">
-                {formError || authError}
-              </div>
+            <div className="mb-4 p-3 rounded-md bg-red-50 border border-red-200 flex items-start gap-2.5 text-red-800 text-xs sm:text-sm">
+              <AlertCircle className="w-4 h-4 text-red-700 shrink-0 mt-0.5" />
+              <span className="font-medium leading-snug break-words">{formError || authError}</span>
             </div>
           )}
 
-          {/* Strict Credential Form: Email & Password */}
           <form onSubmit={handleSubmit} className="space-y-4">
             <div>
               <label
                 htmlFor="email"
-                className="block text-xs font-bold uppercase tracking-wider text-[#273951] mb-1.5"
+                className="block text-xs font-medium uppercase tracking-wider text-slate-600 mb-1.5"
               >
-                Official Municipal Email
+                Official Email
               </label>
-              <div className="relative rounded-xl">
-                <div className="absolute inset-y-0 left-0 pl-3.5 flex items-center pointer-events-none text-[#64748d]">
-                  <Mail className="h-4 w-4" />
-                </div>
+              <div className="relative">
+                <Mail className="h-4 w-4 text-slate-400 absolute left-3 top-1/2 -translate-y-1/2 pointer-events-none" />
                 <input
                   id="email"
                   type="email"
@@ -104,7 +88,7 @@ const AdminLogin = () => {
                   value={email}
                   onChange={(e) => setEmail(e.target.value)}
                   placeholder="officer@municipal.gov"
-                  className="block w-full pl-10 pr-4 py-2.5 bg-white border border-[#cbd5e1] rounded-xl text-[#0d253d] placeholder-[#64748d] text-sm focus:outline-none focus:ring-2 focus:ring-[#533afd]/30 focus:border-[#533afd] transition-colors"
+                  className="block w-full pl-9 pr-3 py-2.5 min-h-[44px] bg-white border border-slate-300 rounded-md text-slate-900 placeholder-slate-400 text-sm focus:outline-none focus:ring-2 focus:ring-blue-900/20 focus:border-blue-900"
                 />
               </div>
             </div>
@@ -112,14 +96,12 @@ const AdminLogin = () => {
             <div>
               <label
                 htmlFor="password"
-                className="block text-xs font-bold uppercase tracking-wider text-[#273951] mb-1.5"
+                className="block text-xs font-medium uppercase tracking-wider text-slate-600 mb-1.5"
               >
-                Security Password
+                Password
               </label>
-              <div className="relative rounded-xl">
-                <div className="absolute inset-y-0 left-0 pl-3.5 flex items-center pointer-events-none text-[#64748d]">
-                  <Lock className="h-4 w-4" />
-                </div>
+              <div className="relative">
+                <Lock className="h-4 w-4 text-slate-400 absolute left-3 top-1/2 -translate-y-1/2 pointer-events-none" />
                 <input
                   id="password"
                   type={showPassword ? 'text' : 'password'}
@@ -127,14 +109,14 @@ const AdminLogin = () => {
                   autoComplete="current-password"
                   value={password}
                   onChange={(e) => setPassword(e.target.value)}
-                  placeholder="••••••••••••"
-                  className="block w-full pl-10 pr-10 py-2.5 bg-white border border-[#cbd5e1] rounded-xl text-[#0d253d] placeholder-[#64748d] text-sm focus:outline-none focus:ring-2 focus:ring-[#533afd]/30 focus:border-[#533afd] transition-colors"
+                  placeholder="Enter password"
+                  className="block w-full pl-9 pr-11 py-2.5 min-h-[44px] bg-white border border-slate-300 rounded-md text-slate-900 placeholder-slate-400 text-sm focus:outline-none focus:ring-2 focus:ring-blue-900/20 focus:border-blue-900"
                 />
                 <button
                   type="button"
                   onClick={() => setShowPassword((prev) => !prev)}
                   aria-label={showPassword ? 'Hide password' : 'Show password'}
-                  className="absolute inset-y-0 right-0 pr-3.5 flex items-center text-[#64748d] hover:text-[#0d253d] cursor-pointer"
+                  className="absolute inset-y-0 right-0 px-3 flex items-center text-slate-500 hover:text-slate-800 cursor-pointer"
                 >
                   {showPassword ? <EyeOff className="h-4 w-4" /> : <Eye className="h-4 w-4" />}
                 </button>
@@ -144,26 +126,22 @@ const AdminLogin = () => {
             <button
               type="submit"
               disabled={isSubmitting}
-              className="w-full mt-2 flex items-center justify-center gap-2 py-3 px-4 rounded-full text-sm font-semibold text-white bg-[#533afd] hover:bg-[#4434d4] active:bg-[#2e2b8c] focus:outline-none focus:ring-2 focus:ring-[#533afd] focus:ring-offset-2 shadow-sm disabled:opacity-60 disabled:cursor-not-allowed transition-all cursor-pointer"
+              className="w-full mt-2 min-h-[44px] flex items-center justify-center gap-2 py-2.5 px-4 rounded-md text-sm font-semibold text-white bg-blue-900 hover:bg-blue-800 active:bg-blue-950 disabled:opacity-60 disabled:cursor-not-allowed transition-colors cursor-pointer"
             >
               {isSubmitting ? (
                 <>
-                  <Loader2 className="w-4 h-4 animate-spin text-white" />
-                  <span>Verifying Credentials...</span>
+                  <Loader2 className="w-4 h-4 animate-spin" />
+                  <span>Verifying...</span>
                 </>
               ) : (
-                <>
-                  <Shield className="w-4 h-4" />
-                  <span>Sign In to Municipal Console</span>
-                </>
+                <span>Sign In</span>
               )}
             </button>
           </form>
         </div>
 
-        {/* Security Footer Notice */}
-        <p className="mt-5 text-center text-xs text-[#64748d] font-medium">
-          Protected municipal system. Role permissions strictly enforced by backend authority.
+        <p className="mt-4 text-center text-xs text-slate-500">
+          Role permissions are verified on every request by the municipal backend.
         </p>
       </div>
     </div>

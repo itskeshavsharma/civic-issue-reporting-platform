@@ -147,31 +147,40 @@ const StatusBadge = ({ status }) => {
 
 // ─── Detail Modal Component ───────────────────────────────────────────────────
 const DetailModal = ({ complaint, onClose }) => {
+  useEffect(() => {
+    if (!complaint) return;
+    const prev = document.body.style.overflow;
+    document.body.style.overflow = 'hidden';
+    return () => {
+      document.body.style.overflow = prev;
+    };
+  }, [complaint]);
+
   if (!complaint) return null;
 
   return (
     <div
-      className="fixed inset-0 z-50 flex items-center justify-center p-3 sm:p-5"
-      style={{ background: 'rgba(15, 23, 42, 0.75)', backdropFilter: 'blur(4px)' }}
+      className="fixed inset-0 z-50 flex items-center justify-center p-2 sm:p-4 bg-slate-900/60"
       onClick={onClose}
     >
       <div
-        className="bg-white rounded-2xl shadow-2xl w-full max-w-xl overflow-y-auto animate-in fade-in zoom-in duration-200"
-        style={{ maxHeight: '90vh' }}
+        className="bg-white rounded-lg border border-slate-200 w-full max-w-xl overflow-y-auto max-h-[90vh]"
         onClick={(e) => e.stopPropagation()}
       >
-        <div className="flex items-center justify-between px-6 pt-5 pb-4 border-b border-gray-100">
-          <h2 className="text-lg font-bold text-gray-900">Area Issue Details</h2>
+        <div className="sticky top-0 z-10 bg-white flex items-center justify-between px-4 sm:px-6 py-3.5 border-b border-slate-200 gap-2">
+          <h2 className="text-base font-semibold text-slate-900">Area Issue Details</h2>
           <button
+            type="button"
             onClick={onClose}
-            className="p-1.5 rounded-lg text-gray-400 hover:bg-gray-100 hover:text-gray-700 transition-colors"
+            aria-label="Close details"
+            className="min-w-[40px] min-h-[40px] flex items-center justify-center rounded-md text-slate-500 hover:bg-slate-100 hover:text-slate-900 cursor-pointer shrink-0"
           >
             <X className="w-5 h-5" />
           </button>
         </div>
 
         {/* Complaint Image with Bounding Box if present */}
-        <div className="w-full bg-slate-900 overflow-hidden relative">
+        <div className="w-full bg-slate-100 overflow-hidden relative border-b border-slate-200">
           {complaint.boundingBox && complaint.boundingBox.some((v) => v > 0) ? (
             <BoundingBoxCanvas
               imageUrl={complaint.image}
@@ -181,17 +190,17 @@ const DetailModal = ({ complaint, onClose }) => {
             <img
               src={complaint.image}
               alt={complaint.title}
-              className="w-full h-56 object-contain bg-black/40"
+              className="w-full h-56 object-contain bg-slate-900"
             />
           )}
         </div>
 
-        <div className="px-6 py-5 space-y-4">
-          <div className="flex items-start justify-between gap-3">
-            <div>
-              <h3 className="text-xl font-bold text-gray-900">{complaint.title}</h3>
+        <div className="px-4 sm:px-6 py-5 space-y-4">
+          <div className="flex flex-wrap items-start justify-between gap-2">
+            <div className="min-w-0">
+              <h3 className="text-lg sm:text-xl font-bold text-slate-900 break-words">{complaint.title}</h3>
               {complaint.titleHi && (
-                <p className="text-xs text-gray-500 mt-0.5">{complaint.titleHi}</p>
+                <p className="text-xs text-slate-500 mt-0.5 break-words">{complaint.titleHi}</p>
               )}
             </div>
             <StatusBadge status={complaint.status} />
@@ -199,55 +208,56 @@ const DetailModal = ({ complaint, onClose }) => {
 
           <div className="flex flex-wrap gap-2">
             <span
-              className={`text-[11px] font-bold px-2.5 py-0.5 rounded-md uppercase border ${getSeverityBadge(
+              className={`text-[11px] font-semibold px-2 py-0.5 rounded uppercase border ${getSeverityBadge(
                 complaint.severity
               )}`}
             >
               Severity: {complaint.severity}
             </span>
             {complaint.reportCount > 1 && (
-              <span className="text-[11px] font-bold px-2.5 py-0.5 rounded-md bg-amber-50 text-amber-800 border border-amber-200 flex items-center gap-1">
-                <Layers className="w-3 h-3 text-amber-600" />
+              <span className="text-[11px] font-semibold px-2 py-0.5 rounded bg-amber-50 text-amber-800 border border-amber-200 inline-flex items-center gap-1 tabular-nums">
+                <Layers className="w-3 h-3 text-amber-700" />
                 {complaint.reportCount} Citizens Reported
               </span>
             )}
-            <span className="text-[11px] font-medium px-2.5 py-0.5 rounded-md bg-gray-100 text-gray-700">
-              Category: {complaint.category}
+            <span className="text-[11px] font-medium px-2 py-0.5 rounded bg-slate-100 text-slate-700 border border-slate-200">
+              {complaint.category}
             </span>
           </div>
 
-          <div className="space-y-2 text-sm text-gray-600 bg-gray-50 p-3.5 rounded-xl border border-gray-100">
-            <div className="flex items-center gap-2">
-              <Hash className="w-4 h-4 text-gray-400 shrink-0" />
-              <span className="font-mono text-xs font-medium text-gray-800">
+          <div className="space-y-2 text-sm text-slate-700 bg-slate-50 p-3.5 rounded-md border border-slate-200">
+            <div className="flex items-center gap-2 min-w-0">
+              <Hash className="w-4 h-4 text-slate-400 shrink-0" />
+              <span className="font-mono text-xs font-medium text-slate-800 tabular-nums break-all">
                 {complaint.id}
               </span>
             </div>
-            <div className="flex items-center gap-2">
-              <MapPin className="w-4 h-4 text-red-500 shrink-0" />
-              <span className="text-xs font-medium text-gray-800">{complaint.location}</span>
+            <div className="flex items-start gap-2">
+              <MapPin className="w-4 h-4 text-slate-500 shrink-0 mt-0.5" />
+              <span className="text-xs font-medium text-slate-800 break-words">{complaint.location}</span>
             </div>
             {complaint.distanceLabel && (
-              <div className="flex items-center gap-2 text-blue-600 font-semibold text-xs">
+              <div className="flex items-center gap-2 text-blue-900 font-semibold text-xs tabular-nums">
                 <Navigation className="w-4 h-4 shrink-0" />
                 <span>{complaint.distanceLabel} from search location</span>
               </div>
             )}
             <div className="flex items-center gap-2">
-              <Clock className="w-4 h-4 text-gray-400 shrink-0" />
-              <span className="text-xs">
+              <Clock className="w-4 h-4 text-slate-400 shrink-0" />
+              <span className="text-xs tabular-nums">
                 {complaint.date} &bull; {complaint.time}
               </span>
             </div>
           </div>
 
-          <p className="text-sm text-gray-600 leading-relaxed bg-white border border-gray-100 p-3 rounded-xl shadow-xs">
+          <p className="text-sm text-slate-700 leading-relaxed bg-white border border-slate-200 p-3 rounded-md break-words">
             {complaint.description}
           </p>
 
           <button
+            type="button"
             onClick={onClose}
-            className="w-full py-2.5 rounded-xl bg-blue-600 text-white font-semibold text-sm hover:bg-blue-700 active:bg-blue-800 transition-colors shadow-sm"
+            className="w-full min-h-[44px] py-2.5 rounded-md bg-blue-900 text-white font-semibold text-sm hover:bg-blue-800 active:bg-blue-950 transition-colors cursor-pointer"
           >
             Close
           </button>
@@ -308,7 +318,7 @@ const AreaMapView = ({
         html: `
           <div style="position: relative; transform: translate(-50%, -100%);">
             <svg width="34" height="46" viewBox="0 0 38 50" fill="none">
-              <path d="M19 0C8.50659 0 0 8.50659 0 19C0 33.25 19 50 19 50C19 50 38 33.25 38 19C38 8.50659 29.4934 0 19 0Z" fill="#7C3AED"/>
+              <path d="M19 0C8.50659 0 0 8.50659 0 19C0 33.25 19 50 19 50C19 50 38 33.25 38 19C38 8.50659 29.4934 0 19 0Z" fill="#1E3A8A"/>
               <circle cx="19" cy="19" r="7" fill="white"/>
             </svg>
           </div>
@@ -325,11 +335,11 @@ const AreaMapView = ({
       if (searchRadiusMeters) {
         L.circle([searchCoords.lat, searchCoords.lng], {
           radius: searchRadiusMeters,
-          color: '#7C3AED',
+          color: '#1E3A8A',
           weight: 1.5,
           opacity: 0.7,
-          fillColor: '#8B5CF6',
-          fillOpacity: 0.1,
+          fillColor: '#1E3A8A',
+          fillOpacity: 0.08,
           dashArray: '5 5',
         }).addTo(map);
       }
@@ -416,18 +426,18 @@ const AreaMapView = ({
   }, [complaints, userCoords, searchCoords, searchRadiusMeters]);
 
   return (
-    <div className="relative w-full h-80 sm:h-96 rounded-2xl overflow-hidden border border-gray-200 shadow-sm mb-6 bg-slate-100">
+    <div className="relative w-full h-[65vh] sm:h-96 max-h-[520px] rounded-lg overflow-hidden border border-slate-200 mb-5 bg-slate-100">
       <div ref={mapContainerRef} className="w-full h-full" style={{ zIndex: 1 }} />
       {/* Legend */}
-      <div className="absolute top-3 right-3 z-10 bg-white/95 backdrop-blur px-3 py-1.5 rounded-xl shadow-md border border-gray-200 text-xs font-semibold text-gray-700 flex flex-wrap items-center gap-2 pointer-events-none">
-        <span className="flex items-center gap-1"><span className="w-2.5 h-2.5 rounded-full bg-red-500"></span> Critical</span>
-        <span className="flex items-center gap-1"><span className="w-2.5 h-2.5 rounded-full bg-orange-500"></span> High</span>
-        <span className="flex items-center gap-1"><span className="w-2.5 h-2.5 rounded-full bg-yellow-500"></span> Medium</span>
-        <span className="flex items-center gap-1"><span className="w-2.5 h-2.5 rounded-full bg-green-500"></span> Resolved</span>
+      <div className="absolute top-2.5 right-2.5 z-10 bg-white px-2.5 py-1.5 rounded-md border border-slate-200 text-[11px] font-medium text-slate-700 flex flex-wrap items-center gap-x-2.5 gap-y-1 pointer-events-none max-w-[90%]">
+        <span className="flex items-center gap-1"><span className="w-2 h-2 rounded-full bg-red-600"></span> Critical</span>
+        <span className="flex items-center gap-1"><span className="w-2 h-2 rounded-full bg-orange-500"></span> High</span>
+        <span className="flex items-center gap-1"><span className="w-2 h-2 rounded-full bg-amber-500"></span> Medium</span>
+        <span className="flex items-center gap-1"><span className="w-2 h-2 rounded-full bg-emerald-600"></span> Resolved</span>
       </div>
       {/* Interactive Helper note */}
-      <div className="absolute bottom-2 left-3 z-10 bg-slate-900/80 text-white text-[11px] px-2.5 py-1 rounded-lg backdrop-blur pointer-events-none">
-        💡 Tip: Click anywhere on the map to search complaints around that spot
+      <div className="absolute bottom-2 left-2.5 right-14 sm:right-auto z-10 bg-slate-900/90 text-white text-[11px] px-2.5 py-1 rounded-md pointer-events-none">
+        Tap anywhere on the map to search complaints around that point
       </div>
     </div>
   );
@@ -698,12 +708,12 @@ const AreaComplaints = () => {
             const addr = data.address || {};
             const locality =
               addr.suburb || addr.neighbourhood || addr.city || addr.town || 'Current Vicinity';
-            setAreaFilter(`📍 Near Me (${locality})`);
+            setAreaFilter(`Near Me (${locality})`);
           } else {
-            setAreaFilter('📍 Near My GPS Location');
+            setAreaFilter('Near My GPS Location');
           }
         } catch {
-          setAreaFilter('📍 Near My GPS Location');
+          setAreaFilter('Near My GPS Location');
         }
 
         setGpsLoading(false);
@@ -774,54 +784,61 @@ const AreaComplaints = () => {
 
   return (
     <>
-      <div className="min-h-screen bg-gray-50">
-        <div className="max-w-6xl mx-auto px-4 py-8 sm:px-6">
+      <div className="min-h-screen bg-slate-50">
+        <div className="max-w-6xl mx-auto px-3 sm:px-6 py-5 sm:py-8 pb-16">
           {/* Header */}
-          <div className="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-4 mb-6">
-            <div>
-              <div className="flex items-center gap-2">
-                <h1 className="text-2xl sm:text-3xl font-extrabold text-gray-900 tracking-tight">
+          <div className="flex flex-col sm:flex-row sm:items-end sm:justify-between gap-4 mb-5">
+            <div className="min-w-0">
+              <span className="text-xs font-medium uppercase tracking-wider text-slate-500 block mb-0.5">
+                Public Civic Feed
+              </span>
+              <div className="flex flex-wrap items-center gap-2">
+                <h1 className="text-xl sm:text-2xl font-bold text-slate-900 tracking-tight">
                   Area Complaints
                 </h1>
-                <span className="bg-blue-100 text-blue-800 text-xs font-bold px-2.5 py-0.5 rounded-full">
-                  Live Feed
+                <span className="bg-blue-50 text-blue-900 border border-blue-200 text-[11px] font-semibold px-2 py-0.5 rounded uppercase tracking-wider">
+                  Live
                 </span>
               </div>
-              <p className="mt-1 text-xs sm:text-sm text-gray-500">
-                Real municipal complaints reported by citizens across localities, fetched live from the backend database.
+              <p className="mt-1 text-xs sm:text-sm text-slate-500">
+                Browse complaints reported by citizens across wards and localities.
               </p>
             </div>
 
             {/* View Toggle & Actions */}
-            <div className="flex items-center gap-2">
+            <div className="flex flex-wrap items-center gap-2 shrink-0">
               <button
+                type="button"
                 onClick={() => setViewMode(viewMode === 'list' ? 'map' : 'list')}
-                className="flex items-center gap-1.5 px-3 py-2 bg-white text-gray-700 hover:text-blue-600 border border-gray-200 rounded-xl text-xs font-semibold shadow-sm transition-colors"
+                className="min-h-[40px] flex items-center gap-1.5 px-3 py-2 bg-white text-slate-700 hover:bg-slate-50 border border-slate-300 rounded-md text-xs font-semibold cursor-pointer"
               >
                 {viewMode === 'list' ? (
                   <>
-                    <MapIcon className="w-4 h-4 text-blue-600" />
+                    <MapIcon className="w-4 h-4 text-blue-900" />
                     <span>Map View</span>
                   </>
                 ) : (
                   <>
-                    <List className="w-4 h-4 text-blue-600" />
+                    <List className="w-4 h-4 text-blue-900" />
                     <span>List View</span>
                   </>
                 )}
               </button>
 
               <button
+                type="button"
                 onClick={fetchComplaints}
-                className="p-2 text-gray-500 hover:text-blue-600 bg-white border border-gray-200 rounded-xl shadow-sm transition-colors"
+                className="min-w-[40px] min-h-[40px] flex items-center justify-center text-slate-600 hover:text-slate-900 bg-white border border-slate-300 hover:bg-slate-50 rounded-md cursor-pointer"
                 title="Refresh Complaints"
+                aria-label="Refresh complaints"
               >
                 <RefreshCw className={`w-4 h-4 ${loading ? 'animate-spin' : ''}`} />
               </button>
 
               <button
+                type="button"
                 onClick={() => navigate('/')}
-                className="flex items-center gap-1 px-3 py-2 bg-blue-600 text-white rounded-xl text-xs font-bold shadow-sm hover:bg-blue-700 transition-colors"
+                className="min-h-[40px] flex items-center gap-1.5 px-3.5 py-2 bg-blue-900 text-white rounded-md text-xs font-semibold hover:bg-blue-800 cursor-pointer"
               >
                 <PlusCircle className="w-4 h-4" />
                 <span>Report Issue</span>
@@ -830,22 +847,23 @@ const AreaComplaints = () => {
           </div>
 
           {/* Search & Location Bar */}
-          <div className="bg-white rounded-2xl border border-gray-200 p-3 sm:p-4 shadow-sm mb-5 space-y-3">
+          <div className="bg-white rounded-lg border border-slate-200 p-3 sm:p-4 mb-5 space-y-3">
             <div className="flex flex-col sm:flex-row gap-2.5">
               {/* Defect Keyword Search */}
               <div className="flex-1 relative">
                 <input
                   type="text"
-                  placeholder="Search defect type, street or issue (e.g. Garbage, Pothole, Water)..."
+                  placeholder="Search issue, road, or keyword..."
                   value={searchQuery}
                   onChange={(e) => setSearchQuery(e.target.value)}
-                  className="w-full pl-9 pr-4 py-2.5 bg-gray-50 text-xs sm:text-sm rounded-xl border border-gray-200 focus:outline-none focus:ring-2 focus:ring-blue-500 focus:bg-white transition-all placeholder-gray-400"
+                  className="w-full min-h-[42px] pl-9 pr-8 py-2 bg-white text-xs sm:text-sm rounded-md border border-slate-300 focus:outline-none focus:ring-2 focus:ring-blue-900/20 focus:border-blue-900 placeholder-slate-400"
                 />
-                <Search className="h-4 w-4 text-gray-400 absolute left-3 top-3" />
+                <Search className="h-4 w-4 text-slate-400 absolute left-3 top-1/2 -translate-y-1/2 pointer-events-none" />
                 {searchQuery && (
                   <button
+                    type="button"
                     onClick={() => setSearchQuery('')}
-                    className="absolute right-3 top-3 text-gray-400 hover:text-gray-600"
+                    className="absolute right-2.5 top-1/2 -translate-y-1/2 text-slate-400 hover:text-slate-700 cursor-pointer"
                   >
                     <X className="h-4 w-4" />
                   </button>
@@ -856,26 +874,27 @@ const AreaComplaints = () => {
               <div className="sm:w-72 relative">
                 <input
                   type="text"
-                  placeholder="Search Area / City (e.g. Sanganer, Jaipur)..."
+                  placeholder="Search area or city..."
                   value={areaFilter}
                   onChange={(e) => handleAreaInputChange(e.target.value)}
                   onFocus={() => {
                     if (suggestions.length > 0) setShowSuggestions(true);
                   }}
-                  className="w-full pl-8 pr-8 py-2.5 bg-gray-50 text-xs sm:text-sm rounded-xl border border-gray-200 focus:outline-none focus:ring-2 focus:ring-blue-500 focus:bg-white transition-all placeholder-gray-400"
+                  className="w-full min-h-[42px] pl-8 pr-8 py-2 bg-white text-xs sm:text-sm rounded-md border border-slate-300 focus:outline-none focus:ring-2 focus:ring-blue-900/20 focus:border-blue-900 placeholder-slate-400"
                 />
-                <MapPin className="h-4 w-4 text-red-500 absolute left-2.5 top-3" />
+                <MapPin className="h-4 w-4 text-slate-500 absolute left-2.5 top-1/2 -translate-y-1/2 pointer-events-none" />
                 {isSuggesting ? (
-                  <LoaderCircle className="h-4 w-4 text-blue-600 animate-spin absolute right-2.5 top-3" />
+                  <LoaderCircle className="h-4 w-4 text-blue-900 animate-spin absolute right-2.5 top-1/2 -translate-y-1/2" />
                 ) : areaFilter ? (
                   <button
+                    type="button"
                     onClick={() => {
                       setAreaFilter('');
                       setSearchCoords(null);
                       setSuggestions([]);
                       setShowSuggestions(false);
                     }}
-                    className="absolute right-2.5 top-3 text-gray-400 hover:text-gray-600"
+                    className="absolute right-2.5 top-1/2 -translate-y-1/2 text-slate-400 hover:text-slate-700 cursor-pointer"
                   >
                     <X className="h-4 w-4" />
                   </button>
@@ -883,23 +902,23 @@ const AreaComplaints = () => {
 
                 {/* Autocomplete Dropdown */}
                 {showSuggestions && suggestions.length > 0 && (
-                  <div className="absolute left-0 right-0 top-full mt-1.5 bg-white rounded-xl shadow-xl border border-gray-200 py-1.5 z-50 max-h-60 overflow-y-auto">
-                    <p className="px-3 py-1 text-[10px] font-bold uppercase tracking-wider text-gray-400">
-                      Real Locations (OpenStreetMap)
+                  <div className="absolute left-0 right-0 top-full mt-1 bg-white rounded-md border border-slate-200 shadow-sm py-1 z-50 max-h-60 overflow-y-auto">
+                    <p className="px-3 py-1 text-[10px] font-medium uppercase tracking-wider text-slate-500">
+                      Locations (OpenStreetMap)
                     </p>
                     {suggestions.map((item) => (
                       <button
                         key={item.place_id}
                         type="button"
                         onClick={() => handleSelectSuggestion(item)}
-                        className="w-full text-left px-3 py-2 text-xs hover:bg-blue-50 hover:text-blue-700 transition-colors flex items-start gap-2 border-b border-gray-50 last:border-none"
+                        className="w-full text-left px-3 py-2.5 text-xs hover:bg-slate-50 flex items-start gap-2 border-b border-slate-100 last:border-none cursor-pointer"
                       >
-                        <MapPin className="w-3.5 h-3.5 text-blue-500 shrink-0 mt-0.5" />
+                        <MapPin className="w-3.5 h-3.5 text-blue-900 shrink-0 mt-0.5" />
                         <div className="min-w-0">
-                          <p className="font-semibold text-gray-800 leading-snug">
+                          <p className="font-semibold text-slate-900 leading-snug">
                             {item.name || item.display_name.split(',')[0]}
                           </p>
-                          <p className="text-[11px] text-gray-400 truncate">
+                          <p className="text-[11px] text-slate-500 truncate">
                             {item.display_name}
                           </p>
                         </div>
@@ -911,39 +930,41 @@ const AreaComplaints = () => {
 
               {/* Near Me GPS Button */}
               <button
+                type="button"
                 onClick={handleNearMeClick}
                 disabled={gpsLoading}
-                className={`flex items-center justify-center gap-1.5 px-4 py-2.5 rounded-xl text-xs font-bold transition-all shadow-sm shrink-0 ${
+                className={`min-h-[42px] flex items-center justify-center gap-1.5 px-4 py-2 rounded-md text-xs font-semibold border transition-colors shrink-0 cursor-pointer ${
                   isNearMeActive
-                    ? 'bg-blue-600 text-white shadow-blue-200'
-                    : 'bg-white text-gray-700 border border-gray-200 hover:border-blue-300 hover:text-blue-600'
+                    ? 'bg-blue-900 text-white border-blue-900'
+                    : 'bg-white text-slate-700 border-slate-300 hover:bg-slate-50'
                 }`}
               >
                 {gpsLoading ? (
-                  <LoaderCircle className="w-4 h-4 animate-spin text-blue-600" />
+                  <LoaderCircle className="w-4 h-4 animate-spin" />
                 ) : (
-                  <Crosshair className={`w-4 h-4 ${isNearMeActive ? 'text-white' : 'text-blue-600'}`} />
+                  <Crosshair className={`w-4 h-4 ${isNearMeActive ? 'text-white' : 'text-blue-900'}`} />
                 )}
                 <span>{isNearMeActive ? 'Near Me (Active)' : 'Near Me'}</span>
               </button>
             </div>
 
-            {/* Radius Pills (Shown when searchCoords or Near Me is active) */}
+            {/* Radius Pills */}
             {(searchCoords || isNearMeActive) && (
-              <div className="flex items-center gap-2 pt-1 text-xs">
-                <span className="text-gray-400 font-semibold uppercase text-[10px] tracking-wider shrink-0 flex items-center gap-1">
-                  <LocateFixed className="w-3 h-3 text-purple-600" />
-                  Search Radius:
+              <div className="flex flex-wrap items-center gap-2 pt-1 text-xs">
+                <span className="text-slate-500 font-medium uppercase text-[10px] tracking-wider shrink-0 flex items-center gap-1">
+                  <LocateFixed className="w-3 h-3 text-blue-900" />
+                  Radius:
                 </span>
-                <div className="flex items-center gap-1.5 overflow-x-auto">
+                <div className="flex items-center gap-1.5 overflow-x-auto pb-0.5">
                   {RADIUS_OPTIONS.map((opt) => (
                     <button
                       key={opt.label}
+                      type="button"
                       onClick={() => setSearchRadius(opt.value)}
-                      className={`px-2.5 py-0.5 rounded-md text-xs font-semibold transition-colors ${
+                      className={`min-h-[30px] px-2.5 py-0.5 rounded text-xs font-semibold border shrink-0 cursor-pointer ${
                         searchRadius === opt.value
-                          ? 'bg-purple-600 text-white'
-                          : 'bg-purple-50 text-purple-700 hover:bg-purple-100'
+                          ? 'bg-blue-900 text-white border-blue-900'
+                          : 'bg-slate-50 text-slate-700 border-slate-200 hover:bg-slate-100'
                       }`}
                     >
                       {opt.label}
@@ -954,18 +975,19 @@ const AreaComplaints = () => {
             )}
 
             {/* Category Pills */}
-            <div className="flex items-center gap-2 overflow-x-auto pb-1 text-xs">
-              <span className="text-gray-400 font-semibold uppercase text-[10px] tracking-wider shrink-0 mr-1">
+            <div className="flex items-center gap-1.5 overflow-x-auto pb-1 text-xs">
+              <span className="text-slate-500 font-medium uppercase text-[10px] tracking-wider shrink-0 mr-1">
                 Category:
               </span>
               {CATEGORIES.map((cat) => (
                 <button
                   key={cat}
+                  type="button"
                   onClick={() => setSelectedCategory(cat)}
-                  className={`px-3 py-1 rounded-lg font-medium shrink-0 transition-colors ${
+                  className={`min-h-[32px] px-3 py-1 rounded-md font-medium border shrink-0 transition-colors cursor-pointer ${
                     selectedCategory === cat
-                      ? 'bg-gray-900 text-white'
-                      : 'bg-gray-100 text-gray-600 hover:bg-gray-200'
+                      ? 'bg-slate-900 text-white border-slate-900'
+                      : 'bg-white text-slate-700 border-slate-200 hover:bg-slate-50'
                   }`}
                 >
                   {cat}
@@ -974,58 +996,62 @@ const AreaComplaints = () => {
             </div>
 
             {/* Status & Sort Controls */}
-            <div className="flex flex-wrap items-center justify-between gap-3 pt-2 border-t border-gray-100 text-xs">
+            <div className="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-2.5 pt-2.5 border-t border-slate-200 text-xs">
               {/* Status filter tabs */}
-              <div className="flex items-center gap-1">
+              <div className="flex items-center gap-1 overflow-x-auto pb-0.5">
                 <button
+                  type="button"
                   onClick={() => setSelectedStatus('all')}
-                  className={`px-3 py-1 rounded-lg font-medium transition-colors ${
-                    selectedStatus === 'all' ? 'bg-blue-100 text-blue-800' : 'text-gray-500 hover:text-gray-800'
+                  className={`min-h-[34px] px-3 py-1 rounded-md font-semibold shrink-0 cursor-pointer border ${
+                    selectedStatus === 'all' ? 'bg-blue-900 text-white border-blue-900' : 'text-slate-600 border-transparent hover:bg-slate-100'
                   }`}
                 >
-                  All Status
+                  All
                 </button>
                 <button
+                  type="button"
                   onClick={() => setSelectedStatus('raised')}
-                  className={`px-3 py-1 rounded-lg font-medium transition-colors ${
-                    selectedStatus === 'raised' ? 'bg-amber-100 text-amber-800' : 'text-gray-500 hover:text-gray-800'
+                  className={`min-h-[34px] px-3 py-1 rounded-md font-semibold shrink-0 cursor-pointer border ${
+                    selectedStatus === 'raised' ? 'bg-amber-50 text-amber-800 border-amber-300' : 'text-slate-600 border-transparent hover:bg-slate-100'
                   }`}
                 >
                   Pending
                 </button>
                 <button
+                  type="button"
                   onClick={() => setSelectedStatus('working')}
-                  className={`px-3 py-1 rounded-lg font-medium transition-colors ${
-                    selectedStatus === 'working' ? 'bg-blue-100 text-blue-800' : 'text-gray-500 hover:text-gray-800'
+                  className={`min-h-[34px] px-3 py-1 rounded-md font-semibold shrink-0 cursor-pointer border ${
+                    selectedStatus === 'working' ? 'bg-blue-50 text-blue-900 border-blue-300' : 'text-slate-600 border-transparent hover:bg-slate-100'
                   }`}
                 >
                   Working
                 </button>
                 <button
+                  type="button"
                   onClick={() => setSelectedStatus('resolved')}
-                  className={`px-3 py-1 rounded-lg font-medium transition-colors ${
-                    selectedStatus === 'resolved' ? 'bg-green-100 text-green-800' : 'text-gray-500 hover:text-gray-800'
+                  className={`min-h-[34px] px-3 py-1 rounded-md font-semibold shrink-0 cursor-pointer border ${
+                    selectedStatus === 'resolved' ? 'bg-emerald-50 text-emerald-800 border-emerald-300' : 'text-slate-600 border-transparent hover:bg-slate-100'
                   }`}
                 >
                   Resolved
                 </button>
                 <button
+                  type="button"
                   onClick={() => navigate('/resolved-issues')}
-                  className="px-2.5 py-1 rounded-lg font-bold text-[11px] text-emerald-700 bg-emerald-50 hover:bg-emerald-100 border border-emerald-200 transition-colors ml-1 cursor-pointer"
-                  title="View Dedicated Resolved Issues Archive"
+                  className="min-h-[34px] px-2.5 py-1 rounded-md font-semibold text-[11px] text-emerald-800 bg-white hover:bg-emerald-50 border border-emerald-300 ml-1 cursor-pointer shrink-0"
                 >
-                  Archive ↗
+                  Archive
                 </button>
               </div>
 
               {/* Sort By Dropdown */}
-              <div className="flex items-center gap-1.5 text-gray-500">
+              <div className="flex items-center gap-1.5 text-slate-500 shrink-0">
                 <ArrowUpDown className="w-3.5 h-3.5" />
-                <span className="text-[11px]">Sort:</span>
+                <span className="text-[11px] font-medium">Sort:</span>
                 <select
                   value={sortBy}
                   onChange={(e) => setSortBy(e.target.value)}
-                  className="bg-gray-50 border border-gray-200 rounded-lg px-2 py-1 text-xs font-semibold text-gray-800 focus:outline-none"
+                  className="min-h-[34px] bg-white border border-slate-300 rounded-md px-2 py-1 text-xs font-medium text-slate-800 focus:outline-none focus:border-blue-900"
                 >
                   <option value="newest">Newest First</option>
                   <option value="oldest">Oldest First</option>
@@ -1037,9 +1063,9 @@ const AreaComplaints = () => {
           </div>
 
           {error && (
-            <div className="mb-5 p-3 bg-red-50 border border-red-200 text-red-700 text-xs rounded-xl flex items-center justify-between">
+            <div className="mb-4 p-3 bg-red-50 border border-red-200 text-red-800 text-xs rounded-md flex flex-wrap items-center justify-between gap-2">
               <span>{error}</span>
-              <button onClick={fetchComplaints} className="font-bold underline ml-2 hover:text-red-900">
+              <button type="button" onClick={fetchComplaints} className="font-semibold underline hover:text-red-950 cursor-pointer">
                 Retry
               </button>
             </div>
@@ -1058,26 +1084,27 @@ const AreaComplaints = () => {
           )}
 
           {/* Complaints Count & Status Banner */}
-          <div className="flex items-center justify-between mb-4">
-            <span className="text-xs font-semibold text-gray-500">
-              Found {filteredResults.length} real complaint{filteredResults.length !== 1 ? 's' : ''}
-              {areaFilter ? ` in "${areaFilter}"` : ' in all areas'}
+          <div className="flex flex-wrap items-center justify-between gap-2 mb-3.5">
+            <span className="text-xs font-medium text-slate-600 tabular-nums">
+              {filteredResults.length} complaint{filteredResults.length !== 1 ? 's' : ''}
+              {areaFilter ? ` in "${areaFilter}"` : ' across all areas'}
             </span>
             {(areaFilter || searchQuery || selectedCategory !== 'All' || selectedStatus !== 'all' || searchCoords) && (
               <button
+                type="button"
                 onClick={handleClearAllFilters}
-                className="text-xs text-blue-600 hover:text-blue-800 font-semibold underline"
+                className="text-xs text-blue-900 hover:underline font-semibold cursor-pointer"
               >
-                Clear all filters
+                Clear filters
               </button>
             )}
           </div>
 
           {/* Complaints Grid List */}
           {loading ? (
-            <div className="py-20 flex flex-col items-center justify-center text-gray-400">
-              <LoaderCircle className="w-8 h-8 animate-spin text-blue-600 mb-3" />
-              <p className="text-sm font-medium">Fetching real complaints from backend database...</p>
+            <div className="py-16 flex flex-col items-center justify-center text-slate-500">
+              <LoaderCircle className="w-7 h-7 animate-spin text-blue-900 mb-3" />
+              <p className="text-sm font-medium">Loading area complaints...</p>
             </div>
           ) : filteredResults.length > 0 ? (
             <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4">
@@ -1087,17 +1114,17 @@ const AreaComplaints = () => {
                 return (
                   <div
                     key={complaint.id}
-                    className="bg-white rounded-2xl border border-gray-200 shadow-sm overflow-hidden hover:shadow-md transition-shadow flex flex-col"
+                    className="bg-white rounded-lg border border-slate-200 overflow-hidden flex flex-col"
                   >
                     {/* Thumbnail Image */}
-                    <div className="w-full h-44 bg-gray-100 relative overflow-hidden">
+                    <div className="w-full h-44 bg-slate-100 relative overflow-hidden border-b border-slate-200">
                       <img
                         src={complaint.image}
                         alt={complaint.title}
                         className="w-full h-full object-cover"
                       />
                       <span
-                        className={`absolute top-2 left-2 text-[10px] font-bold px-2 py-0.5 rounded shadow-sm border uppercase ${getSeverityBadge(
+                        className={`absolute top-2 left-2 text-[10px] font-semibold px-2 py-0.5 rounded border uppercase ${getSeverityBadge(
                           complaint.severity
                         )}`}
                       >
@@ -1109,8 +1136,8 @@ const AreaComplaints = () => {
                     <div className="flex-1 p-4 flex flex-col gap-2">
                       <div className="flex items-start justify-between gap-2">
                         <div className="flex items-center gap-1.5 min-w-0">
-                          <Icon className="w-4 h-4 text-blue-600 shrink-0" />
-                          <h3 className="font-bold text-gray-900 text-sm leading-snug truncate">
+                          <Icon className="w-4 h-4 text-blue-900 shrink-0" />
+                          <h3 className="font-semibold text-slate-900 text-sm leading-snug truncate">
                             {complaint.title}
                           </h3>
                         </div>
@@ -1118,26 +1145,26 @@ const AreaComplaints = () => {
                       </div>
 
                       {/* Location & Distance */}
-                      <div className="flex flex-wrap gap-x-3 gap-y-0.5">
-                        <span className="flex items-center gap-1 text-xs text-gray-500 line-clamp-1">
-                          <MapPin className="w-3.5 h-3.5 text-gray-400 shrink-0" />
+                      <div className="flex flex-col gap-1">
+                        <span className="flex items-center gap-1 text-xs text-slate-600 line-clamp-1">
+                          <MapPin className="w-3.5 h-3.5 text-slate-400 shrink-0" />
                           {complaint.location}
                         </span>
                         {complaint.distanceLabel && (
-                          <span className="flex items-center gap-1 text-xs text-blue-600 font-semibold">
+                          <span className="flex items-center gap-1 text-xs text-blue-900 font-semibold tabular-nums">
                             <Navigation className="w-3 h-3 shrink-0" />
                             {complaint.distanceLabel}
                           </span>
                         )}
                       </div>
 
-                      <div className="flex items-center justify-between text-xs text-gray-400">
-                        <span className="flex items-center gap-1">
+                      <div className="flex items-center justify-between text-xs text-slate-500">
+                        <span className="flex items-center gap-1 tabular-nums">
                           <Clock className="w-3 h-3" />
                           {complaint.date}
                         </span>
                         {complaint.reportCount > 1 && (
-                          <span className="text-[10px] font-bold text-amber-700 bg-amber-50 px-1.5 py-0.5 rounded border border-amber-200">
+                          <span className="text-[10px] font-semibold text-amber-800 bg-amber-50 px-1.5 py-0.5 rounded border border-amber-200 tabular-nums">
                             {complaint.reportCount} reports
                           </span>
                         )}
@@ -1146,8 +1173,9 @@ const AreaComplaints = () => {
                       {/* Action Button */}
                       <div className="flex justify-end mt-auto pt-2">
                         <button
+                          type="button"
                           onClick={() => setSelectedComplaint(complaint)}
-                          className="w-full inline-flex items-center justify-center gap-1 py-2 rounded-xl bg-blue-50 text-blue-700 text-xs font-semibold hover:bg-blue-100 border border-blue-200 transition-colors"
+                          className="w-full min-h-[38px] inline-flex items-center justify-center py-2 rounded-md bg-white text-blue-900 text-xs font-semibold hover:bg-slate-50 border border-slate-300 transition-colors cursor-pointer"
                         >
                           View Details
                         </button>
@@ -1158,26 +1186,28 @@ const AreaComplaints = () => {
               })}
             </div>
           ) : (
-            <div className="text-center py-20 bg-white rounded-2xl border border-gray-200 p-8 shadow-sm">
-              <MapPin className="w-12 h-12 text-gray-300 mx-auto mb-3" />
-              <h3 className="text-base font-semibold text-gray-900 mb-1">
+            <div className="text-center py-14 bg-white rounded-lg border border-slate-200 p-6 sm:p-8">
+              <MapPin className="w-10 h-10 text-slate-300 mx-auto mb-3" />
+              <h3 className="text-base font-semibold text-slate-900 mb-1">
                 No complaints found for this area
               </h3>
-              <p className="text-xs text-gray-400 max-w-sm mx-auto mb-5">
+              <p className="text-xs text-slate-500 max-w-sm mx-auto mb-5">
                 {areaFilter
                   ? `There are currently no civic issues reported matching "${areaFilter}".`
                   : 'There are currently no civic issues reported matching your filters.'}
               </p>
-              <div className="flex items-center justify-center gap-3">
+              <div className="flex flex-wrap items-center justify-center gap-2.5">
                 <button
+                  type="button"
                   onClick={handleClearAllFilters}
-                  className="px-4 py-2 bg-gray-100 text-gray-700 rounded-xl text-xs font-semibold hover:bg-gray-200 transition-colors"
+                  className="min-h-[40px] px-4 py-2 bg-white border border-slate-300 text-slate-700 rounded-md text-xs font-semibold hover:bg-slate-50 cursor-pointer"
                 >
                   Clear Filters
                 </button>
                 <button
+                  type="button"
                   onClick={() => navigate('/')}
-                  className="px-4 py-2 bg-blue-600 text-white rounded-xl text-xs font-semibold hover:bg-blue-700 transition-colors shadow-sm flex items-center gap-1.5"
+                  className="min-h-[40px] px-4 py-2 bg-blue-900 text-white rounded-md text-xs font-semibold hover:bg-blue-800 inline-flex items-center gap-1.5 cursor-pointer"
                 >
                   <PlusCircle className="w-3.5 h-3.5" />
                   <span>Report First Issue</span>

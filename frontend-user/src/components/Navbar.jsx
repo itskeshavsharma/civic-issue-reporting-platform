@@ -1,7 +1,6 @@
 import React, { useState, useEffect, useRef } from 'react';
 import {
   Menu,
-  Shield,
   Bell,
   CheckCircle2,
   Clock,
@@ -32,7 +31,6 @@ const Navbar = ({ onMenuClick }) => {
   const [loading, setLoading] = useState(false);
   const drawerRef = useRef(null);
 
-  // Fetch notifications from API
   const loadNotifications = async () => {
     if (!currentUser) return;
     try {
@@ -49,16 +47,13 @@ const Navbar = ({ onMenuClick }) => {
   useEffect(() => {
     loadNotifications();
 
-    // Foreground FCM listener
-    const unsubscribeFCM = onMessageListener((payload) => {
+    const unsubscribeFCM = onMessageListener(() => {
       loadNotifications();
     });
 
-    // Listen to custom DOM event
     const handleCustomNotif = () => loadNotifications();
     window.addEventListener('civic:notification_received', handleCustomNotif);
 
-    // Poll periodically every 45s if user is logged in
     const interval = setInterval(loadNotifications, 45000);
 
     return () => {
@@ -66,12 +61,12 @@ const Navbar = ({ onMenuClick }) => {
       window.removeEventListener('civic:notification_received', handleCustomNotif);
       clearInterval(interval);
     };
-  }, [currentUser]);
+  }, [currentUser]); // eslint-disable-line react-hooks/exhaustive-deps
 
-  // Close drawer on click outside
+  // Close desktop popover on outside click
   useEffect(() => {
     const handleClickOutside = (event) => {
-      if (drawerRef.current && !drawerRef.current.contains(event.target)) {
+      if (window.innerWidth >= 640 && drawerRef.current && !drawerRef.current.contains(event.target)) {
         setIsOpen(false);
       }
     };
@@ -83,14 +78,23 @@ const Navbar = ({ onMenuClick }) => {
     };
   }, [isOpen]);
 
+  // Prevent background scroll when full-screen mobile notification sheet is open
+  useEffect(() => {
+    if (isOpen && window.innerWidth < 640) {
+      const prev = document.body.style.overflow;
+      document.body.style.overflow = 'hidden';
+      return () => {
+        document.body.style.overflow = prev;
+      };
+    }
+  }, [isOpen]);
+
   const handleNotificationClick = async (notif) => {
     try {
       if (!notif.read) {
         await markNotificationAsRead(notif._id);
         setNotifications((prev) =>
-          prev.map((item) =>
-            item._id === notif._id ? { ...item, read: true } : item
-          )
+          prev.map((item) => (item._id === notif._id ? { ...item, read: true } : item))
         );
         setUnreadCount((prev) => Math.max(0, prev - 1));
       }
@@ -135,7 +139,6 @@ const Navbar = ({ onMenuClick }) => {
     const date = new Date(dateString);
     const now = new Date();
     const diffInSeconds = Math.floor((now - date) / 1000);
-
     if (diffInSeconds < 60) return 'Just now';
     if (diffInSeconds < 3600) return `${Math.floor(diffInSeconds / 60)}m ago`;
     if (diffInSeconds < 86400) return `${Math.floor(diffInSeconds / 3600)}h ago`;
@@ -145,188 +148,207 @@ const Navbar = ({ onMenuClick }) => {
   const getNotifIcon = (title = '') => {
     const t = title.toLowerCase();
     if (t.includes('resolved') || t.includes('fixed')) {
-      return <CheckCircle2 className="w-5 h-5 text-emerald-600" />;
+      return <CheckCircle2 className="w-4 h-4 text-emerald-700" />;
     }
     if (t.includes('working') || t.includes('progress') || t.includes('assigned')) {
-      return <Wrench className="w-5 h-5 text-blue-600" />;
+      return <Wrench className="w-4 h-4 text-blue-900" />;
     }
-    return <Clock className="w-5 h-5 text-amber-600" />;
+    return <Clock className="w-4 h-4 text-amber-700" />;
   };
 
   return (
-    <nav className="bg-white/95 backdrop-blur-md border-b border-[#e3e8ee] fixed w-full top-0 z-30 flex items-center justify-between px-4 sm:px-6 h-16">
-      {/* Left side: Menu & Brand */}
-      <div className="flex items-center">
+    <nav className="bg-white border-b border-slate-200 fixed w-full top-0 z-30 flex items-center justify-between px-3 sm:px-5 h-16">
+      {/* Left: Menu & Brand */}
+      <div className="flex items-center gap-2 min-w-0">
         <button
+          type="button"
           onClick={onMenuClick}
-          className="p-2 -ml-2 mr-2 text-[#64748d] hover:text-[#0d253d] hover:bg-[#f6f9fc] rounded-lg focus:outline-none focus:ring-2 focus:ring-[#533afd]/30 transition-colors cursor-pointer"
-          aria-label="Toggle Navigation Menu"
+          className="min-w-[44px] min-h-[44px] -ml-1 flex items-center justify-center text-slate-600 hover:text-slate-900 hover:bg-slate-100 rounded-md cursor-pointer"
+          aria-label="Toggle navigation menu"
         >
           <Menu className="h-5 w-5" />
         </button>
-        <div
-          className="flex items-center cursor-pointer select-none"
+
+        <button
+          type="button"
+          className="flex items-center gap-2.5 cursor-pointer min-w-0 text-left"
           onClick={() => navigate('/')}
         >
           <img
             src="/logo.png"
             alt="CivicSathi Logo"
-            className="w-9 h-9 rounded-xl object-contain mr-2.5 border border-[#e3e8ee] bg-white p-0.5"
+            className="w-8 h-8 rounded-md object-contain border border-slate-200 bg-white shrink-0"
           />
-          <div>
-            <span className="font-bold text-lg text-[#0d253d] tracking-tight leading-none block">
-              Civic<span className="text-[#533afd]">Sathi</span>
+          <div className="min-w-0">
+            <span className="font-bold text-base text-slate-900 tracking-tight leading-none block truncate">
+              CivicSathi
             </span>
-            <span className="text-[10px] font-semibold text-[#64748d] uppercase tracking-wider block leading-none mt-0.5">
+            <span className="text-[10px] font-medium text-slate-500 uppercase tracking-wider block leading-none mt-0.5">
               Citizen Portal
             </span>
           </div>
-        </div>
+        </button>
 
-        {/* Desktop Quick Link to Resolved Issues Archive */}
-        <div className="hidden md:flex items-center ml-6 gap-1">
+        <div className="hidden md:flex items-center ml-4 gap-1">
+          <button
+            type="button"
+            onClick={() => navigate('/my-complaints')}
+            className="px-3 py-1.5 text-xs font-medium rounded-md text-slate-700 hover:text-slate-900 hover:bg-slate-100 transition-colors cursor-pointer"
+          >
+            My Complaints
+          </button>
           <button
             type="button"
             onClick={() => navigate('/resolved-issues')}
-            className="flex items-center gap-1.5 px-3 py-1.5 text-xs font-bold rounded-xl text-emerald-700 bg-emerald-50 hover:bg-emerald-100 border border-emerald-200 transition-colors cursor-pointer"
+            className="px-3 py-1.5 text-xs font-medium rounded-md text-slate-700 hover:text-slate-900 hover:bg-slate-100 transition-colors cursor-pointer"
           >
-            <CheckCircle2 className="w-3.5 h-3.5 text-emerald-600" />
-            <span>Resolved Archive</span>
+            Resolved Archive
           </button>
         </div>
       </div>
 
-      {/* Right side: In-App Notification Bell + Smart User Avatar */}
-      <div className="flex items-center gap-2 sm:gap-3" ref={drawerRef}>
-        {/* Notification Bell */}
+      {/* Right: Notification Bell & Avatar */}
+      <div className="flex items-center gap-1.5 sm:gap-2 shrink-0" ref={drawerRef}>
         <div className="relative">
           <button
-            onClick={() => setIsOpen(!isOpen)}
-            className="p-2 rounded-full text-gray-600 hover:text-blue-600 hover:bg-blue-50 focus:outline-none focus:ring-2 focus:ring-blue-500 transition-colors relative"
+            type="button"
+            onClick={() => setIsOpen((v) => !v)}
+            className="min-w-[44px] min-h-[44px] flex items-center justify-center rounded-md text-slate-600 hover:text-slate-900 hover:bg-slate-100 transition-colors relative cursor-pointer"
             title="Notifications"
-            aria-label="Open notifications drawer"
+            aria-label="Open notifications"
           >
             <Bell className="h-5 w-5" />
             {unreadCount > 0 && (
-              <span className="absolute top-1 right-1 flex h-4 min-w-4 px-1 items-center justify-center rounded-full bg-red-600 text-[10px] font-bold text-white shadow-sm ring-2 ring-white animate-pulse">
+              <span className="absolute top-1.5 right-1.5 flex h-4 min-w-4 px-1 items-center justify-center rounded-full bg-red-600 text-[10px] font-bold text-white tabular-nums">
                 {unreadCount > 9 ? '9+' : unreadCount}
               </span>
             )}
           </button>
 
-          {/* Slide-over / Dropdown Notifications Drawer */}
+          {/* Responsive Notifications: Full-screen sheet on <640px, anchored panel on >=640px */}
           {isOpen && (
-            <div className="absolute right-0 mt-2 w-80 sm:w-96 bg-white rounded-2xl shadow-2xl border border-gray-100 z-50 overflow-hidden animate-in fade-in slide-in-from-top-2 duration-200">
-              {/* Drawer Header */}
-              <div className="px-4 py-3.5 bg-gradient-to-r from-gray-50 to-white border-b border-gray-100 flex items-center justify-between">
-                <div className="flex items-center gap-2">
-                  <h3 className="text-sm font-bold text-gray-900">Notifications</h3>
+            <div className="fixed inset-0 w-full h-full sm:absolute sm:inset-auto sm:right-0 sm:top-full sm:mt-2 sm:w-96 sm:h-auto sm:max-h-[520px] bg-white sm:rounded-lg sm:border sm:border-slate-200 sm:shadow-lg z-50 flex flex-col">
+              {/* Sticky Header */}
+              <div className="sticky top-0 px-4 py-3 bg-white border-b border-slate-200 flex items-center justify-between gap-2 shrink-0 z-10">
+                <div className="flex items-center gap-2 min-w-0">
+                  <h3 className="text-sm font-semibold text-slate-900">Notifications</h3>
                   {unreadCount > 0 && (
-                    <span className="text-[11px] font-semibold bg-blue-100 text-blue-700 px-2 py-0.5 rounded-full">
+                    <span className="text-[11px] font-semibold bg-blue-50 text-blue-900 border border-blue-200 px-2 py-0.5 rounded tabular-nums">
                       {unreadCount} unread
                     </span>
                   )}
                 </div>
-                <div className="flex items-center gap-1">
+
+                <div className="flex items-center gap-1 shrink-0">
                   {notifications.length > 0 && (
                     <>
                       <button
+                        type="button"
                         onClick={handleMarkAllRead}
                         disabled={loading || unreadCount === 0}
-                        className="p-1 text-gray-500 hover:text-blue-600 hover:bg-blue-50 rounded-lg text-xs font-medium transition-colors disabled:opacity-40"
-                        title="Mark all as read"
+                        className="min-h-[36px] px-2.5 inline-flex items-center gap-1 text-xs font-medium text-blue-900 hover:bg-blue-50 rounded-md disabled:opacity-40 cursor-pointer"
+                        title="Mark all read"
                       >
                         <CheckCheck className="w-4 h-4" />
+                        <span className="sm:hidden">Mark read</span>
                       </button>
                       <button
+                        type="button"
                         onClick={handleClearAll}
                         disabled={loading}
-                        className="p-1 text-gray-500 hover:text-red-600 hover:bg-red-50 rounded-lg text-xs font-medium transition-colors disabled:opacity-40"
+                        className="min-w-[36px] min-h-[36px] inline-flex items-center justify-center text-slate-500 hover:text-red-700 hover:bg-red-50 rounded-md disabled:opacity-40 cursor-pointer"
                         title="Clear all notifications"
+                        aria-label="Clear all notifications"
                       >
                         <Trash2 className="w-4 h-4" />
                       </button>
                     </>
                   )}
                   <button
+                    type="button"
                     onClick={() => setIsOpen(false)}
-                    className="p-1 text-gray-400 hover:text-gray-700 hover:bg-gray-100 rounded-lg transition-colors"
+                    className="min-w-[36px] min-h-[36px] inline-flex items-center justify-center text-slate-500 hover:text-slate-900 hover:bg-slate-100 rounded-md cursor-pointer"
+                    aria-label="Close notifications"
                   >
-                    <X className="w-4 h-4" />
+                    <X className="w-5 h-5" />
                   </button>
                 </div>
               </div>
 
-              {/* Notification Items List */}
-              <div className="max-h-[380px] overflow-y-auto divide-y divide-gray-50">
+              {/* Scrollable Notification List */}
+              <div className="flex-1 overflow-y-auto divide-y divide-slate-100">
                 {notifications.length === 0 ? (
-                  <div className="py-10 px-4 text-center">
-                    <div className="w-10 h-10 rounded-full bg-gray-100 text-gray-400 flex items-center justify-center mx-auto mb-2.5">
-                      <Bell className="w-5 h-5" />
-                    </div>
-                    <p className="text-xs font-semibold text-gray-800">No notifications yet</p>
-                    <p className="text-[11px] text-gray-400 mt-0.5">
-                      You will receive push updates whenever your complaints are updated.
+                  <div className="py-12 px-6 text-center">
+                    <Bell className="w-6 h-6 text-slate-300 mx-auto mb-2.5" />
+                    <p className="text-sm font-medium text-slate-800">No notifications yet</p>
+                    <p className="text-xs text-slate-500 mt-1">
+                      Updates on your submitted complaints will appear here.
                     </p>
                   </div>
                 ) : (
                   notifications.map((notif) => (
-                    <div
+                    <button
+                      type="button"
                       key={notif._id}
                       onClick={() => handleNotificationClick(notif)}
-                      className={`px-4 py-3 cursor-pointer transition-colors flex items-start gap-3 hover:bg-blue-50/50 ${
-                        !notif.read ? 'bg-blue-50/20' : 'bg-white'
+                      className={`w-full text-left p-4 min-h-[44px] cursor-pointer transition-colors flex items-start gap-3 hover:bg-slate-50 ${
+                        !notif.read ? 'bg-blue-50/40' : 'bg-white'
                       }`}
                     >
-                      <div className="shrink-0 mt-0.5 p-1.5 rounded-xl bg-gray-100/80">
+                      <div className="shrink-0 mt-0.5 p-1.5 rounded-md bg-slate-100 border border-slate-200">
                         {getNotifIcon(notif.title)}
                       </div>
                       <div className="flex-1 min-w-0">
-                        <div className="flex items-center justify-between gap-1 mb-0.5">
-                          <p className={`text-xs font-semibold truncate ${!notif.read ? 'text-gray-900 font-bold' : 'text-gray-700'}`}>
+                        <div className="flex items-start justify-between gap-2 mb-1">
+                          <p
+                            className={`text-xs leading-snug break-words ${
+                              !notif.read ? 'text-slate-900 font-semibold' : 'text-slate-700 font-medium'
+                            }`}
+                          >
                             {notif.title}
                           </p>
-                          <span className="text-[10px] text-gray-400 shrink-0">
+                          <span className="text-[11px] text-slate-500 shrink-0 tabular-nums">
                             {formatTimeAgo(notif.createdAt)}
                           </span>
                         </div>
-                        <p className="text-[11px] text-gray-500 line-clamp-2 leading-relaxed">
+                        <p className="text-xs text-slate-600 leading-relaxed break-words">
                           {notif.message}
                         </p>
                       </div>
                       {!notif.read && (
-                        <span className="w-2 h-2 rounded-full bg-blue-600 mt-2 shrink-0" />
+                        <span className="w-2 h-2 rounded-full bg-blue-900 mt-2 shrink-0" />
                       )}
-                    </div>
+                    </button>
                   ))
                 )}
               </div>
 
-              {/* Footer with view all action */}
-              <div className="px-4 py-2.5 bg-gray-50 border-t border-gray-100 text-center">
+              {/* Footer */}
+              <div className="px-4 py-3 bg-slate-50 border-t border-slate-200 text-center shrink-0">
                 <button
+                  type="button"
                   onClick={() => {
                     setIsOpen(false);
                     navigate('/my-complaints');
                   }}
-                  className="text-xs font-semibold text-blue-600 hover:text-blue-700 inline-flex items-center gap-1 transition-colors"
+                  className="min-h-[36px] text-xs font-semibold text-blue-900 hover:underline inline-flex items-center gap-1 cursor-pointer"
                 >
                   View My Complaints
-                  <ExternalLink className="w-3 h-3" />
+                  <ExternalLink className="w-3.5 h-3.5" />
                 </button>
               </div>
             </div>
           )}
         </div>
 
-        {/* Dynamic Profile Avatar */}
         <button
+          type="button"
           onClick={() => navigate('/profile')}
-          className="rounded-full focus:outline-none focus:ring-2 focus:ring-blue-500 focus:ring-offset-2 transition-transform hover:scale-105"
-          title="User Profile"
+          className="min-w-[44px] min-h-[44px] flex items-center justify-center rounded-md hover:bg-slate-100 transition-colors cursor-pointer"
+          title="My Profile"
           aria-label="Go to profile"
         >
-          <UserAvatar user={currentUser} size="w-9 h-9 text-xs" />
+          <UserAvatar user={currentUser} size="w-8 h-8 text-xs" />
         </button>
       </div>
     </nav>
